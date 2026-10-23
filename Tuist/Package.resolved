@@ -173,15 +173,6 @@
       }
     },
     {
-      "identity" : "localizekit",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/Infomaniak/LocalizeKit",
-      "state" : {
-        "revision" : "e7dbea6d3a8d57f8352e1457649c45e49699b5eb",
-        "version" : "1.0.2"
-      }
-    },
-    {
       "identity" : "lottie-spm",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/airbnb/lottie-spm",
