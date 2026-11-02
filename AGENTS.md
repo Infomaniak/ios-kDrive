@@ -97,7 +97,6 @@ ios-kDrive/
 │   │   └── Scan/                #     Document scanning
 │   ├── Utils/                   #   Core utilities
 │   │   ├── ResourceLocalization.swift  # Shared-bundle localization for Interface Builder controls
-│   │   ├── ResourceAssets.swift  # Shared-bundle images and colors for Interface Builder controls
 │   │   ├── PHAsset/             #     Photo library utilities
 │   │   ├── FileProvider/        #     File provider utilities
 │   │   ├── Files/               #     File operations
@@ -196,6 +195,7 @@ Commit the generated `kDrive/Resources/package-list.json` with dependency update
 - **SwiftUI (when used):** Property wrappers must be private (`@State`, `@StateObject`, etc.).
 - **Localized strings:** Use localized string keys from `kDriveResources` — never raw string literals.
 - **Icons:** Reuse icons from `kDrive/Resources/Assets.xcassets` via the generated `KDriveResourcesAsset` accessors (e.g. `KDriveResourcesAsset.close.image`) before falling back to SF Symbols. Use SF Symbols only when no suitable existing icon is available in that catalog.
+- **Interface Builder assets:** Configure shared images and colors with typed `KDriveResourcesAsset` accessors in the owning view's `awakeFromNib()` or controller's `viewDidLoad()`. Keep assets in `kDriveResources`; avoid string-based runtime asset attributes and alias lookups.
 - **DI:** Use `@InjectService` from InfomaniakDI for dependency injection. Register core services in [`CoreTargetAssembly.swift`](kDriveCore/DI/CoreTargetAssembly.swift).
 - **Early-start DI:** Prefer `@LazyInjectService` during early app startup. See [ADR-0007](Docs/decisions/0007-use-lazy-dependency-resolution-during-app-startup.md).
 - **Drive API:** Add authenticated API calls to `DriveApiFetcher` and URL definitions to `Endpoint`, using focused extensions. See [ADR-0010](Docs/decisions/0010-centralize-drive-api-operations-in-kdrive-core.md) for public shares and dedicated transfers.
