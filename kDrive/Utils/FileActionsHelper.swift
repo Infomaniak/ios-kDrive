@@ -493,6 +493,7 @@ public final class FileActionsHelper {
                                group: DispatchGroup? = nil,
                                filesNotAvailable: (() -> Void)?,
                                completion: @escaping (File, Error?) -> Void) -> Bool {
+        @LazyInjectService var driveFileManagerResolvable: DriveFileManagerResolvable
         let onlyFiles = files.filter { !$0.isDirectory }
 
         let areAvailableOffline = onlyFiles.allSatisfy(\.isAvailableOffline)
@@ -506,7 +507,7 @@ public final class FileActionsHelper {
 
         for file in onlyFiles where file.isAvailableOffline == areAvailableOffline {
             group?.enter()
-            manager(for: file, in: driveFileManager)
+            driveFileManagerResolvable.manager(for: file, in: driveFileManager)
                 .setFileAvailableOffline(file: file, available: makeFilesAvailableOffline) { error in
                     completion(file, error)
                     group?.leave()
@@ -514,31 +515,6 @@ public final class FileActionsHelper {
         }
 
         return makeFilesAvailableOffline
-    }
-
-    static func manager(for file: File, in driveFileManager: DriveFileManager) -> DriveFileManager {
-        @InjectService var accountManager: AccountManageable
-        if let sourceURL = file.realm?.configuration.fileURL {
-            let sharedConfiguration = DriveFileManager.configuration(
-                context: .sharedWithMe,
-                driveId: file.driveId,
-                driveUserId: driveFileManager.drive.userId
-            )
-            if sourceURL == sharedConfiguration.fileURL {
-                if driveFileManager.isSharedWithMe && driveFileManager.drive.id == file.driveId {
-                    return driveFileManager
-                }
-                let owningManager = accountManager.getDriveFileManager(
-                    for: file.driveId,
-                    userId: driveFileManager.drive.userId
-                ) ?? driveFileManager
-                return owningManager.isSharedWithMe
-                    ? owningManager
-                    : owningManager.instanceWith(context: .sharedWithMe)
-            }
-        }
-        guard driveFileManager.getCachedFile(uid: file.uid) == nil else { return driveFileManager }
-        return accountManager.getDriveFileManager(for: file.driveId, userId: driveFileManager.drive.userId) ?? driveFileManager
     }
 
     #if !ISEXTENSION
