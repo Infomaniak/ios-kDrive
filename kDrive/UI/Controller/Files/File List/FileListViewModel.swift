@@ -381,8 +381,9 @@ class FileListViewModel: SelectDelegate {
     }
 
     func didSelectSwipeAction(_ action: SwipeCellAction, at indexPath: IndexPath) {
+        @LazyInjectService var driveFileManagerResolvable: DriveFileManagerResolvable
         if let file = getFile(at: indexPath) {
-            let fileDriveFileManager = FileActionsHelper.manager(for: file, in: driveFileManager)
+            let fileDriveFileManager = driveFileManagerResolvable.manager(for: file, in: driveFileManager)
 
             switch action {
             case .share:
