@@ -511,8 +511,19 @@ public final class File: Object, Codable {
     }
 
     private func containerBuilder(from directory: URL) -> URL {
-        return directory.appendingPathComponent("\(driveId)", isDirectory: true)
+        let driveDirectory = directory.appendingPathComponent("\(driveId)", isDirectory: true)
+        guard isSharedWithMeCopy else {
+            return driveDirectory.appendingPathComponent("\(id)", isDirectory: true)
+        }
+
+        return driveDirectory
+            .appendingPathComponent("shared-with-me", isDirectory: true)
             .appendingPathComponent("\(id)", isDirectory: true)
+    }
+
+    private var isSharedWithMeCopy: Bool {
+        guard let fileURL = realm?.configuration.fileURL else { return false }
+        return fileURL == DriveFileManagerContext.sharedWithMe.realmURL(driveId: 0, driveUserId: accountManager.currentUserId)
     }
 
     public var imagePreviewUrl: URL {
