@@ -157,22 +157,3 @@ class OfflineFilesViewModel: FileListViewModel {
         }
     }
 }
-
-private extension SortType {
-    func compare(_ lhs: File, _ rhs: File) -> Bool {
-        switch self {
-        case .nameAZ, .ext, .relevance, .type, .olderDelete, .newerDelete:
-            return lhs.sortedName < rhs.sortedName
-        case .nameZA:
-            return lhs.sortedName > rhs.sortedName
-        case .older:
-            return lhs.lastModifiedAt < rhs.lastModifiedAt
-        case .newer:
-            return lhs.lastModifiedAt > rhs.lastModifiedAt
-        case .biggest:
-            return (lhs.size ?? 0) > (rhs.size ?? 0)
-        case .smallest:
-            return (lhs.size ?? 0) < (rhs.size ?? 0)
-        }
-    }
-}
