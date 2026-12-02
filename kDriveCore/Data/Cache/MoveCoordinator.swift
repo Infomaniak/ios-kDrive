@@ -29,7 +29,7 @@ public struct MoveCoordinator {
         sourceDriveFileManager: DriveFileManager,
         destinationDriveFileManager: DriveFileManager?
     ) async throws -> (CancelableResponse, File) {
-        guard file.driveId == destination.driveId else {
+        guard file.isInSameDrive(as: destination) else {
             throw DriveError.moveLocalError // Move to different drive is not supported
         }
 
