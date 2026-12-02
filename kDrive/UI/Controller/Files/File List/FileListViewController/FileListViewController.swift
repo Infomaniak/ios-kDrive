@@ -735,13 +735,7 @@ class FileListViewController: UICollectionViewController, SceneStateRestorable {
 
     func onFilePresented(_ file: File) {
         #if !ISEXTENSION
-        let fileDriveFileManager = driveFileManagerResolvable.manager(for: file, in: viewModel.driveFileManager)
-        let previewFiles = viewModel.files
-            .filter { $0.driveId == file.driveId }
-            .filter {
-                viewModel.currentDirectory.id != DriveFileManager.offlineRoot.id
-                    || fileDriveFileManager.getCachedFile(uid: $0.uid) != nil
-            }
+        let (previewFiles, fileDriveFileManager) = viewModel.filesToPresent(for: file)
         filePresenter.present(for: file,
                               files: previewFiles,
                               driveFileManager: fileDriveFileManager,
