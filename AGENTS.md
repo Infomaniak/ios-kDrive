@@ -204,6 +204,9 @@ Commit the generated `kDrive/Resources/package-list.json` with dependency update
 - **Realm migrations:** Any schema-affecting change to a Realm `Object` or `EmbeddedObject` must increment the matching `RealmSchemaVersion` (`drive` or `upload`) in `kDriveCore/Data/Cache/DriveFileManager/DriveFileManagerConstants.swift`. Update the corresponding migration block when existing data needs migration.
 - **Manager pattern:** Core data managers follow the *Manager naming (AccountManager, DriveFileManager, DriveInfosManager, AvailableOfflineManager).
 - **File Provider:** `BackgroundUploadSessionManager` and `BackgroundDownloadSessionManager` handle background upload/download.
+- **No static service helpers:** services that resolve dependencies must be dedicated types behind a protocol,
+  registered in `CoreTargetAssembly` and injected with `@InjectService`/`@LazyInjectService`.
+  Static classes are an artefact of the past.
 
 - **Sentry Build Details (app size):** Use Preprod `/api/0/organizations/sentry/preprodartifacts/<buildId>/{build-details,size-analysis}/`.
 
