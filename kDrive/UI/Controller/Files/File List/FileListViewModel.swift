@@ -506,6 +506,19 @@ class FileListViewModel: SelectDelegate {
         }
     }
 
+    func filesToPresent(for file: File) -> (files: [File], driveFileManager: DriveFileManager) {
+        @LazyInjectService var driveFileManagerResolvable: DriveFileManagerResolvable
+        let fileDriveFileManager = driveFileManagerResolvable.manager(for: file, in: driveFileManager)
+        let previewFiles = files
+            .filter { $0.driveId == file.driveId }
+            .filter {
+                currentDirectory.id != DriveFileManager.offlineRoot.id
+                    || fileDriveFileManager.getCachedFile(uid: $0.uid) != nil
+            }
+
+        return (files: previewFiles, driveFileManager: fileDriveFileManager)
+    }
+
     // MARK: - Sort options delegate
 
     func didSelect(option: Selectable) {
