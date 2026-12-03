@@ -15,16 +15,17 @@ Regular uploads and photo sync use separate queues in the same process. Each que
 
 ## Decision Outcome
 
-Chosen option: use one main-actor-owned background activity for both queues, because one owner can suspend both queues before collecting running operations. Wait for those operations to be rescheduled and for their database cleanup to finish. Then notify the user if needed and end the activity. Queued work that has not started stays queued.
+Chosen option: use one main-actor-owned background activity for both queues, because one owner can suspend both queues before collecting running operations. Wait for each operation's rescheduling attempt, including its database work and error handling, to return. Then notify the user if needed and end the activity. Queued work that has not started stays queued.
 
 ### Consequences
 
 * The coordinator owns the lifecycle: it ignores duplicate or stale expiration callbacks, releases the activity when both queues are idle, and acquires a fresh one when work resumes.
+* The coordinator waits for the attempts to finish even if a database write fails. Ending the activity does not guarantee that every reschedule was persisted.
 * If a continued-processing task is already protecting uploads, expiration of the legacy activity ends that activity without pausing the queues.
 
 ### Confirmation
 
-[`UploadBackgroundActivity.swift`](../../kDriveCore/Data/Upload/UploadBackgroundActivity.swift) owns the activity lifecycle. [`UploadService.swift`](../../kDriveCore/Data/Upload/Servicies/UploadService/UploadService.swift) implements the ordered pause. [`UTUploadBackgroundActivity.swift`](../../kDriveTests/kDriveCore/UTUploadBackgroundActivity.swift) covers sharing, restart after idle, expiration cleanup, and continued-processing protection.
+[`UploadBackgroundActivity.swift`](../../kDriveCore/Data/Upload/UploadBackgroundActivity.swift) owns the activity lifecycle. [`UploadService.swift`](../../kDriveCore/Data/Upload/Servicies/UploadService/UploadService.swift) implements the ordered pause, and [`UploadOperation+ExpiringActivityDelegate.swift`](../../kDriveCore/Data/Upload/UploadQueue/Operation/UploadOperation+ExpiringActivityDelegate.swift) completes each attempt after handling any error. [`UTUploadBackgroundActivity.swift`](../../kDriveTests/kDriveCore/UTUploadBackgroundActivity.swift) covers sharing, restart after idle, expiration cleanup, and continued-processing protection.
 
 ## More Information
 
