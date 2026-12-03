@@ -6,7 +6,7 @@ status: accepted
 
 ## Context and Problem Statement
 
-Drive operations share URL conventions, authentication, decoding, and API error handling. The app and its extensions need a common interface so feature code can call a Drive operation without assembling its own request.
+Drive API calls share URL conventions, authentication, decoding, and error handling. The app and its extensions need a common interface for those calls. Specialized file transfers can share URL definitions while using their own request execution and lifecycle.
 
 ## Considered Options
 
@@ -22,11 +22,12 @@ Chosen option: keep authenticated Drive operations in `DriveApiFetcher` and URL 
 ### Consequences
 
 * Use focused extensions such as `DriveApiFetcher+Upload.swift`, `DriveApiFetcher+Listing.swift`, `Endpoint+Files.swift`, and `Endpoint+Share.swift` to group related operations.
-* Use `PublicShareApiFetcher` for link-scoped public-share access, which has its own request and response handling, including password challenges. Its URL builders still live in `Endpoint+Share.swift`. Actions performed as a signed-in Drive user, such as importing files from a share into a Drive, remain in `DriveApiFetcher`.
+* Use `PublicShareApiFetcher` for link-scoped API calls such as fetching metadata or handling a password challenge. Its URL builders still live in `Endpoint+Share.swift`. Actions performed as a signed-in Drive user, such as importing files from a share into a Drive, remain in `DriveApiFetcher`.
+* Dedicated file transfers, such as authenticated and public-share downloads, still use `Endpoint` for URLs but build and execute requests in their download operations. Those operations own the download session and completion handling.
 
 ### Confirmation
 
-[`DriveApiFetcher.swift`](../../kDriveCore/Data/Api/DriveApiFetcher.swift) shows authenticated operations and shared response handling. [`Endpoint.swift`](../../kDriveCore/Data/Api/Endpoint.swift) defines the common URL building blocks. [`PublicShareApiFetcher.swift`](../../kDriveCore/Data/Api/PublicShareApiFetcher.swift) and [`Endpoint+Share.swift`](../../kDriveCore/Data/Api/Endpoint+Share.swift) show the separate public-share request path and shared location for endpoint definitions.
+[`DriveApiFetcher.swift`](../../kDriveCore/Data/Api/DriveApiFetcher.swift) shows authenticated operations and shared response handling. [`Endpoint.swift`](../../kDriveCore/Data/Api/Endpoint.swift) defines the common URL building blocks. [`PublicShareApiFetcher.swift`](../../kDriveCore/Data/Api/PublicShareApiFetcher.swift) and [`Endpoint+Share.swift`](../../kDriveCore/Data/Api/Endpoint+Share.swift) show the separate public-share API path. [`DownloadAuthenticatedOperation.swift`](../../kDriveCore/Data/DownloadQueue/DownloadOperation/DownloadAuthenticatedOperation.swift) and [`DownloadPublicShareOperation.swift`](../../kDriveCore/Data/DownloadQueue/DownloadOperation/DownloadPublicShareOperation.swift) show the separate download path.
 
 ## More Information
 
