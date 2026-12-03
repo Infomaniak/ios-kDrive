@@ -193,7 +193,7 @@ Commit the generated `kDrive/Resources/package-list.json` with dependency update
 - **Localized strings:** Use localized string keys from `kDriveResources` — never raw string literals.
 - **Icons:** Reuse icons from `kDrive/Resources/Assets.xcassets` via the generated `KDriveResourcesAsset` accessors (e.g. `KDriveResourcesAsset.close.image`) before falling back to SF Symbols. Use SF Symbols only when no suitable existing icon is available in that catalog.
 - **DI:** Use `@InjectService` from InfomaniakDI for dependency injection; register via `FactoryService` in kDriveCore.
-- **Early-start DI:** Prefer `@LazyInjectService` during early app startup to prevent DI resolution deadlocks.
+- **Early-start DI:** Prefer `@LazyInjectService` during early app startup. See [ADR-0007](Docs/decisions/0007-use-lazy-dependency-resolution-during-app-startup.md).
 - **API layer:** Extend `DriveApiFetcher` for API operations. Create focused extensions (`+Upload`, `+Listing`, `+Share`).
 - **Endpoint definitions:** Define API endpoints in `Endpoint.swift` and extend with `Endpoint+Files.swift`, `Endpoint+Share.swift`, etc.
 - **Deep links:** Share matching scheme and host constants between URL construction and parsing; reuse existing constants where available.
