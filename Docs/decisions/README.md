@@ -10,3 +10,5 @@ This directory records decisions that shape kDrive for iOS, including target bou
 4. Add the numbered record to the index below in the same commit. If a new decision replaces an accepted one, keep the old file, mark its status `superseded by ADR-NNNN`, and link the two records.
 
 ## Decisions
+
+* [ADR-0001: Centralize app resources in kDriveResources](0001-centralize-app-resources-in-kdrive-resources.md)
