@@ -25,6 +25,8 @@ The project follows a modular architecture with clear separation of concerns:
 - **kDriveShareExtension**: Share sheet extension for sharing files from other apps
 - **kDriveActionExtension**: Action sheet extension for quick actions
 
+See [Architecture Decision Records](Docs/decisions/README.md) for the reasoning behind key choices and how to document a new one.
+
 ## 🛠️ Technology Stack
 
 - **Language**: Swift 5.10

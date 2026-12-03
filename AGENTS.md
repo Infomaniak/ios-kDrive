@@ -114,6 +114,9 @@ ios-kDrive/
 ├── kDriveUITests/               # UI automation tests
 ├── kDriveTestShared/            # Shared test utilities
 ├── TestFlight/                 # English and French TestFlight release notes
+├── Docs/                        # Project documentation
+│   ├── decisions/               # Architecture Decision Records, index, and MADR template
+│   └── test_booklet.MD          # Manual test scenarios
 ├── Tuist/                       # Tuist configuration
 │   ├── Package.swift            #   SPM dependency declarations
 │   └── ProjectDescriptionHelpers/   # Build helpers & constants
@@ -132,6 +135,12 @@ ios-kDrive/
 ```
 
 ## Local Norms
+
+### Architecture Decisions
+
+For significant architectural choices and changes, record one decision per file in `Docs/decisions/`. Follow the
+[ADR guide](Docs/decisions/README.md), copy the [MADR template](Docs/decisions/adr-template.md) to the next numbered
+`NNNN-title-with-dashes.md` file, and update the index in the same commit.
 
 ### Command Patterns
 
