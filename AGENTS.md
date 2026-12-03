@@ -126,6 +126,7 @@ ios-kDrive/
 ├── ci_scripts/                  # Xcode Cloud CI — DO NOT run locally
 ├── .github/
 │   ├── github-app.yml           # GitHub app session setup and build/run commands
+│   ├── instructions/           # kDrive security review guidance
 │   └── workflows/              # GitHub Actions
 ├── .swiftlint.yml               # SwiftLint rules
 ├── .swiftformat                 # SwiftFormat config
