@@ -20,7 +20,7 @@ Chosen option: persist an authentication block and pause photo sync, because los
 ### Consequences
 
 * The block survives a database reopen. Ordinary retry paths and late callbacks must leave blocked records intact.
-* Resuming a blocked upload may clear its previous error and reset its retry budget. Completed upload history stays intact.
+* Blocking a pending upload replaces its previous error with `uploadAuthenticationRequired`. Unblocking clears that marker and restores the default retry budget. Reauthentication leaves errors on unblocked uploads alone, and completed upload history stays intact.
 * Explicitly disabling photo sync can cancel that account's blocked photo uploads; it must preserve other accounts' blocked uploads.
 
 ### Confirmation
