@@ -17,3 +17,4 @@ This directory records decisions that shape kDrive for iOS, including target bou
 * [ADR-0004: Serialize File Provider working-set enumeration](0004-serialize-file-provider-working-set-enumeration.md)
 * [ADR-0005: Bound and prioritize Spotlight indexing](0005-bound-and-prioritize-spotlight-indexing.md)
 * [ADR-0006: Preserve the trust level of shared content](0006-preserve-the-trust-level-of-shared-content.md)
+* [ADR-0007: Use lazy dependency resolution during app startup](0007-use-lazy-dependency-resolution-during-app-startup.md)
