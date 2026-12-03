@@ -14,6 +14,13 @@ Infomaniak kDrive — a production iOS cloud storage client supporting iPhone, i
 - **Commit style:** Conventional Commits (message must begin with an uppercase letter, e.g. `fix: Prevent direct children duplication during deletion`)
 - **Tool version manager:** Mise (https://mise.jdx.dev/)
 
+## Architecture Decisions
+
+- Before making or reviewing an architecture-affecting change, scan the [ADR index](Docs/decisions/README.md) and read the records relevant to the affected code.
+- Treat accepted ADRs as design constraints, including any documented exceptions. If a change conflicts with an accepted ADR, cite the decision and explain the conflict. If the change intentionally replaces the decision, add a new ADR and link it to the superseded one.
+- For significant architectural choices, record one decision per file in `Docs/decisions/`. Follow the [ADR guide](Docs/decisions/README.md), copy the [MADR template](Docs/decisions/adr-template.md) to the next numbered `NNNN-title-with-dashes.md` file, and update the index in the same commit.
+- In the PR summary, cite the ADRs that shaped the change.
+
 ## Context Map
 
 ```
@@ -136,12 +143,6 @@ ios-kDrive/
 ```
 
 ## Local Norms
-
-### Architecture Decisions
-
-For significant architectural choices and changes, record one decision per file in `Docs/decisions/`. Follow the
-[ADR guide](Docs/decisions/README.md), copy the [MADR template](Docs/decisions/adr-template.md) to the next numbered
-`NNNN-title-with-dashes.md` file, and update the index in the same commit.
 
 ### Command Patterns
 
