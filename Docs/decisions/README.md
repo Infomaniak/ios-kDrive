@@ -9,6 +9,10 @@ This directory records decisions that shape kDrive for iOS, including target bou
 3. Use `proposed` for an open decision and `accepted` once agreed. When documenting an older decision, cite the evidence and note any unknown rationale or alternatives. Add optional metadata such as `date` only when it is known.
 4. Add the numbered record to the index below in the same commit. If a new decision replaces an accepted one, keep the old file, mark its status `superseded by ADR-NNNN`, and link the two records.
 
+## Validate changes
+
+Run `python3 scripts/validate_adrs.py` from the repository root before opening a PR. The **ADR validation** check runs the same command in CI. It checks filenames, status, required MADR headings, leftover template placeholders, index entries, supersession links, and repository-relative link paths. CI checks path spelling on a case-sensitive filesystem. External URLs are never fetched.
+
 ## Decisions
 
 * [ADR-0001: Centralize app resources in kDriveResources](0001-centralize-app-resources-in-kdrive-resources.md)
