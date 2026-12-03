@@ -7,7 +7,7 @@ This directory records decisions that shape kDrive for iOS, including target bou
 1. Copy [`adr-template.md`](adr-template.md) into this directory. Use the next unused number after the highest existing one and a short, lowercase, hyphenated filename: `NNNN-title-with-dashes.md`. Keep one decision per file.
 2. Use [MADR 4.0](https://adr.github.io/madr/): describe the problem, list the options considered, and state what was chosen and why. Include consequences and how to confirm the decision where useful. Link to the supporting issue, PR, implementation, or tests.
 3. Use `proposed` for an open decision and `accepted` once agreed. When documenting an older decision, cite the evidence and note any unknown rationale or alternatives. Add optional metadata such as `date` only when it is known.
-4. Add the numbered record to the index below in the same commit. If a new decision replaces an accepted one, keep the old file, mark its status `superseded by ADR-NNNN`, and link the two records.
+4. Add the numbered record to the index below in the same commit. If a new decision replaces an accepted one, keep the old file, mark its status `superseded by ADR-NNNN`, and link the two records. A replacement chain must end at a record that has not been superseded.
 
 ## Validate changes
 

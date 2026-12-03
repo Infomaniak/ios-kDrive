@@ -131,6 +131,33 @@ def validate_index(records, errors):
         errors.append(f"README.md: missing index entry for {records[number].name}")
 
 
+def validate_supersession(records, superseded, links, errors):
+    replacements = {}
+    for number, replacement in superseded.items():
+        if replacement is None:
+            continue
+        if replacement == number or replacement not in records:
+            errors.append(f"{records[number].name}: invalid replacement ADR-{replacement}")
+            continue
+        replacements[number] = replacement
+        if records[replacement] not in links[number] or records[number] not in links[replacement]:
+            errors.append(f"{records[number].name}: ADR-{number} and ADR-{replacement} must link to each other")
+
+    checked = set()
+    for start in replacements:
+        positions = {}
+        current = start
+        while current in replacements and current not in checked:
+            if current in positions:
+                cycle = list(positions)[positions[current]:] + [current]
+                chain = " -> ".join(f"ADR-{number}" for number in cycle)
+                errors.append(f"{records[current].name}: circular supersession: {chain}")
+                break
+            positions[current] = len(positions)
+            current = replacements[current]
+        checked.update(positions)
+
+
 def main():
     errors = []
     records = {}
@@ -153,14 +180,7 @@ def main():
     for number, path in records.items():
         superseded[number], links[number] = validate_record(path, placeholders, errors)
 
-    for number, replacement in superseded.items():
-        if replacement is None:
-            continue
-        if replacement == number or replacement not in records:
-            errors.append(f"{records[number].name}: invalid replacement ADR-{replacement}")
-        elif records[replacement] not in links[number] or records[number] not in links[replacement]:
-            errors.append(f"{records[number].name}: ADR-{number} and ADR-{replacement} must link to each other")
-
+    validate_supersession(records, superseded, links, errors)
     validate_index(records, errors)
     if errors:
         print("ADR validation failed:\n- " + "\n- ".join(errors), file=sys.stderr)
