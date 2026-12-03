@@ -5,6 +5,7 @@ Before reading this file, please read AGENTS.md to learn more about the project 
 ## Pull Request Review Instructions
 
 - Review changed code against all applicable rules in AGENTS.md, especially Local Norms and the PR Checklist. Treat these as review criteria.
+- For architecture-affecting PRs, read the applicable records in the [ADR index](../Docs/decisions/README.md) and cite the decision when flagging a conflict.
 - Flag concrete violations introduced or modified by the pull request. Explain the applicable rule and suggest a compliant correction.
 - Respect the wording of each rule: preferences allow justified exceptions.
 - For off-actor async work, flag Task.detached used solely to leave the caller's actor. Prefer an @concurrent async function called from Task { ... }, as specified in AGENTS.md.
