@@ -228,7 +228,6 @@ Commit the generated `kDrive/Resources/package-list.json` with dependency update
 
 - When updating TestFlight changelogs, amend the existing notes and keep descriptions high-level.
 - Write new tests with Swift Testing (`import Testing`, `@Suite`, `@Test`, `#expect`, and `#require`) rather than XCTest.
-- Resetting previous upload errors on reauthentication is acceptable, consistent with background-upload behavior.
 
 ## Self-correction
 

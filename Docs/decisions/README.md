@@ -12,3 +12,4 @@ This directory records decisions that shape kDrive for iOS, including target bou
 ## Decisions
 
 * [ADR-0001: Centralize app resources in kDriveResources](0001-centralize-app-resources-in-kdrive-resources.md)
+* [ADR-0002: Preserve uploads through involuntary disconnection](0002-preserve-uploads-through-involuntary-disconnection.md)
