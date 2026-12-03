@@ -15,3 +15,4 @@ This directory records decisions that shape kDrive for iOS, including target bou
 * [ADR-0002: Preserve uploads through involuntary disconnection](0002-preserve-uploads-through-involuntary-disconnection.md)
 * [ADR-0003: Share background expiration protection across upload queues](0003-share-background-expiration-protection-across-upload-queues.md)
 * [ADR-0004: Serialize File Provider working-set enumeration](0004-serialize-file-provider-working-set-enumeration.md)
+* [ADR-0005: Bound and prioritize Spotlight indexing](0005-bound-and-prioritize-spotlight-indexing.md)
