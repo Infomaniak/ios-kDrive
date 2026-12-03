@@ -11,15 +11,15 @@ File Provider can call `enumerateItems` on a working-set enumerator while an ear
 ## Considered Options
 
 * Cancel and replace the task on each request (previous design).
-* Queue requests in arrival order and use one consumer per working-set enumerator.
+* Enqueue requests in a stream and use one consumer per working-set enumerator.
 
 ## Decision Outcome
 
-Chosen option: use one consumer per enumerator, because it preserves request order without sharing mutable task state. Invalidation cancels the consumer and closes the request stream. The consumer checks cancellation before delivering items and again before sending the completion callback.
+Chosen option: use one consumer per enumerator, because it processes requests in stream enqueue order without sharing mutable task state. Concurrent submissions have no separate callback arrival-order guarantee. Invalidation cancels the consumer and closes the request stream. The consumer checks cancellation before delivering items and again before sending the completion callback.
 
 ### Consequences
 
-* Later requests wait for earlier requests on the same enumerator instead of cancelling them. Other enumerators can continue independently.
+* Later-enqueued requests wait for earlier-enqueued requests on the same enumerator instead of cancelling them. Other enumerators can continue independently.
 * Invalidation discards queued and subsequent requests. In-flight work stops at the next cancellation check and may be discarded without a completion callback.
 
 ### Confirmation
