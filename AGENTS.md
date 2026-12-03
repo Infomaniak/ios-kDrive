@@ -197,7 +197,7 @@ Commit the generated `kDrive/Resources/package-list.json` with dependency update
 - **API layer:** Extend `DriveApiFetcher` for API operations. Create focused extensions (`+Upload`, `+Listing`, `+Share`).
 - **Endpoint definitions:** Define API endpoints in `Endpoint.swift` and extend with `Endpoint+Files.swift`, `Endpoint+Share.swift`, etc.
 - **Deep links:** Share matching scheme and host constants between URL construction and parsing; reuse existing constants where available.
-- **Concurrency:** Prefer native Swift `async/await`, structured concurrency, and actor isolation for shared mutable state. Avoid explicit locks and DispatchQueue-based synchronization when native concurrency mechanisms can express the solution. When bridging synchronous framework callbacks to actors, preserve required ordering and lifecycle semantics explicitly.
+- **Concurrency:** Prefer `async/await`, structured concurrency, and actor isolation over locks and queues for shared state. Preserve callback ordering and lifecycle guarantees explicitly. See [ADR-0008](Docs/decisions/0008-prefer-actor-isolation-for-shared-mutable-state.md).
 - **Off-actor work:** Prefer `@concurrent` async functions called from `Task { ... }` over `Task.detached` when the goal is to run work off the caller's actor.
 - **Data persistence:** Realm models must be thread-safe; use `RealmAccessor` for background writes.
 - **Realm migrations:** Any schema-affecting change to a Realm `Object` or `EmbeddedObject` must increment the matching `RealmSchemaVersion` (`drive` or `upload`) in `kDriveCore/Data/Cache/DriveFileManager/DriveFileManagerConstants.swift`. Update the corresponding migration block when existing data needs migration.
