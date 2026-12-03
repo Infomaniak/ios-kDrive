@@ -23,7 +23,7 @@ Chosen option: keep full index rebuilds bounded and prioritize favorites and off
 
 ### Confirmation
 
-Review the candidate sort and per-drive limit in [`SpotlightIndexer.swift`](../../kDriveCore/App%20Intents/SpotlightIndexer.swift). [`SceneDelegate.swift`](../../kDrive/SceneDelegate.swift) starts the full rebuild in the background after scene setup refreshes the cache.
+Review the candidate sort and per-drive limit in [`SpotlightIndexer.swift`](../../kDriveCore/App%20Intents/SpotlightIndexer.swift). [`SceneDelegate.swift`](../../kDrive/SceneDelegate.swift) starts the full rebuild in the background after the scene setup's refresh routine returns, including when that routine handles a refresh error.
 
 ## More Information
 
