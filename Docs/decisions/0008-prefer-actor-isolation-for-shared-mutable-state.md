@@ -27,7 +27,7 @@ Chosen option: prefer actor isolation and structured concurrency where they can 
 
 ### Confirmation
 
-[`DynamicIslandTaskCompletion.swift`](../../kDriveCore/Data/Upload/DynamicIslandTaskCompletion.swift) owns completion state on `MainActor` and claims completion before awaiting cleanup. [`UTDynamicIslandTaskCompletion.swift`](../../kDriveTests/kDriveCore/UTDynamicIslandTaskCompletion.swift) covers competing callbacks and completion after cleanup. [ADR-0004](0004-serialize-file-provider-working-set-enumeration.md) documents a separate example of preserving callback order with a single consumer.
+[`DynamicIslandTaskCompletion.swift`](../../kDriveCore/Data/Upload/DynamicIslandTaskCompletion.swift) owns completion state on `MainActor` and claims completion before awaiting cleanup. [`UTDynamicIslandTaskCompletion.swift`](../../kDriveTests/kDriveCore/UTDynamicIslandTaskCompletion.swift) covers competing callbacks and completion after cleanup. [ADR-0004](0004-serialize-file-provider-working-set-enumeration.md) shows a single consumer processing requests in stream enqueue order.
 
 ## More Information
 
