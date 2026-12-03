@@ -10,12 +10,12 @@ Spotlight makes kDrive files discoverable outside the app, but a drive can conta
 
 ## Considered Options
 
-* Build a bounded index without giving favorites and offline files explicit priority (initial design).
+* Build a bounded index ordered by most recently modified files (initial design).
 * Keep indexing bounded and give favorites and offline files priority.
 
 ## Decision Outcome
 
-Chosen option: keep indexing bounded and prioritize favorites and offline files, because the index should surface useful files within the amount of work the app can do on-device.
+Chosen option: keep full index rebuilds bounded and prioritize favorites and offline files, so they are more likely to appear within the existing limit. A full rebuild selects up to 500 eligible cached items per drive, ordered by favorite status first, then offline availability, then most recently modified. The original changes do not document why 500 was chosen.
 
 ### Consequences
 
@@ -23,7 +23,7 @@ Chosen option: keep indexing bounded and prioritize favorites and offline files,
 
 ### Confirmation
 
-Review the candidate selection and limits in [`SpotlightIndexer.swift`](../../kDriveCore/App%20Intents/SpotlightIndexer.swift) and [`KDriveFileEntity.swift`](../../kDriveCore/App%20Intents/KDriveFileEntity.swift). [`SceneDelegate.swift`](../../kDrive/SceneDelegate.swift) starts indexing in the background after scene setup refreshes the cache.
+Review the candidate sort and per-drive limit in [`SpotlightIndexer.swift`](../../kDriveCore/App%20Intents/SpotlightIndexer.swift). [`SceneDelegate.swift`](../../kDrive/SceneDelegate.swift) starts the full rebuild in the background after scene setup refreshes the cache.
 
 ## More Information
 
