@@ -6,24 +6,25 @@ status: accepted
 
 ## Context and Problem Statement
 
-The system can ask the File Provider extension to enumerate working-set changes while another request is in flight, or invalidate the enumerator while it is still processing a request. The enumerator needs to order change requests and handle invalidation without leaving observers waiting for completion.
+File Provider can call `enumerateItems` on a working-set enumerator while an earlier request is in flight. Previously, a new request cancelled the previous task, and a later request could start enumeration again after invalidation. The enumerator needs to preserve request order and stop accepting work once invalidated.
 
 ## Considered Options
 
-* Process each request independently (previous design).
-* Serialize change requests per working-set enumerator and coordinate them with invalidation.
+* Cancel and replace the task on each request (previous design).
+* Queue requests in arrival order and use one consumer per working-set enumerator.
 
 ## Decision Outcome
 
-Chosen option: serialize change requests, because the enumerator must process changes in order and complete observers even when it is invalidated. Invalidation cancels outstanding requests instead of letting them continue on an invalidated enumerator.
+Chosen option: use one consumer per enumerator, because it preserves request order without sharing mutable task state. Invalidation cancels the consumer and closes the request stream. The consumer checks cancellation before delivering items and again before sending the completion callback.
 
 ### Consequences
 
-* Later requests wait for earlier requests on the same enumerator. Other enumerators can continue independently.
+* Later requests wait for earlier requests on the same enumerator instead of cancelling them. Other enumerators can continue independently.
+* Invalidation discards queued and subsequent requests. In-flight work stops at the next cancellation check and may be discarded without a completion callback.
 
 ### Confirmation
 
-[`WorkingSetEnumerator.swift`](../../kDriveFileProvider/Enumerators/WorkingSetEnumerator.swift) implements request serialization and invalidation. [`UTWorkingSetEnumerator.swift`](../../kDriveTests/kDriveCore/FileProvider/UTWorkingSetEnumerator.swift) covers the request lifecycle.
+[`WorkingSetEnumerator.swift`](../../kDriveFileProvider/Enumerators/WorkingSetEnumerator.swift) implements the request stream and cancellation checks. [`UTWorkingSetEnumerator.swift`](../../kDriveTests/kDriveCore/FileProvider/UTWorkingSetEnumerator.swift) covers request order, invalidation with work in flight or queued, and invalidation during item delivery.
 
 ## More Information
 
