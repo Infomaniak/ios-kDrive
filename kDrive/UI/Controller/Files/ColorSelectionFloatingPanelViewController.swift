@@ -68,6 +68,7 @@ class ColorSelectionFloatingPanelViewController: UICollectionViewController {
     var files = [File]()
 
     var completionHandler: ((Bool) -> Void)?
+    var onColorSelected: (() -> Void)?
 
     // MARK: - Public methods
 
@@ -174,6 +175,7 @@ class ColorSelectionFloatingPanelViewController: UICollectionViewController {
         let color = folderColors[indexPath.row]
         let frozenFiles = files.map { $0.freeze() }
         matomo.track(eventWithCategory: .colorFolder, name: "switch")
+        onColorSelected?()
         Task {
             do {
                 let canBeColoredFiles = frozenFiles.filter { $0.canBeColored }

@@ -99,9 +99,14 @@ extension MultipleSelectionFloatingPanelViewController {
                                       driveFileManager: driveFileManager,
                                       from: self,
                                       presentingParent: presentingParent,
-                                      group: group) { isSuccess in
-            self.success = isSuccess
-        }
+                                      group: group,
+                                      onColorSelected: { [weak self] in
+                                          guard let self else { return }
+                                          trackBulkAction(action: .folderColor, files: files, category: matomoCategory)
+                                      },
+                                      completion: { isSuccess in
+                                          self.success = isSuccess
+                                      })
     }
 
     private func upsaleColorAction() {
