@@ -20,3 +20,4 @@ This directory records decisions that shape kDrive for iOS, including target bou
 * [ADR-0007: Use lazy dependency resolution during app startup](0007-use-lazy-dependency-resolution-during-app-startup.md)
 * [ADR-0008: Prefer actor isolation for shared mutable state](0008-prefer-actor-isolation-for-shared-mutable-state.md)
 * [ADR-0009: Route background Realm writes through RealmAccessor](0009-route-background-realm-writes-through-realm-accessor.md)
+* [ADR-0010: Centralize Drive API operations in kDriveCore](0010-centralize-drive-api-operations-in-kdrive-core.md)
