@@ -19,3 +19,4 @@ This directory records decisions that shape kDrive for iOS, including target bou
 * [ADR-0006: Preserve the trust level of shared content](0006-preserve-the-trust-level-of-shared-content.md)
 * [ADR-0007: Use lazy dependency resolution during app startup](0007-use-lazy-dependency-resolution-during-app-startup.md)
 * [ADR-0008: Prefer actor isolation for shared mutable state](0008-prefer-actor-isolation-for-shared-mutable-state.md)
+* [ADR-0009: Route background Realm writes through RealmAccessor](0009-route-background-realm-writes-through-realm-accessor.md)

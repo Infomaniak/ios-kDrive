@@ -199,7 +199,7 @@ Commit the generated `kDrive/Resources/package-list.json` with dependency update
 - **Deep links:** Share matching scheme and host constants between URL construction and parsing; reuse existing constants where available.
 - **Concurrency:** Prefer `async/await`, structured concurrency, and actor isolation over locks and queues for shared state. Preserve callback ordering and lifecycle guarantees explicitly. See [ADR-0008](Docs/decisions/0008-prefer-actor-isolation-for-shared-mutable-state.md).
 - **Off-actor work:** Prefer `@concurrent` async functions called from `Task { ... }` over `Task.detached` when the goal is to run work off the caller's actor.
-- **Data persistence:** Realm models must be thread-safe; use `RealmAccessor` for background writes.
+- **Data persistence:** Use `RealmAccessor`-backed transactions for background writes and keep live Realm objects on their owning thread. See [ADR-0009](Docs/decisions/0009-route-background-realm-writes-through-realm-accessor.md).
 - **Realm migrations:** Any schema-affecting change to a Realm `Object` or `EmbeddedObject` must increment the matching `RealmSchemaVersion` (`drive` or `upload`) in `kDriveCore/Data/Cache/DriveFileManager/DriveFileManagerConstants.swift`. Update the corresponding migration block when existing data needs migration.
 - **Manager pattern:** Core data managers follow the *Manager naming (AccountManager, DriveFileManager, DriveInfosManager, AvailableOfflineManager).
 - **File Provider:** `BackgroundUploadSessionManager` and `BackgroundDownloadSessionManager` handle background upload/download.
