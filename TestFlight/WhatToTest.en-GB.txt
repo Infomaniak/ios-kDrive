@@ -2,3 +2,6 @@
 - Imported files waiting to upload are now kept when cleaning up local storage
 - Improved folder sync in the Files app
 - Strengthened security when streaming videos from kDrive
+- Audio and video players now share the same controls, including AirPlay for audio
+- Playback position is preserved more reliably
+- Removed folders no longer linger in the file list
