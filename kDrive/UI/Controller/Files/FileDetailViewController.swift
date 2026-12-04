@@ -258,7 +258,7 @@ class FileDetailViewController: UIViewController, SceneStateRestorable {
             do {
                 let currentFile = try await driveFileManager.file(proxyFile, forceRefresh: true)
 
-                let isWithinSameDrive = driveFileManager.driveId == proxyFile.driveId
+                let isWithinSameDrive = proxyFile.isInSameDrive(as: driveFileManager.drive)
                 var currentFileAccess: FileAccess?
 
                 if isWithinSameDrive && currentFile.capabilities.canShare {

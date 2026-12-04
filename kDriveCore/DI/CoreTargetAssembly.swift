@@ -149,6 +149,9 @@ open class CoreTargetAssembly: TargetAssembly {
             Factory(type: DynamicIslandUploadProgressTracker.self) { _, _ in
                 DynamicIslandUploadProgressTracker()
             },
+            Factory(type: DriveFileManagerResolvable.self) { _, _ in
+                DriveFileManagerResolver()
+            },
             Factory(type: UploadServiceDataSourceable.self) { _, resolver in
                 try resolver.resolve(type: UploadServiceable.self,
                                      forCustomTypeIdentifier: nil,

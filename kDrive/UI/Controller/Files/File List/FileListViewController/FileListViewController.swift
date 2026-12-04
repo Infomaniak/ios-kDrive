@@ -32,6 +32,7 @@ class FileListViewController: UICollectionViewController, SceneStateRestorable {
     @LazyInjectService var matomo: MatomoUtils
     @LazyInjectService var accountManager: AccountManageable
     @LazyInjectService var router: AppNavigable
+    @LazyInjectService var driveFileManagerResolvable: DriveFileManagerResolvable
 
     private static let logger = Logger(category: "FileListViewController")
 
@@ -550,7 +551,11 @@ class FileListViewController: UICollectionViewController, SceneStateRestorable {
                 return
             }
             let fileInformationsViewController = FileActionsFloatingPanelViewController(frozenFile: file,
-                                                                                        driveFileManager: driveFileManager)
+                                                                                        driveFileManager: driveFileManagerResolvable
+                                                                                            .manager(
+                                                                                                for: file,
+                                                                                                in: driveFileManager
+                                                                                            ))
 
             fileInformationsViewController.presentingParent = self
             fileInformationsViewController.normalFolderHierarchy = viewModel.configuration.normalFolderHierarchy
@@ -667,7 +672,11 @@ class FileListViewController: UICollectionViewController, SceneStateRestorable {
     func makeContextMenuQuickActions(indexPath: IndexPath) -> [UIAction] {
         guard let file = getDisplayedFile(at: indexPath) else { return [] }
         let fileInformationsViewController = FileActionsFloatingPanelViewController(frozenFile: file,
-                                                                                    driveFileManager: driveFileManager,
+                                                                                    driveFileManager: driveFileManagerResolvable
+                                                                                        .manager(
+                                                                                            for: file,
+                                                                                            in: driveFileManager
+                                                                                        ),
                                                                                     sourceView: collectionView
                                                                                         .cellForItem(at: indexPath) ??
                                                                                         collectionView)
@@ -733,9 +742,10 @@ class FileListViewController: UICollectionViewController, SceneStateRestorable {
 
     func onFilePresented(_ file: File) {
         #if !ISEXTENSION
+        let (previewFiles, fileDriveFileManager) = viewModel.filesToPresent(for: file)
         filePresenter.present(for: file,
-                              files: viewModel.files,
-                              driveFileManager: viewModel.driveFileManager,
+                              files: previewFiles,
+                              driveFileManager: fileDriveFileManager,
                               normalFolderHierarchy: viewModel.configuration.normalFolderHierarchy,
                               presentationOrigin: viewModel.configuration.presentationOrigin)
         #endif
