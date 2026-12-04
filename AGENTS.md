@@ -14,6 +14,13 @@ Infomaniak kDrive — a production iOS cloud storage client supporting iPhone, i
 - **Commit style:** Conventional Commits (message must begin with an uppercase letter, e.g. `fix: Prevent direct children duplication during deletion`)
 - **Tool version manager:** Mise (https://mise.jdx.dev/)
 
+## Architecture Decisions
+
+- Before making or reviewing an architecture-affecting change, scan the [ADR index](Docs/decisions/README.md) and read the records relevant to the affected code.
+- Treat accepted ADRs as design constraints, including any documented exceptions. If a change conflicts with an accepted ADR, cite the decision and explain the conflict. If the change intentionally replaces the decision, add a new ADR and link it to the superseded one.
+- For significant architectural choices, record one decision per file in `Docs/decisions/`. Follow the [ADR guide](Docs/decisions/README.md), copy the [MADR template](Docs/decisions/adr-template.md) to the next numbered `NNNN-title-with-dashes.md` file, and update the index in the same commit.
+- In the PR summary, cite the ADRs that shaped the change.
+
 ## Context Map
 
 ```
@@ -97,7 +104,7 @@ ios-kDrive/
 │   ├── VideoPlayer/             #   Video playback
 │   ├── FileProvider/            #   File Provider metadata, services, and action reduction
 │   └── DI/                      #   Dependency Injection
-│       └── FactoryService.swift
+│       └── CoreTargetAssembly.swift  # Core service factories
 │
 ├── kDriveResources (target)     # Generated resources framework; sources assets/localizations from kDrive/Resources
 ├── kDriveFileProvider/          # Files app integration (NSFileProviderExtension)
@@ -114,6 +121,9 @@ ios-kDrive/
 ├── kDriveUITests/               # UI automation tests
 ├── kDriveTestShared/            # Shared test utilities
 ├── TestFlight/                 # English and French TestFlight release notes
+├── Docs/                        # Project documentation
+│   ├── decisions/               # Architecture Decision Records, index, and MADR template
+│   └── test_booklet.MD          # Manual test scenarios
 ├── Tuist/                       # Tuist configuration
 │   ├── Package.swift            #   SPM dependency declarations
 │   └── ProjectDescriptionHelpers/   # Build helpers & constants
@@ -123,6 +133,7 @@ ios-kDrive/
 ├── ci_scripts/                  # Xcode Cloud CI — DO NOT run locally
 ├── .github/
 │   ├── github-app.yml           # GitHub app session setup and build/run commands
+│   ├── instructions/           # kDrive security review guidance
 │   └── workflows/              # GitHub Actions
 ├── .swiftlint.yml               # SwiftLint rules
 ├── .swiftformat                 # SwiftFormat config
@@ -182,14 +193,13 @@ Commit the generated `kDrive/Resources/package-list.json` with dependency update
 - **SwiftUI (when used):** Property wrappers must be private (`@State`, `@StateObject`, etc.).
 - **Localized strings:** Use localized string keys from `kDriveResources` — never raw string literals.
 - **Icons:** Reuse icons from `kDrive/Resources/Assets.xcassets` via the generated `KDriveResourcesAsset` accessors (e.g. `KDriveResourcesAsset.close.image`) before falling back to SF Symbols. Use SF Symbols only when no suitable existing icon is available in that catalog.
-- **DI:** Use `@InjectService` from InfomaniakDI for dependency injection; register via `FactoryService` in kDriveCore.
-- **Early-start DI:** Prefer `@LazyInjectService` during early app startup to prevent DI resolution deadlocks.
-- **API layer:** Extend `DriveApiFetcher` for API operations. Create focused extensions (`+Upload`, `+Listing`, `+Share`).
-- **Endpoint definitions:** Define API endpoints in `Endpoint.swift` and extend with `Endpoint+Files.swift`, `Endpoint+Share.swift`, etc.
+- **DI:** Use `@InjectService` from InfomaniakDI for dependency injection. Register core services in [`CoreTargetAssembly.swift`](kDriveCore/DI/CoreTargetAssembly.swift).
+- **Early-start DI:** Prefer `@LazyInjectService` during early app startup. See [ADR-0007](Docs/decisions/0007-use-lazy-dependency-resolution-during-app-startup.md).
+- **Drive API:** Add authenticated API calls to `DriveApiFetcher` and URL definitions to `Endpoint`, using focused extensions. See [ADR-0010](Docs/decisions/0010-centralize-drive-api-operations-in-kdrive-core.md) for public shares and dedicated transfers.
 - **Deep links:** Share matching scheme and host constants between URL construction and parsing; reuse existing constants where available.
-- **Concurrency:** Prefer native Swift `async/await`, structured concurrency, and actor isolation for shared mutable state. Avoid explicit locks and DispatchQueue-based synchronization when native concurrency mechanisms can express the solution. When bridging synchronous framework callbacks to actors, preserve required ordering and lifecycle semantics explicitly.
+- **Concurrency:** Prefer `async/await`, structured concurrency, and actor isolation over locks and queues for shared state. Preserve callback ordering and lifecycle guarantees explicitly. See [ADR-0008](Docs/decisions/0008-prefer-actor-isolation-for-shared-mutable-state.md).
 - **Off-actor work:** Prefer `@concurrent` async functions called from `Task { ... }` over `Task.detached` when the goal is to run work off the caller's actor.
-- **Data persistence:** Realm models must be thread-safe; use `RealmAccessor` for background writes.
+- **Data persistence:** Use `RealmAccessor`-backed transactions for background writes and keep live Realm objects on their owning thread. See [ADR-0009](Docs/decisions/0009-route-background-realm-writes-through-realm-accessor.md).
 - **Realm migrations:** Any schema-affecting change to a Realm `Object` or `EmbeddedObject` must increment the matching `RealmSchemaVersion` (`drive` or `upload`) in `kDriveCore/Data/Cache/DriveFileManager/DriveFileManagerConstants.swift`. Update the corresponding migration block when existing data needs migration.
 - **Manager pattern:** Core data managers follow the *Manager naming (AccountManager, DriveFileManager, DriveInfosManager, AvailableOfflineManager).
 - **File Provider:** `BackgroundUploadSessionManager` and `BackgroundDownloadSessionManager` handle background upload/download.
@@ -219,7 +229,6 @@ Commit the generated `kDrive/Resources/package-list.json` with dependency update
 
 - When updating TestFlight changelogs, amend the existing notes and keep descriptions high-level.
 - Write new tests with Swift Testing (`import Testing`, `@Suite`, `@Test`, `#expect`, and `#require`) rather than XCTest.
-- Resetting previous upload errors on reauthentication is acceptable, consistent with background-upload behavior.
 
 ## Self-correction
 
