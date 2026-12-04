@@ -2,3 +2,6 @@
 - Les fichiers importés en attente d’envoi sont désormais conservés lors du nettoyage du stockage local
 - Synchronisation plus fiable des dossiers dans l’app Fichiers
 - Sécurité renforcée lors de la lecture en ligne de vidéos depuis kDrive
+- Les lecteurs audio et vidéo partagent désormais les mêmes commandes, y compris AirPlay pour l’audio
+- La position de lecture est mieux conservée
+- Les dossiers supprimés ne restent plus affichés dans la liste des fichiers
