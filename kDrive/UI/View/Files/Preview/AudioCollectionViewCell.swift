@@ -93,7 +93,7 @@ final class AudioCollectionViewCell: PreviewCollectionViewCell {
             controlsView
         ])
         controlsView.subtitlesButton.isHidden = true
-        controlsView.airPlayButton.isHidden = true
+        controlsView.airPlayButton.prioritizesVideoDevices = false
         verticalStack.axis = .vertical
         verticalStack.alignment = .center
         verticalStack.spacing = 8
