@@ -632,6 +632,13 @@ class FileListViewController: UICollectionViewController, SceneStateRestorable {
                 if let driveError = error as? DriveError,
                    driveError == .objectNotFound {
                     navigationController?.popViewController(animated: true)
+                    // Only Concrete lists are backed by the drive cache; in-memory lists (e.g. Trash) must not delete
+                    // a cached file that shares the same ID, such as a folder restored in the meantime.
+                    if viewModel is ConcreteFileListViewModel {
+                        let directory = viewModel.currentDirectory.proxify()
+                        driveFileManager.removeDeletedFileLocally(directory)
+                    }
+                    UIConstants.showSnackBarIfNeeded(error: DriveError.objectNotFound)
                 } else {
                     UIConstants.showSnackBarIfNeeded(error: error)
                 }
