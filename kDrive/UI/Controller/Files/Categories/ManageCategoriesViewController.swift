@@ -89,7 +89,7 @@ final class ManageCategoriesViewController: UITableViewController {
         searchController.searchResultsUpdater = self
         searchController.searchBar.searchTextField.backgroundColor = KDriveResourcesAsset.backgroundCardViewColor.color
 
-        createButton.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonCreate
+        createButton.accessibilityLabel = KDriveResourcesStrings.buttonCreate
         navigationItem.searchController = searchController
         navigationItem.hidesSearchBarWhenScrolling = false
         let viewControllersCount = navigationController?.viewControllers.count ?? 0
@@ -101,7 +101,7 @@ final class ManageCategoriesViewController: UITableViewController {
                 target: self,
                 action: #selector(closeButtonPressed)
             )
-            closeButton.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonClose
+            closeButton.accessibilityLabel = KDriveResourcesStrings.buttonClose
             navigationItem.leftBarButtonItem = closeButton
         }
 
@@ -183,7 +183,7 @@ final class ManageCategoriesViewController: UITableViewController {
     }
 
     private func updateTitle() {
-        title = frozenFiles != nil ? KDriveResourcesStrings.Localizable.manageCategoriesTitle : KDriveResourcesStrings.Localizable
+        title = frozenFiles != nil ? KDriveResourcesStrings.manageCategoriesTitle : KDriveResourcesStrings
             .addCategoriesTitle
     }
 

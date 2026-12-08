@@ -33,7 +33,7 @@ class FileNameTableViewCell: UITableViewCell, UITextFieldDelegate {
 
         textField.setInfomaniakColors()
         textField.backgroundColor = KDriveResourcesAsset.backgroundCardViewColor.color
-        textField.setHint(KDriveResourcesStrings.Localizable.saveExternalFileInputFileName)
+        textField.setHint(KDriveResourcesStrings.saveExternalFileInputFileName)
         textField.delegate = self
         textField.addTarget(self, action: #selector(textFieldDidChange), for: .editingChanged)
 

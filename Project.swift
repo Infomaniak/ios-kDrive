@@ -39,19 +39,14 @@ let project = Project(name: "kDrive",
                                   bundleId: "com.infomaniak.drive",
                                   deploymentTargets: Constants.deploymentTarget,
                                   infoPlist: .file(path: "kDrive/Resources/Info.plist"),
-                                  sources: [.glob("kDrive/**", excluding: ["kDrive/**/*.xcassets"])],
+                                  sources: "kDrive/**",
                                   resources: [
                                       "kDrive/**/*.storyboard",
-                                      "kDrive/Resources/LaunchAssets.xcassets",
+                                      "kDrive/**/*.xcassets",
                                       "kDrive/Resources/AppIcon.icon/**",
-                                      "kDrive/**/InfoPlist.strings",
+                                      "kDrive/**/*.strings",
                                       "kDrive/**/*.xib",
-                                      .glob(pattern: "kDrive/**/*.json", excluding: [
-                                          "kDrive/**/*.xcassets/**",
-                                          "kDrive/Resources/illu_drop_box.json",
-                                          "kDrive/Resources/illu_photos.json",
-                                          "kDrive/Resources/illu_upgrade.json"
-                                      ]),
+                                      "kDrive/**/*.json",
                                       "kDrive/IAP/ProductIds.plist",
                                       "kDrive/**/PrivacyInfo.xcprivacy"
                                   ],
@@ -175,14 +170,7 @@ let project = Project(name: "kDrive",
                                   bundleId: "com.infomaniak.drive.resources",
                                   deploymentTargets: Constants.deploymentTarget,
                                   infoPlist: .default,
-                                  resources: [
-                                      "kDrive/Resources/Assets.xcassets",
-                                      "kDrive/**/*.strings",
-                                      "kDrive/**/*.stringsdict",
-                                      "kDrive/Resources/illu_drop_box.json",
-                                      "kDrive/Resources/illu_photos.json",
-                                      "kDrive/Resources/illu_upgrade.json"
-                                  ],
+                                  resources: ["kDriveResources/Resources/**"],
                                   settings: .settings(release: [
                                       "STRIP_STYLE": "non-global"
                                   ])),

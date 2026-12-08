@@ -41,7 +41,7 @@ class RegisterViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = KDriveResourcesStrings.Localizable.buttonSignIn
+        title = KDriveResourcesStrings.buttonSignIn
         setupProgressView()
         setupEstimatedProgressObserver()
         webView.load(URLRequest(url: URLConstants.signUp.url))

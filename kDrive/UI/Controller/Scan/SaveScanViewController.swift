@@ -68,7 +68,7 @@ final class SaveScanViewController: SaveFileViewController {
     override func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
         switch sections[section] {
         case .fileType:
-            return HomeTitleView.instantiate(title: KDriveResourcesStrings.Localizable.searchFilterTitle)
+            return HomeTitleView.instantiate(title: KDriveResourcesStrings.searchFilterTitle)
         default:
             return super.tableView(tableView, viewForHeaderInSection: section)
         }
@@ -117,13 +117,13 @@ extension SaveScanViewController {
         let parent = presentingViewController
         dismiss(animated: true) {
             parent?.dismiss(animated: true) {
-                UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.allUploadInProgress(filename))
+                UIConstants.showSnackBar(message: KDriveResourcesStrings.allUploadInProgress(filename))
             }
         }
     }
 
     private func showUploadError() {
-        UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.errorUpload)
+        UIConstants.showSnackBar(message: KDriveResourcesStrings.errorUpload)
     }
 }
 

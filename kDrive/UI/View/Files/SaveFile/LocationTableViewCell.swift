@@ -40,7 +40,7 @@ class LocationTableViewCell: InsetTableViewCell {
             titleLabel.text = drive.name
             logoImage.tintColor = UIColor(hex: drive.preferences.color)
         } else {
-            titleLabel.text = KDriveResourcesStrings.Localizable.selectDriveTitle
+            titleLabel.text = KDriveResourcesStrings.selectDriveTitle
             logoImage.tintColor = KDriveResourcesAsset.secondaryTextColor.color
         }
     }
@@ -49,14 +49,14 @@ class LocationTableViewCell: InsetTableViewCell {
         if let folder {
             if folder.isRoot {
                 configure(with: drive)
-                titleLabel.text = KDriveResourcesStrings.Localizable.allRootName(drive.name)
+                titleLabel.text = KDriveResourcesStrings.allRootName(drive.name)
             } else {
                 titleLabel.text = folder.formattedLocalizedName
                 logoImage.image = folder.icon
                 logoImage.tintColor = folder.tintColor
             }
         } else {
-            titleLabel.text = KDriveResourcesStrings.Localizable.selectFolderTitle
+            titleLabel.text = KDriveResourcesStrings.selectFolderTitle
             logoImage.image = KDriveResourcesAsset.folderFilled.image
         }
     }
@@ -64,11 +64,11 @@ class LocationTableViewCell: InsetTableViewCell {
     func configure(with filterType: FilterType, filters: Filters) {
         switch filterType {
         case .date:
-            titleLabel.text = filters.date?.localizedName ?? KDriveResourcesStrings.Localizable.searchFiltersSelectDate
+            titleLabel.text = filters.date?.localizedName ?? KDriveResourcesStrings.searchFiltersSelectDate
             logoImage.image = KDriveResourcesAsset.calendar.image
             logoImage.tintColor = KDriveResourcesAsset.iconColor.color
         case .type:
-            titleLabel.text = filters.fileType?.title ?? KDriveResourcesStrings.Localizable.searchFiltersSelectType
+            titleLabel.text = filters.fileType?.title ?? KDriveResourcesStrings.searchFiltersSelectType
             logoImage.image = filters.fileType?.icon ?? KDriveResourcesAsset.fileDefault.image
             switch filters.fileType {
             case .text:

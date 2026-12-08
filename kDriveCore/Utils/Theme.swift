@@ -50,7 +50,7 @@ public enum Theme: String, CaseIterable {
         case .light, .dark:
             return title
         case .system:
-            return KDriveResourcesStrings.Localizable.themeSettingsSystemDefaultLabel
+            return KDriveResourcesStrings.themeSettingsSystemDefaultLabel
         }
     }
 }

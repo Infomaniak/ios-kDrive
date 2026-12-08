@@ -373,16 +373,16 @@ class FileDetailViewController: UIViewController, SceneStateRestorable {
 
     @IBAction func addComment(_ sender: UIButton) {
         matomo.track(eventWithCategory: .comment, name: "add")
-        let messageAlert = AlertFieldViewController(title: KDriveResourcesStrings.Localizable.buttonAddComment,
-                                                    placeholder: KDriveResourcesStrings.Localizable.fileDetailsCommentsFieldName,
-                                                    action: KDriveResourcesStrings.Localizable.buttonSend,
+        let messageAlert = AlertFieldViewController(title: KDriveResourcesStrings.buttonAddComment,
+                                                    placeholder: KDriveResourcesStrings.fileDetailsCommentsFieldName,
+                                                    action: KDriveResourcesStrings.buttonSend,
                                                     loading: true) { [proxyFile = file.proxify()] body in
             do {
                 let newComment = try await self.driveFileManager.apiFetcher.addComment(to: proxyFile, body: body)
                 self.comments.insert(newComment, at: 0)
                 self.tableView.reloadSections([1], with: .automatic)
             } catch {
-                UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.errorAddComment)
+                UIConstants.showSnackBar(message: KDriveResourcesStrings.errorAddComment)
             }
         }
         present(messageAlert, animated: true)
@@ -458,11 +458,11 @@ class FileDetailViewController: UIViewController, SceneStateRestorable {
                 }
                 actionCompletion(true)
             } else {
-                UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.errorDelete)
+                UIConstants.showSnackBar(message: KDriveResourcesStrings.errorDelete)
                 actionCompletion(false)
             }
         } catch {
-            UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.errorDelete)
+            UIConstants.showSnackBar(message: KDriveResourcesStrings.errorDelete)
             actionCompletion(false)
         }
     }
@@ -481,11 +481,11 @@ class FileDetailViewController: UIViewController, SceneStateRestorable {
                 tableView.reloadRows(at: [indexPath], with: .automatic)
                 actionCompletion(true)
             } else {
-                UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.errorModification)
+                UIConstants.showSnackBar(message: KDriveResourcesStrings.errorModification)
                 actionCompletion(false)
             }
         } catch {
-            UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.errorModification)
+            UIConstants.showSnackBar(message: KDriveResourcesStrings.errorModification)
             actionCompletion(false)
         }
     }
@@ -597,7 +597,7 @@ extension FileDetailViewController: UITableViewDelegate, UITableViewDataSource {
                     return cell
                 case .creation:
                     let cell = tableView.dequeueReusableCell(type: FileInformationCreationTableViewCell.self, for: indexPath)
-                    cell.titleLabel.text = KDriveResourcesStrings.Localizable.fileDetailsInfosCreationDateTitle
+                    cell.titleLabel.text = KDriveResourcesStrings.fileDetailsInfosCreationDateTitle
                     if let creationDate = file.createdAt {
                         cell.creationLabel.text = Constants.formatDate(creationDate)
                     } else {
@@ -606,7 +606,7 @@ extension FileDetailViewController: UITableViewDelegate, UITableViewDataSource {
                     return cell
                 case .added:
                     let cell = tableView.dequeueReusableCell(type: FileInformationCreationTableViewCell.self, for: indexPath)
-                    cell.titleLabel.text = KDriveResourcesStrings.Localizable.fileDetailsInfosAddedDateTitle
+                    cell.titleLabel.text = KDriveResourcesStrings.fileDetailsInfosAddedDateTitle
                     cell.creationLabel.text = Constants.formatDate(file.addedAt)
                     return cell
                 case .location:
@@ -619,29 +619,29 @@ extension FileDetailViewController: UITableViewDelegate, UITableViewDataSource {
                     return cell
                 case .content:
                     let cell = tableView.dequeueReusableCell(type: FileInformationCreationTableViewCell.self, for: indexPath)
-                    cell.titleLabel.text = KDriveResourcesStrings.Localizable.fileDetailsInfoContent
+                    cell.titleLabel.text = KDriveResourcesStrings.fileDetailsInfoContent
                     // swiftlint:disable:next empty_count
                     if contentCount?.count == 0 {
-                        cell.creationLabel.text = KDriveResourcesStrings.Localizable.fileDetailsInfoEmptyFolder
+                        cell.creationLabel.text = KDriveResourcesStrings.fileDetailsInfoEmptyFolder
                     } else {
                         var content = [String]()
                         if contentCount!.directories > 0 {
-                            content.append(KDriveResourcesStrings.Localizable.fileDetailsInfoFolder(contentCount!.directories))
+                            content.append(KDriveResourcesStrings.fileDetailsInfoFolder(contentCount!.directories))
                         }
                         if contentCount!.files > 0 {
-                            content.append(KDriveResourcesStrings.Localizable.fileDetailsInfoFile(contentCount!.files))
+                            content.append(KDriveResourcesStrings.fileDetailsInfoFile(contentCount!.files))
                         }
                         cell.creationLabel.text = ListFormatter.localizedString(byJoining: content)
                     }
                     return cell
                 case .sizeAll:
                     let cell = tableView.dequeueReusableCell(type: FileInformationSizeTableViewCell.self, for: indexPath)
-                    cell.titleLabel.text = KDriveResourcesStrings.Localizable.fileDetailsInfosTotalSizeTitle
+                    cell.titleLabel.text = KDriveResourcesStrings.fileDetailsInfosTotalSizeTitle
                     cell.sizeLabel.text = file.getFileSize(withVersion: true)
                     return cell
                 case .size:
                     let cell = tableView.dequeueReusableCell(type: FileInformationSizeTableViewCell.self, for: indexPath)
-                    cell.titleLabel.text = KDriveResourcesStrings.Localizable.fileDetailsInfosOriginalSize
+                    cell.titleLabel.text = KDriveResourcesStrings.fileDetailsInfosOriginalSize
                     if file.isDirectory {
                         if isDirectorySizeLoading {
                             cell.setLoading(true)
@@ -742,9 +742,9 @@ extension FileDetailViewController: UITableViewDelegate, UITableViewDataSource {
 
         let deleteAction = UIContextualAction(style: .destructive, title: nil) { _, _, completionHandler in
             let deleteAlert = AlertTextViewController(
-                title: KDriveResourcesStrings.Localizable.buttonDelete,
-                message: KDriveResourcesStrings.Localizable.modalCommentDeleteDescription,
-                action: KDriveResourcesStrings.Localizable.buttonDelete,
+                title: KDriveResourcesStrings.buttonDelete,
+                message: KDriveResourcesStrings.modalCommentDeleteDescription,
+                action: KDriveResourcesStrings.buttonDelete,
                 destructive: true,
                 loading: true
             ) { [weak self] in
@@ -757,10 +757,10 @@ extension FileDetailViewController: UITableViewDelegate, UITableViewDataSource {
 
         let editAction = UIContextualAction(style: .normal, title: nil) { _, _, completionHandler in
             let editAlert = AlertFieldViewController(
-                title: KDriveResourcesStrings.Localizable.modalCommentAddTitle,
-                placeholder: KDriveResourcesStrings.Localizable.fileDetailsCommentsFieldName,
+                title: KDriveResourcesStrings.modalCommentAddTitle,
+                placeholder: KDriveResourcesStrings.fileDetailsCommentsFieldName,
                 text: self.comments[indexPath.row].body,
-                action: KDriveResourcesStrings.Localizable.buttonSave,
+                action: KDriveResourcesStrings.buttonSave,
                 loading: true
             ) { [weak self] body in
                 await self?.edit(at: indexPath, body: body, actionCompletion: completionHandler)
@@ -772,9 +772,9 @@ extension FileDetailViewController: UITableViewDelegate, UITableViewDataSource {
 
         let answerAction = UIContextualAction(style: .normal, title: nil) { _, _, completionHandler in
             let answerAlert = AlertFieldViewController(
-                title: KDriveResourcesStrings.Localizable.buttonAddComment,
-                placeholder: KDriveResourcesStrings.Localizable.fileDetailsCommentsFieldName,
-                action: KDriveResourcesStrings.Localizable.buttonSend,
+                title: KDriveResourcesStrings.buttonAddComment,
+                placeholder: KDriveResourcesStrings.fileDetailsCommentsFieldName,
+                action: KDriveResourcesStrings.buttonSend,
                 loading: true
             ) { [weak self] body in
                 await self?.answer(at: indexPath, reply: body, actionCompletion: completionHandler)
@@ -785,11 +785,11 @@ extension FileDetailViewController: UITableViewDelegate, UITableViewDataSource {
         }
 
         deleteAction.image = KDriveResourcesAsset.delete.image
-        deleteAction.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonDelete
+        deleteAction.accessibilityLabel = KDriveResourcesStrings.buttonDelete
         editAction.image = KDriveResourcesAsset.edit.image
-        editAction.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonEdit
+        editAction.accessibilityLabel = KDriveResourcesStrings.buttonEdit
         answerAction.image = KDriveResourcesAsset.reply.image
-        answerAction.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonSend
+        answerAction.accessibilityLabel = KDriveResourcesStrings.buttonSend
 
         var actions: [UIContextualAction] = [deleteAction, editAction, answerAction]
         if comments[indexPath.row].isResponse {

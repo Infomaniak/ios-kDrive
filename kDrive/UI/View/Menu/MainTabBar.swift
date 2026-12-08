@@ -169,7 +169,7 @@ final class MainTabBar: UITabBar {
         centerButton.setTitle("", for: .normal)
         centerButton.setImage(KDriveResourcesAsset.plus.image, for: .normal)
         centerButton.imageEdgeInsets = UIEdgeInsets(top: 8, left: 8, bottom: 8, right: 8)
-        centerButton.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonAdd
+        centerButton.accessibilityLabel = KDriveResourcesStrings.buttonAdd
         // Keep old button property
         centerButton.isEnabled = oldButton?.isEnabled ?? true
         // Shadow

@@ -85,8 +85,8 @@ public class DynamicIslandService: DynamicIslandServiceable {
 
         let request = BGContinuedProcessingTaskRequest(
             identifier: taskIdentifier,
-            title: KDriveResourcesStrings.Localizable.uploadingTitle,
-            subtitle: KDriveResourcesStrings.Localizable.dynamicIslandPreparationTitle
+            title: KDriveResourcesStrings.uploadingTitle,
+            subtitle: KDriveResourcesStrings.dynamicIslandPreparationTitle
         )
         request.strategy = .queue
 
@@ -205,8 +205,8 @@ public class DynamicIslandService: DynamicIslandServiceable {
         guard percentage != lastDisplayedPercentage else { return }
         lastDisplayedPercentage = percentage
         task.updateTitle(
-            KDriveResourcesStrings.Localizable.uploadInProgressTitle,
-            subtitle: KDriveResourcesStrings.Localizable.uploadInProgressSubTitle(percentage)
+            KDriveResourcesStrings.uploadInProgressTitle,
+            subtitle: KDriveResourcesStrings.uploadInProgressSubTitle(percentage)
         )
     }
 
@@ -246,16 +246,16 @@ public class DynamicIslandService: DynamicIslandServiceable {
 
         if uploadService.operationCount > 0 && status != .wifi && photoLibraryUploader.isWifiOnly {
             task.updateTitle(
-                KDriveResourcesStrings.Localizable.uploadNetworkErrorWifiRequired,
-                subtitle: KDriveResourcesStrings.Localizable.dynamicIslandUploadSuccessful(uploadedCount, totalCount)
+                KDriveResourcesStrings.uploadNetworkErrorWifiRequired,
+                subtitle: KDriveResourcesStrings.dynamicIslandUploadSuccessful(uploadedCount, totalCount)
             )
         } else {
             task.updateTitle(
-                KDriveResourcesStrings.Localizable.allUploadFinishedTitle,
+                KDriveResourcesStrings.allUploadFinishedTitle,
                 subtitle: uploadedCount > 1 ?
-                    KDriveResourcesStrings.Localizable.allUploadFinishedDescriptionPlural(uploadedCount)
-                    : KDriveResourcesStrings.Localizable
-                    .allUploadFinishedDescription(KDriveResourcesStrings.Localizable.fileDetailsInfoFile(1))
+                    KDriveResourcesStrings.allUploadFinishedDescriptionPlural(uploadedCount)
+                    : KDriveResourcesStrings
+                    .allUploadFinishedDescription(KDriveResourcesStrings.fileDetailsInfoFile(1))
             )
         }
         task.setTaskCompleted(success: true)
@@ -332,7 +332,7 @@ public class DynamicIslandService: DynamicIslandServiceable {
 
     private func sendFailureNotification(details: String) {
         let content = UNMutableNotificationContent()
-        content.title = KDriveResourcesStrings.Localizable.errorUpload
+        content.title = KDriveResourcesStrings.errorUpload
         content.subtitle = "DynamicIslandService"
         content.body = details
         content.sound = .default
@@ -354,13 +354,13 @@ public class DynamicIslandService: DynamicIslandServiceable {
             switch driveError {
             case .quotaExceeded:
                 return (
-                    KDriveResourcesStrings.Localizable.exceedQuotaTitle,
-                    KDriveResourcesStrings.Localizable.errorQuotaExceeded
+                    KDriveResourcesStrings.exceedQuotaTitle,
+                    KDriveResourcesStrings.errorQuotaExceeded
                 )
             case .productMaintenance, .driveMaintenance:
                 return (
-                    KDriveResourcesStrings.Localizable.maintenanceTitle,
-                    KDriveResourcesStrings.Localizable.tryAgainLater
+                    KDriveResourcesStrings.maintenanceTitle,
+                    KDriveResourcesStrings.tryAgainLater
                 )
             default:
                 break
@@ -369,14 +369,14 @@ public class DynamicIslandService: DynamicIslandServiceable {
 
         if error is FreeSpaceService.StorageIssues {
             return (
-                KDriveResourcesStrings.Localizable.insufficientSpaceTitle,
-                KDriveResourcesStrings.Localizable.insufficientSpaceDescription
+                KDriveResourcesStrings.insufficientSpaceTitle,
+                KDriveResourcesStrings.insufficientSpaceDescription
             )
         }
 
         return (
-            KDriveResourcesStrings.Localizable.errorTitle,
-            KDriveResourcesStrings.Localizable.openAppToContinue
+            KDriveResourcesStrings.errorTitle,
+            KDriveResourcesStrings.openAppToContinue
         )
     }
 }

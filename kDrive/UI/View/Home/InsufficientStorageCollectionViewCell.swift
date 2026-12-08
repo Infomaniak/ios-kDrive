@@ -67,10 +67,10 @@ class InsufficientStorageCollectionViewCell: InsetCollectionViewCell {
             "\(Constants.formatFileSize(drive.usedSize, decimals: 1, unit: false)) / \(Constants.formatFileSize(drive.size))"
 
         if drive.accountAdmin {
-            storageDescription.text = KDriveResourcesStrings.Localizable.notEnoughStorageDescription1
+            storageDescription.text = KDriveResourcesStrings.notEnoughStorageDescription1
             upgradeButton.isHidden = false
         } else {
-            storageDescription.text = KDriveResourcesStrings.Localizable.notEnoughStorageDescription2
+            storageDescription.text = KDriveResourcesStrings.notEnoughStorageDescription2
             upgradeButton.isHidden = true
         }
 

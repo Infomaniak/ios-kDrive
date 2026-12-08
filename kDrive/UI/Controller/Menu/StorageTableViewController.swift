@@ -52,7 +52,7 @@ final class StorageTableViewController: UITableViewController {
             right: UIConstants.Padding.medium
         )
 
-        title = KDriveResourcesStrings.Localizable.manageStorageTitle
+        title = KDriveResourcesStrings.manageStorageTitle
 
         updateTableViewContent()
 
@@ -166,7 +166,7 @@ final class StorageTableViewController: UITableViewController {
         let section = sections[indexPath.section]
         switch section {
         case .header:
-            cell.titleLabel.text = KDriveResourcesStrings.Localizable.manageStorageTotalStorageUsedTitle
+            cell.titleLabel.text = KDriveResourcesStrings.manageStorageTotalStorageUsedTitle
             cell.valueLabel.text = Constants.formatFileSize(Int64(totalSize), countStyle: .file)
             cell.selectionStyle = .none
         case .directories:
@@ -192,9 +192,9 @@ final class StorageTableViewController: UITableViewController {
         case .header:
             break
         case .directories:
-            sectionHeaderView.titleLabel.text = KDriveResourcesStrings.Localizable.manageStorageDirectoriesTitle
+            sectionHeaderView.titleLabel.text = KDriveResourcesStrings.manageStorageDirectoriesTitle
         case .files:
-            sectionHeaderView.titleLabel.text = KDriveResourcesStrings.Localizable.manageStorageCachedFileTitle
+            sectionHeaderView.titleLabel.text = KDriveResourcesStrings.manageStorageCachedFileTitle
         }
         return sectionHeaderView
     }
@@ -210,16 +210,16 @@ final class StorageTableViewController: UITableViewController {
         case .directories:
             guard indexPath.row != 0 else { return }
             storage = directories[indexPath.row]
-            message = KDriveResourcesStrings.Localizable.manageStorageModalClearCacheDirectoryDescription(storage.directoryTitle)
+            message = KDriveResourcesStrings.manageStorageModalClearCacheDirectoryDescription(storage.directoryTitle)
         case .files:
             storage = files[indexPath.row]
-            message = KDriveResourcesStrings.Localizable.manageStorageModalClearCacheFileDescription(storage.name)
+            message = KDriveResourcesStrings.manageStorageModalClearCacheFileDescription(storage.name)
         }
 
         let alertViewController = AlertTextViewController(
-            title: KDriveResourcesStrings.Localizable.manageStorageModalClearCacheTitle,
+            title: KDriveResourcesStrings.manageStorageModalClearCacheTitle,
             message: message,
-            action: KDriveResourcesStrings.Localizable.buttonClear,
+            action: KDriveResourcesStrings.buttonClear,
             destructive: true
         ) { [weak self] in
             Task {

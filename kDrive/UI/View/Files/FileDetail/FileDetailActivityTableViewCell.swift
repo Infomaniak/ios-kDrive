@@ -55,7 +55,7 @@ class FileDetailActivityTableViewCell: InsetTableViewCell {
     // swiftlint:disable:next cyclomatic_complexity
     func configure(with activity: FileActivity, file: File) {
         let user = activity.user
-        titleLabel.text = user?.displayName ?? KDriveResourcesStrings.Localizable.allUserAnonymous
+        titleLabel.text = user?.displayName ?? KDriveResourcesStrings.allUserAnonymous
 
         if let user {
             user.getAvatar { image in

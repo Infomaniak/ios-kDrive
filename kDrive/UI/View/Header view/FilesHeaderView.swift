@@ -83,7 +83,7 @@ class FilesHeaderView: UIView {
         sortButton.semanticContentAttribute = layoutDirection == .rightToLeft ? .forceLeftToRight : .forceRightToLeft
         sortButton.imageView?.contentMode = .scaleAspectFit
 
-        listOrGridButton.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonToggleDisplay
+        listOrGridButton.accessibilityLabel = KDriveResourcesStrings.buttonToggleDisplay
         if ReachabilityListener.instance.currentStatus == .offline {
             offlineView.isHidden = false
         }
@@ -133,8 +133,8 @@ class FilesHeaderView: UIView {
         trashInformationSubtitle.font = TextStyle.body1.font
         trashInformationSubtitle.textColor = KDriveResourcesAsset.infomaniakColor.color
 
-        trashInformationTitle.text = KDriveResourcesStrings.Localizable.trashAutoClearDescription
-        trashInformationSubtitle.text = KDriveResourcesStrings.Localizable.buttonUpgrade
+        trashInformationTitle.text = KDriveResourcesStrings.trashAutoClearDescription
+        trashInformationSubtitle.text = KDriveResourcesStrings.buttonUpgrade
 
         let tapRecognizer = UITapGestureRecognizer(target: self, action: #selector(didTapOnTrashHeaderView))
         trashInformationView.addGestureRecognizer(tapRecognizer)

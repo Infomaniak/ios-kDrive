@@ -260,7 +260,7 @@ class VideoCollectionViewCell: PreviewCollectionViewCell, VideoViewCellDelegate 
 
         if group.allowsEmptySelection {
             actions.append(UIAction(
-                title: KDriveResourcesStrings.Localizable.allDisabled,
+                title: KDriveResourcesStrings.allDisabled,
                 state: selectedLanguage == nil ? .on : .off
             ) { _ in
                 guard avPlayer.currentItem === item else { return }

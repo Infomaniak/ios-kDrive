@@ -93,7 +93,7 @@ class InviteUserViewController: UIViewController {
             target: self,
             action: #selector(closeButtonPressed)
         )
-        navigationItem.leftBarButtonItem?.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonClose
+        navigationItem.leftBarButtonItem?.accessibilityLabel = KDriveResourcesStrings.buttonClose
 
         NotificationCenter.default.addObserver(
             self,
@@ -147,26 +147,26 @@ class InviteUserViewController: UIViewController {
 
     func setTitle() {
         guard file != nil else { return }
-        navigationItem.title = file.isDirectory ? KDriveResourcesStrings.Localizable.fileShareFolderTitle : KDriveResourcesStrings
-            .Localizable.fileShareFileTitle
+        navigationItem.title = file.isDirectory ? KDriveResourcesStrings.fileShareFolderTitle : KDriveResourcesStrings
+            .fileShareFileTitle
     }
 
     func showConflictDialog(conflictList: [CheckChangeAccessFeedbackResource]) {
         let message: NSMutableAttributedString
         if conflictList.count == 1, let user = fileAccess.users.first(where: { $0.id == conflictList[0].userId }) {
             message = NSMutableAttributedString(
-                string: KDriveResourcesStrings.Localizable
+                string: KDriveResourcesStrings
                     .sharedConflictDescription(user.name, user.right.title, newPermission.title),
                 boldText: user.name
             )
         } else {
-            message = NSMutableAttributedString(string: KDriveResourcesStrings.Localizable
+            message = NSMutableAttributedString(string: KDriveResourcesStrings
                 .sharedConflictManyUserDescription(newPermission.title))
         }
         let alert = AlertTextViewController(
-            title: KDriveResourcesStrings.Localizable.sharedConflictTitle,
+            title: KDriveResourcesStrings.sharedConflictTitle,
             message: message,
-            action: KDriveResourcesStrings.Localizable.buttonShare
+            action: KDriveResourcesStrings.buttonShare
         ) {
             self.shareAndDismiss()
         }
@@ -314,7 +314,7 @@ extension InviteUserViewController: UITableViewDelegate, UITableViewDataSource {
 
     func tableView(_ tableView: UITableView, viewForFooterInSection section: Int) -> UIView? {
         if section == tableView.numberOfSections - 1 {
-            let view = FooterButtonView.instantiate(title: KDriveResourcesStrings.Localizable.buttonShare)
+            let view = FooterButtonView.instantiate(title: KDriveResourcesStrings.buttonShare)
             view.delegate = self
             return view
         }

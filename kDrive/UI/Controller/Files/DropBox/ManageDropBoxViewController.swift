@@ -136,8 +136,8 @@ class ManageDropBoxViewController: UIViewController, UITableViewDelegate, UITabl
         } else {
             truncatedName = directory.name
         }
-        navigationItem.title = convertingFolder ? KDriveResourcesStrings.Localizable
-            .convertToDropboxTitle(truncatedName) : KDriveResourcesStrings.Localizable.manageDropboxTitle(directory.name)
+        navigationItem.title = convertingFolder ? KDriveResourcesStrings
+            .convertToDropboxTitle(truncatedName) : KDriveResourcesStrings.manageDropboxTitle(directory.name)
     }
 
     private func getSettings() {
@@ -259,7 +259,7 @@ class ManageDropBoxViewController: UIViewController, UITableViewDelegate, UITabl
 
     func tableView(_ tableView: UITableView, viewForFooterInSection section: Int) -> UIView? {
         if section == tableView.numberOfSections - 1 {
-            let view = FooterButtonView.instantiate(title: KDriveResourcesStrings.Localizable.buttonSave)
+            let view = FooterButtonView.instantiate(title: KDriveResourcesStrings.buttonSave)
             view.delegate = self
             updateButton(footer: view)
             return view
@@ -284,7 +284,7 @@ class ManageDropBoxViewController: UIViewController, UITableViewDelegate, UITabl
                         self.driveFileManager.setFileDropBox(file: proxyDirectory, dropBox: nil)
                     } else {
                         self.navigationController?.popViewController(animated: true)
-                        UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.errorModification)
+                        UIConstants.showSnackBar(message: KDriveResourcesStrings.errorModification)
                     }
                 } catch {
                     self.navigationController?.popViewController(animated: true)
@@ -364,7 +364,7 @@ extension ManageDropBoxViewController: FooterButtonDelegate {
                     let floatingPanelViewController = driveFloatingPanelController
                         as? ShareFloatingPanelViewController
                     floatingPanelViewController?.copyTextField.text = dropBox.url
-                    floatingPanelViewController?.titleLabel.text = KDriveResourcesStrings.Localizable
+                    floatingPanelViewController?.titleLabel.text = KDriveResourcesStrings
                         .dropBoxResultTitle(self.directory.name)
                     self.navigationController?.popViewController(animated: true)
                     self.navigationController?.topViewController?.present(driveFloatingPanelController, animated: true)
@@ -376,7 +376,7 @@ extension ManageDropBoxViewController: FooterButtonDelegate {
                 defer { self.navigationController?.popViewController(animated: true) }
                 do {
                     if try await driveFileManager.updateDropBox(directory: proxyDirectory, settings: settings) == false {
-                        UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.errorModification)
+                        UIConstants.showSnackBar(message: KDriveResourcesStrings.errorModification)
                     }
                 } catch {
                     UIConstants.showSnackBarIfNeeded(error: error)

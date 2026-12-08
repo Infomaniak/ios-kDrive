@@ -110,20 +110,20 @@ class RecentActivityCollectionViewCell: InsetCollectionViewCell, UICollectionVie
         let isDirectory = activity?.file?.isDirectory ?? false
         switch recentActivity.action {
         case .fileCreate:
-            detailLabel.text = isDirectory ? KDriveResourcesStrings.Localizable
-                .fileActivityFolderCreate(count) : KDriveResourcesStrings.Localizable.fileActivityFileCreate(count)
+            detailLabel.text = isDirectory ? KDriveResourcesStrings
+                .fileActivityFolderCreate(count) : KDriveResourcesStrings.fileActivityFileCreate(count)
         case .fileTrash:
-            detailLabel.text = isDirectory ? KDriveResourcesStrings.Localizable
-                .fileActivityFolderTrash(count) : KDriveResourcesStrings.Localizable.fileActivityFileTrash(count)
+            detailLabel.text = isDirectory ? KDriveResourcesStrings
+                .fileActivityFolderTrash(count) : KDriveResourcesStrings.fileActivityFileTrash(count)
         case .fileUpdate:
-            detailLabel.text = KDriveResourcesStrings.Localizable.fileActivityFileUpdate(count)
+            detailLabel.text = KDriveResourcesStrings.fileActivityFileUpdate(count)
         case .commentCreate:
-            detailLabel.text = KDriveResourcesStrings.Localizable.fileActivityCommentCreate(count)
+            detailLabel.text = KDriveResourcesStrings.fileActivityCommentCreate(count)
         case .fileRestore:
-            detailLabel.text = isDirectory ? KDriveResourcesStrings.Localizable
-                .fileActivityFolderRestore(count) : KDriveResourcesStrings.Localizable.fileActivityFileRestore(count)
+            detailLabel.text = isDirectory ? KDriveResourcesStrings
+                .fileActivityFolderRestore(count) : KDriveResourcesStrings.fileActivityFileRestore(count)
         default:
-            detailLabel.text = KDriveResourcesStrings.Localizable.fileActivityUnknown(count)
+            detailLabel.text = KDriveResourcesStrings.fileActivityUnknown(count)
         }
 
         tableViewHeight.constant = CGFloat(min(activities.count, 3)) * bottomViewCellHeight

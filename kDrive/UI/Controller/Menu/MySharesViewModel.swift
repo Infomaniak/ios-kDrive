@@ -27,7 +27,7 @@ class MySharesViewModel: FileListViewModel {
         let configuration = Configuration(normalFolderHierarchy: false,
                                           showUploadingFiles: false,
                                           selectAllSupported: false,
-                                          rootTitle: KDriveResourcesStrings.Localizable.mySharesTitle,
+                                          rootTitle: KDriveResourcesStrings.mySharesTitle,
                                           emptyViewType: .noShared,
                                           matomoViewPath: [MatomoUtils.View.menu.displayName, "MyShares"])
         let mySharesFakeRoot = driveFileManager.getManagedFile(from: DriveFileManager.mySharedRootFile)

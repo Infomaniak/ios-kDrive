@@ -134,7 +134,7 @@ class SearchUserViewController: UITableViewController {
             cell.titleLabel.text = team.displayName
             cell.logoImage.image = team.icon
             if let usersCount = team.usersCount {
-                cell.userEmailLabel.text = KDriveResourcesStrings.Localizable.shareUsersCount(usersCount)
+                cell.userEmailLabel.text = KDriveResourcesStrings.shareUsersCount(usersCount)
             } else {
                 cell.userEmailLabel.text = nil
             }
@@ -143,7 +143,7 @@ class SearchUserViewController: UITableViewController {
 
     private func configureCellForEmail(_ cell: UserAccountTableViewCell, email: String) {
         cell.titleLabel.text = email
-        cell.userEmailLabel.text = KDriveResourcesStrings.Localizable.userInviteByEmail
+        cell.userEmailLabel.text = KDriveResourcesStrings.userInviteByEmail
         cell.logoImage.image = KDriveResourcesAsset.circleSend.image
     }
 

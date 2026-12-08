@@ -30,7 +30,7 @@ Chosen option: ship shared resources only in `kDriveResources` and configure Int
 
 ### Confirmation
 
-In [`Project.swift`](../../Project.swift), only `kDriveResources` declares `Assets.xcassets`, `Localizable.strings`, `.stringsdict` files and the shared Lottie animations; the app declares `LaunchAssets.xcassets`. `kDriveTests/ResourceAssetsTests.swift` and `kDriveTests/ResourceLocalizationTests.swift` load nibs and check that shared images, dynamic colors, button states and translations resolve without the app catalog.
+Shared resources (`Assets.xcassets`, `Localizable.strings`, `.stringsdict` files and the shared Lottie animations) live in `kDriveResources/Resources/`, which only the `kDriveResources` target declares in [`Project.swift`](../../Project.swift). App-only resources such as `LaunchAssets.xcassets` and `InfoPlist.strings` stay in `kDrive/Resources/`, so the app uses plain globs without exclusion lists. `kDriveTests/ResourceAssetsTests.swift` and `kDriveTests/ResourceLocalizationTests.swift` load nibs and check that shared images, dynamic colors, button states and translations resolve without the app catalog.
 
 ## More Information
 

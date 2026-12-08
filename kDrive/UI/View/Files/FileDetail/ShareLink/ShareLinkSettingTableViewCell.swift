@@ -62,7 +62,7 @@ class ShareLinkSettingTableViewCell: InsetTableViewCell {
         passwordTextField.setInfomaniakColors()
         passwordTextField.isAccessibilityElement = true
 
-        passwordTextField.setHint(KDriveResourcesStrings.Localizable.allPasswordHint)
+        passwordTextField.setHint(KDriveResourcesStrings.allPasswordHint)
         passwordTextField.isSecureTextEntry = !showPassword
         passwordTextField.keyboardType = .default
         passwordTextField.autocorrectionType = .no
@@ -74,7 +74,7 @@ class ShareLinkSettingTableViewCell: InsetTableViewCell {
         overlayButton.tintColor = KDriveResourcesAsset.iconColor.color
         overlayButton.addTarget(self, action: #selector(displayPassword), for: .touchUpInside)
         overlayButton.sizeToFit()
-        overlayButton.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonTogglePassword
+        overlayButton.accessibilityLabel = KDriveResourcesStrings.buttonTogglePassword
         let rightView = UIView(frame: CGRect(
             x: 0,
             y: 0,
@@ -186,7 +186,7 @@ class ShareLinkSettingTableViewCell: InsetTableViewCell {
         updateView.isHidden = isEnabled
         guard !isEnabled else { return }
 
-        updateLabel.text = KDriveResourcesStrings.Localizable.buttonUpgradeOffer
+        updateLabel.text = KDriveResourcesStrings.buttonUpgradeOffer
         if drive.pack.drivePackId == .kSuiteEssential {
             setupKSuiteProChipView()
         } else {

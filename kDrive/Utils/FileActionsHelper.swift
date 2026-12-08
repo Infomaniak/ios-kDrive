@@ -113,8 +113,8 @@ public final class FileActionsHelper {
                 )
 
                 UIConstants.showCancelableSnackBar(
-                    message: KDriveResourcesStrings.Localizable.fileListMoveFileConfirmationSnackbariOS(destinationName),
-                    cancelSuccessMessage: KDriveResourcesStrings.Localizable.allFileMoveCancelled,
+                    message: KDriveResourcesStrings.fileListMoveFileConfirmationSnackbariOS(destinationName),
+                    cancelSuccessMessage: KDriveResourcesStrings.allFileMoveCancelled,
                     cancelableResponse: cancelResponse,
                     parentFile: proxyParent,
                     driveFileManager: sourceDriveFileManager
@@ -143,8 +143,8 @@ public final class FileActionsHelper {
         let convertedType = file.convertedType
         switch convertedType {
         case .image, .video:
-            let successMessage = convertedType == .video ? KDriveResourcesStrings.Localizable
-                .snackbarVideoSavedConfirmation : KDriveResourcesStrings.Localizable
+            let successMessage = convertedType == .video ? KDriveResourcesStrings
+                .snackbarVideoSavedConfirmation : KDriveResourcesStrings
                 .snackbarImageSavedConfirmation
             saveMedia(
                 url: localUrl,
@@ -153,14 +153,14 @@ public final class FileActionsHelper {
             )
         case .folder:
             guard FileManager.default.fileExists(atPath: temporaryUrl.path) else {
-                UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.errorDownload)
+                UIConstants.showSnackBar(message: KDriveResourcesStrings.errorDownload)
                 return
             }
             let documentExportViewController = UIDocumentPickerViewController(forExporting: [temporaryUrl], asCopy: true)
             presenterViewController?.present(documentExportViewController, animated: true)
         default:
             guard FileManager.default.fileExists(atPath: localUrl.path) else {
-                UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.errorDownload)
+                UIConstants.showSnackBar(message: KDriveResourcesStrings.errorDownload)
                 return
             }
             let documentExportViewController = UIDocumentPickerViewController(forExporting: [localUrl], asCopy: true)
@@ -180,7 +180,7 @@ public final class FileActionsHelper {
             } catch let error as DriveError where error == .photoLibraryWriteAccessDenied {
                 await UIConstants
                     .showSnackBar(message: error.localizedDescription,
-                                  action: .init(title: KDriveResourcesStrings.Localizable.buttonSnackBarGoToSettings) {
+                                  action: .init(title: KDriveResourcesStrings.buttonSnackBarGoToSettings) {
                                       Task { @MainActor in
                                           guard let settingsURL = URL(string: UIApplication.openSettingsURLString),
                                                 UIApplication.shared.canOpenURL(settingsURL) else { return }
@@ -195,7 +195,7 @@ public final class FileActionsHelper {
                     let message = "Failed to save media"
                     let context = ["Underlying Error": error]
                     SentryDebug.capture(message: message, context: context, contextKey: "Error")
-                    await UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.errorSave)
+                    await UIConstants.showSnackBar(message: KDriveResourcesStrings.errorSave)
                 }
             }
         }
@@ -284,7 +284,7 @@ public final class FileActionsHelper {
                 }
 
                 UIConstants
-                    .showSnackBar(message: KDriveResourcesStrings.Localizable
+                    .showSnackBar(message: KDriveResourcesStrings
                         .fileListMoveFileConfirmationSnackbariOSPlural(files.count, destinationDirectory.formattedLocalizedName))
             } catch {
                 UIConstants.showSnackBar(message: error.localizedDescription)
@@ -325,14 +325,14 @@ public final class FileActionsHelper {
         let cancelMessage: String
         switch bulkAction.action {
         case .trash:
-            message = KDriveResourcesStrings.Localizable.fileListDeletionStartedSnackbar
-            cancelMessage = KDriveResourcesStrings.Localizable.allTrashActionCancelled
+            message = KDriveResourcesStrings.fileListDeletionStartedSnackbar
+            cancelMessage = KDriveResourcesStrings.allTrashActionCancelled
         case .move:
-            message = KDriveResourcesStrings.Localizable.fileListMoveStartedSnackbar
-            cancelMessage = KDriveResourcesStrings.Localizable.allFileDuplicateCancelled
+            message = KDriveResourcesStrings.fileListMoveStartedSnackbar
+            cancelMessage = KDriveResourcesStrings.allFileDuplicateCancelled
         case .copy:
-            message = KDriveResourcesStrings.Localizable.fileListCopyStartedSnackbar
-            cancelMessage = KDriveResourcesStrings.Localizable.allFileDuplicateCancelled
+            message = KDriveResourcesStrings.fileListCopyStartedSnackbar
+            cancelMessage = KDriveResourcesStrings.allFileDuplicateCancelled
         }
         let progressSnack = UIConstants.showCancelableSnackBar(message: message,
                                                                cancelSuccessMessage: cancelMessage,
@@ -358,17 +358,17 @@ public final class FileActionsHelper {
                 case .processing:
                     switch actionType {
                     case .trash:
-                        progressSnack?.message = KDriveResourcesStrings.Localizable.fileListDeletionInProgressSnackbar(
+                        progressSnack?.message = KDriveResourcesStrings.fileListDeletionInProgressSnackbar(
                             actionProgress.progress.total - actionProgress.progress.todo,
                             actionProgress.progress.total
                         )
                     case .move:
-                        progressSnack?.message = KDriveResourcesStrings.Localizable.fileListMoveInProgressSnackbar(
+                        progressSnack?.message = KDriveResourcesStrings.fileListMoveInProgressSnackbar(
                             actionProgress.progress.total - actionProgress.progress.todo,
                             actionProgress.progress.total
                         )
                     case .copy:
-                        progressSnack?.message = KDriveResourcesStrings.Localizable.fileListCopyInProgressSnackbar(
+                        progressSnack?.message = KDriveResourcesStrings.fileListCopyInProgressSnackbar(
                             actionProgress.progress.total - actionProgress.progress.todo,
                             actionProgress.progress.total
                         )
@@ -377,11 +377,11 @@ public final class FileActionsHelper {
                 case .done:
                     switch actionType {
                     case .trash:
-                        progressSnack?.message = KDriveResourcesStrings.Localizable.fileListDeletionDoneSnackbar
+                        progressSnack?.message = KDriveResourcesStrings.fileListDeletionDoneSnackbar
                     case .move:
-                        progressSnack?.message = KDriveResourcesStrings.Localizable.fileListMoveDoneSnackbar
+                        progressSnack?.message = KDriveResourcesStrings.fileListMoveDoneSnackbar
                     case .copy:
-                        progressSnack?.message = KDriveResourcesStrings.Localizable.fileListCopyDoneSnackbar
+                        progressSnack?.message = KDriveResourcesStrings.fileListCopyDoneSnackbar
                     }
                     DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
                         progressSnack?.dismiss()
@@ -391,11 +391,11 @@ public final class FileActionsHelper {
                     let message: String
                     switch actionType {
                     case .trash:
-                        message = KDriveResourcesStrings.Localizable.allTrashActionCancelled
+                        message = KDriveResourcesStrings.allTrashActionCancelled
                     case .move:
-                        message = KDriveResourcesStrings.Localizable.allFileMoveCancelled
+                        message = KDriveResourcesStrings.allFileMoveCancelled
                     case .copy:
-                        message = KDriveResourcesStrings.Localizable.allFileDuplicateCancelled
+                        message = KDriveResourcesStrings.allFileDuplicateCancelled
                     }
                     UIConstants.showSnackBar(message: message)
                     loadActivitiesForCurrentDirectory(currentDirectory, driveFileManager: driveFileManager)

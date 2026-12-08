@@ -64,7 +64,7 @@ class ShareLinkTableViewCell: InsetTableViewCell {
         fileShareLinkSettingTitle.setTitleColor(KDriveResourcesAsset.infomaniakColor.color, for: .normal)
         copyButton.tintColor = KDriveResourcesAsset.iconColor.color
         copyButton.setImage(KDriveResourcesAsset.exportIos.image, for: .normal)
-        copyButton.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonShare
+        copyButton.accessibilityLabel = KDriveResourcesStrings.buttonShare
         selectionStyle = .default
     }
 
@@ -121,18 +121,18 @@ class ShareLinkTableViewCell: InsetTableViewCell {
         }
 
         if let shareLink = file.sharelink {
-            shareLinkTitleLabel.text = KDriveResourcesStrings.Localizable.publicSharedLinkTitle
-            let rightPermission = (shareLink.capabilities.canEdit ? KDriveResourcesStrings.Localizable
-                .shareLinkOfficePermissionWriteTitle : KDriveResourcesStrings.Localizable.shareLinkOfficePermissionReadTitle)
+            shareLinkTitleLabel.text = KDriveResourcesStrings.publicSharedLinkTitle
+            let rightPermission = (shareLink.capabilities.canEdit ? KDriveResourcesStrings
+                .shareLinkOfficePermissionWriteTitle : KDriveResourcesStrings.shareLinkOfficePermissionReadTitle)
                 .lowercased()
-            let documentType = file.isDirectory ? KDriveResourcesStrings.Localizable.shareLinkTypeFolder : file
-                .isOfficeFile ? KDriveResourcesStrings.Localizable.shareLinkTypeDocument : KDriveResourcesStrings.Localizable
+            let documentType = file.isDirectory ? KDriveResourcesStrings.shareLinkTypeFolder : file
+                .isOfficeFile ? KDriveResourcesStrings.shareLinkTypeDocument : KDriveResourcesStrings
                 .shareLinkTypeFile
-            let password = shareLink.right == ShareLinkPermission.password.rawValue ? KDriveResourcesStrings.Localizable
+            let password = shareLink.right == ShareLinkPermission.password.rawValue ? KDriveResourcesStrings
                 .shareLinkPublicRightDescriptionPassword : ""
-            let date = shareLink.validUntil != nil ? KDriveResourcesStrings.Localizable
+            let date = shareLink.validUntil != nil ? KDriveResourcesStrings
                 .shareLinkPublicRightDescriptionDate(Constants.formatDate(shareLink.validUntil!)) : ""
-            shareLinkDescriptionLabel.text = KDriveResourcesStrings.Localizable.shareLinkPublicRightDescription(
+            shareLinkDescriptionLabel.text = KDriveResourcesStrings.shareLinkPublicRightDescription(
                 rightPermission,
                 documentType,
                 password,
@@ -146,18 +146,18 @@ class ShareLinkTableViewCell: InsetTableViewCell {
             shareIconImageView.image = KDriveResourcesAsset.unlock.image
             shareIconImageView.isAccessibilityElement = false
         } else if file.isDropbox {
-            shareLinkTitleLabel.text = KDriveResourcesStrings.Localizable.dropboxSharedLinkTitle
-            shareLinkDescriptionLabel.text = KDriveResourcesStrings.Localizable.dropboxSharedLinkDescription
+            shareLinkTitleLabel.text = KDriveResourcesStrings.dropboxSharedLinkTitle
+            shareLinkDescriptionLabel.text = KDriveResourcesStrings.dropboxSharedLinkDescription
             shareLinkStackView.isHidden = true
             url = ""
             rightArrow.isHidden = true
             shareIconImageView.image = KDriveResourcesAsset.folderDropBox.image
             shareIconImageView.isAccessibilityElement = false
         } else {
-            shareLinkTitleLabel.text = KDriveResourcesStrings.Localizable.privateSharedLinkTitle
-            shareLinkDescriptionLabel.text = file.isDirectory ? KDriveResourcesStrings.Localizable
-                .shareLinkRestrictedRightFolderDescriptionShort : file.isOfficeFile ? KDriveResourcesStrings.Localizable
-                .shareLinkRestrictedRightDocumentDescriptionShort : KDriveResourcesStrings.Localizable
+            shareLinkTitleLabel.text = KDriveResourcesStrings.privateSharedLinkTitle
+            shareLinkDescriptionLabel.text = file.isDirectory ? KDriveResourcesStrings
+                .shareLinkRestrictedRightFolderDescriptionShort : file.isOfficeFile ? KDriveResourcesStrings
+                .shareLinkRestrictedRightDocumentDescriptionShort : KDriveResourcesStrings
                 .shareLinkRestrictedRightFileDescriptionShort
             shareLinkStackView.isHidden = false
             rightArrow.isHidden = false

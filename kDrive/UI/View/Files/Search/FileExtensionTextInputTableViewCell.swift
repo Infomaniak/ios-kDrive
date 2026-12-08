@@ -27,8 +27,8 @@ final class FileExtensionTextInputTableViewCell: TextInputTableViewCell {
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
 
-        textField.setHint(KDriveResourcesStrings.Localizable.sortExtension)
-        textField.placeholder = KDriveResourcesStrings.Localizable.fileExtesionFilterPlaceholder
+        textField.setHint(KDriveResourcesStrings.sortExtension)
+        textField.placeholder = KDriveResourcesStrings.fileExtesionFilterPlaceholder
         TextFieldConfiguration.fileExtensionConfiguration.apply(to: textField)
     }
 

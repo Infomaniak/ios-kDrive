@@ -43,17 +43,17 @@ final class OnlyOfficeViewController: UIViewController {
         if let newExtension = file.conversion?.onlyofficeExtension {
             let driveFloatingPanelController = UnsupportedExtensionFloatingPanelViewController.instantiateSheet()
             let attrString = NSMutableAttributedString(
-                string: KDriveResourcesStrings.Localizable.notSupportedExtensionDescription(file.name),
+                string: KDriveResourcesStrings.notSupportedExtensionDescription(file.name),
                 boldText: file.name,
                 color: KDriveResourcesAsset.titleColor.color
             )
             guard let floatingPanelViewController = driveFloatingPanelController
                 as? UnsupportedExtensionFloatingPanelViewController else { return }
-            floatingPanelViewController.titleLabel.text = KDriveResourcesStrings.Localizable
+            floatingPanelViewController.titleLabel.text = KDriveResourcesStrings
                 .notSupportedExtensionTitle(file.extension)
             floatingPanelViewController.descriptionLabel.attributedText = attrString
             floatingPanelViewController.rightButton.setTitle(
-                KDriveResourcesStrings.Localizable.buttonCreateOnlyOfficeCopy(newExtension),
+                KDriveResourcesStrings.buttonCreateOnlyOfficeCopy(newExtension),
                 for: .normal
             )
             floatingPanelViewController.cancelHandler = { _ in
@@ -206,7 +206,7 @@ final class OnlyOfficeViewController: UIViewController {
     private func showErrorMessage(context: [String: Any] = [:]) {
         SentryDebug.capture(message: "Failed to load office editor", context: context, contextKey: "office")
         dismiss(animated: true) {
-            UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.errorLoadingOfficeEditor)
+            UIConstants.showSnackBar(message: KDriveResourcesStrings.errorLoadingOfficeEditor)
         }
     }
 
@@ -344,10 +344,10 @@ extension OnlyOfficeViewController: WKNavigationDelegate {
 
     func showContentBlockerError() {
         dismiss(animated: true) {
-            let ikAction = IKSnackBar.Action(title: KDriveResourcesStrings.Localizable.readFAQ) {
+            let ikAction = IKSnackBar.Action(title: KDriveResourcesStrings.readFAQ) {
                 UIApplication.shared.open(URLConstants.faqContentBlocker.url)
             }
-            UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.errorUnableToLoadContent, action: ikAction)
+            UIConstants.showSnackBar(message: KDriveResourcesStrings.errorUnableToLoadContent, action: ikAction)
         }
     }
 }

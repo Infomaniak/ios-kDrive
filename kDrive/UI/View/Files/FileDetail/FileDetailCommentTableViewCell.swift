@@ -53,7 +53,7 @@ class FileDetailCommentTableViewCell: UITableViewCell {
         let tap = UITapGestureRecognizer(target: self, action: #selector(likeButton))
         likeImage.addGestureRecognizer(tap)
         likeImage.accessibilityTraits = .button
-        likeImage.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonLike
+        likeImage.accessibilityLabel = KDriveResourcesStrings.buttonLike
         userAvatar.image = KDriveResourcesAsset.placeholderAvatar.image
 
         let longGesture = UILongPressGestureRecognizer(target: self, action: #selector(longPressureLikeButton))

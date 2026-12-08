@@ -30,9 +30,9 @@ public extension File {
             case .root, .isSharedSpace, .isTeamSpaceFolder, .isInTeamSpaceFolder, .isInSharedSpace:
                 return value.name
             case .isPrivateSpace:
-                return KDriveResourcesStrings.Localizable.localizedFilenamePrivateTeamSpace
+                return KDriveResourcesStrings.localizedFilenamePrivateTeamSpace
             case .isTeamSpace:
-                return KDriveResourcesStrings.Localizable.localizedFilenameTeamSpace
+                return KDriveResourcesStrings.localizedFilenameTeamSpace
             case nil:
                 return value.name
             }

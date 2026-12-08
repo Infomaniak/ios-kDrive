@@ -74,31 +74,31 @@ public enum PredefinedCategory: String {
     var title: String {
         switch self {
         case .banking:
-            return KDriveResourcesStrings.Localizable.categoryBanking
+            return KDriveResourcesStrings.categoryBanking
         case .bill:
-            return KDriveResourcesStrings.Localizable.categoryBill
+            return KDriveResourcesStrings.categoryBill
         case .contract:
-            return KDriveResourcesStrings.Localizable.categoryContract
+            return KDriveResourcesStrings.categoryContract
         case .form:
-            return KDriveResourcesStrings.Localizable.categoryForm
+            return KDriveResourcesStrings.categoryForm
         case .hobbies:
-            return KDriveResourcesStrings.Localizable.categoryHobbies
+            return KDriveResourcesStrings.categoryHobbies
         case .id:
-            return KDriveResourcesStrings.Localizable.categoryID
+            return KDriveResourcesStrings.categoryID
         case .insurance:
-            return KDriveResourcesStrings.Localizable.categoryInsurance
+            return KDriveResourcesStrings.categoryInsurance
         case .quotation:
-            return KDriveResourcesStrings.Localizable.categoryQuotation
+            return KDriveResourcesStrings.categoryQuotation
         case .resume:
-            return KDriveResourcesStrings.Localizable.categoryResume
+            return KDriveResourcesStrings.categoryResume
         case .taxation:
-            return KDriveResourcesStrings.Localizable.categoryTaxation
+            return KDriveResourcesStrings.categoryTaxation
         case .transportation:
-            return KDriveResourcesStrings.Localizable.categoryTransportation
+            return KDriveResourcesStrings.categoryTransportation
         case .warranty:
-            return KDriveResourcesStrings.Localizable.categoryWarranty
+            return KDriveResourcesStrings.categoryWarranty
         case .work:
-            return KDriveResourcesStrings.Localizable.categoryWork
+            return KDriveResourcesStrings.categoryWork
         }
     }
 }

@@ -54,8 +54,8 @@ class SidebarViewController: CustomLargeTitleCollectionViewController, SelectSwi
 
         var title: String {
             switch self {
-            case .main: return KDriveResourcesStrings.Localizable.allFilesTitle
-            case .recent: return KDriveResourcesStrings.Localizable.recentTitle
+            case .main: return KDriveResourcesStrings.allFilesTitle
+            case .recent: return KDriveResourcesStrings.recentTitle
             default: return ""
             }
         }
@@ -113,58 +113,58 @@ class SidebarViewController: CustomLargeTitleCollectionViewController, SelectSwi
         }
     }
 
-    private static var baseItems: [RootMenuItem] = [RootMenuItem(name: KDriveResourcesStrings.Localizable.allPictures,
+    private static var baseItems: [RootMenuItem] = [RootMenuItem(name: KDriveResourcesStrings.allPictures,
                                                                  image: KDriveResourcesAsset.mediaInline.image,
                                                                  destination: .photoList,
                                                                  priority: 2),
                                                     RootMenuItem(
-                                                        name: KDriveResourcesStrings.Localizable.favoritesTitle,
+                                                        name: KDriveResourcesStrings.favoritesTitle,
                                                         image: KDriveResourcesAsset.favorite.image,
                                                         destination: .file(DriveFileManager.favoriteRootFile)
                                                     ),
                                                     RootMenuItem(
-                                                        name: KDriveResourcesStrings.Localizable.lastEditsTitle,
+                                                        name: KDriveResourcesStrings.lastEditsTitle,
                                                         image: KDriveResourcesAsset.clock.image,
                                                         destination: .file(DriveFileManager.lastModificationsRootFile)
                                                     )]
 
     private static var expandableItems: [RootMenuItem] = [
-        RootMenuItem(name: KDriveResourcesStrings.Localizable.sharedWithMeTitle,
+        RootMenuItem(name: KDriveResourcesStrings.sharedWithMeTitle,
                      image: KDriveResourcesAsset.folderSelect2.image,
                      destination: .file(DriveFileManager.sharedWithMeRootFile)),
-        RootMenuItem(name: KDriveResourcesStrings.Localizable.mySharesTitle,
+        RootMenuItem(name: KDriveResourcesStrings.mySharesTitle,
                      image: KDriveResourcesAsset.folderSelect.image,
                      destination: .file(DriveFileManager.mySharedRootFile))
     ]
 
-    private static var lastSectionItems: [RootMenuItem] = [RootMenuItem(name: KDriveResourcesStrings.Localizable.offlineFileTitle,
+    private static var lastSectionItems: [RootMenuItem] = [RootMenuItem(name: KDriveResourcesStrings.offlineFileTitle,
                                                                         image: KDriveResourcesAsset.availableOffline.image,
                                                                         destination: .file(DriveFileManager.offlineRoot)),
-                                                           RootMenuItem(name: KDriveResourcesStrings.Localizable.trashTitle,
+                                                           RootMenuItem(name: KDriveResourcesStrings.trashTitle,
                                                                         image: KDriveResourcesAsset
                                                                             .delete.image,
                                                                         destination: .file(DriveFileManager
                                                                             .trashRootFile))]
 
-    private static let compactModeItems: [RootMenuItem] = [RootMenuItem(name: KDriveResourcesStrings.Localizable.favoritesTitle,
+    private static let compactModeItems: [RootMenuItem] = [RootMenuItem(name: KDriveResourcesStrings.favoritesTitle,
                                                                         image: KDriveResourcesAsset.favorite.image,
                                                                         destination: .file(DriveFileManager.favoriteRootFile)),
-                                                           RootMenuItem(name: KDriveResourcesStrings.Localizable.lastEditsTitle,
+                                                           RootMenuItem(name: KDriveResourcesStrings.lastEditsTitle,
                                                                         image: KDriveResourcesAsset.clock.image,
                                                                         destination: .file(DriveFileManager
                                                                             .lastModificationsRootFile)),
                                                            RootMenuItem(
-                                                               name: KDriveResourcesStrings.Localizable.sharedWithMeTitle,
+                                                               name: KDriveResourcesStrings.sharedWithMeTitle,
                                                                image: KDriveResourcesAsset.folderSelect2.image,
                                                                destination: .file(DriveFileManager.sharedWithMeRootFile)
                                                            ),
-                                                           RootMenuItem(name: KDriveResourcesStrings.Localizable.mySharesTitle,
+                                                           RootMenuItem(name: KDriveResourcesStrings.mySharesTitle,
                                                                         image: KDriveResourcesAsset.folderSelect.image,
                                                                         destination: .file(DriveFileManager.mySharedRootFile)),
-                                                           RootMenuItem(name: KDriveResourcesStrings.Localizable.offlineFileTitle,
+                                                           RootMenuItem(name: KDriveResourcesStrings.offlineFileTitle,
                                                                         image: KDriveResourcesAsset.availableOffline.image,
                                                                         destination: .file(DriveFileManager.offlineRoot)),
-                                                           RootMenuItem(name: KDriveResourcesStrings.Localizable.trashTitle,
+                                                           RootMenuItem(name: KDriveResourcesStrings.trashTitle,
                                                                         image: KDriveResourcesAsset.delete.image,
                                                                         destination: .file(DriveFileManager.trashRootFile))]
 
@@ -200,7 +200,7 @@ class SidebarViewController: CustomLargeTitleCollectionViewController, SelectSwi
         var container = AttributeContainer()
         container.font = TextStyle.header3.font
         imageButtonConfiguration.attributedTitle = AttributedString(
-            KDriveResourcesStrings.Localizable.buttonAdd,
+            KDriveResourcesStrings.buttonAdd,
             attributes: container
         )
 
@@ -208,7 +208,7 @@ class SidebarViewController: CustomLargeTitleCollectionViewController, SelectSwi
             self?.buttonAddClicked()
         })
         addButton.translatesAutoresizingMaskIntoConstraints = false
-        addButton.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonAdd
+        addButton.accessibilityLabel = KDriveResourcesStrings.buttonAdd
         return addButton
     }()
 
@@ -232,7 +232,7 @@ class SidebarViewController: CustomLargeTitleCollectionViewController, SelectSwi
             dataSource.apply(snapshot, animatingDifferences: false)
         }
 
-        let home = [RootMenuItem(name: KDriveResourcesStrings.Localizable.homeTitle,
+        let home = [RootMenuItem(name: KDriveResourcesStrings.homeTitle,
                                  image: KDriveResourcesAsset.house.image,
                                  destination: .home,
                                  priority: 3)]
@@ -246,7 +246,7 @@ class SidebarViewController: CustomLargeTitleCollectionViewController, SelectSwi
         dataSource.apply(firstSectionSnapshot, to: .first, animatingDifferences: false)
 
         let sectionHeader = RootMenuItem(
-            name: KDriveResourcesStrings.Localizable.sharesTitle,
+            name: KDriveResourcesStrings.sharesTitle,
             image: nil,
             destination: nil,
             isHeader: true
@@ -386,7 +386,7 @@ class SidebarViewController: CustomLargeTitleCollectionViewController, SelectSwi
                 let buttonMenu = UIBarButtonItem(image: avatar, primaryAction: UIAction { [weak self] _ in
                     self?.buttonMenuClicked()
                 })
-                buttonMenu.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonMenu
+                buttonMenu.accessibilityLabel = KDriveResourcesStrings.buttonMenu
                 self.navigationItem.rightBarButtonItem = buttonMenu
             }
 

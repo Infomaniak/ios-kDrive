@@ -143,7 +143,7 @@ private func localizedExtensionInfoPlist(name: String) -> InfoPlist {
     let root = URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
     do {
-        let resources = root.appendingPathComponent("kDrive/Resources")
+        let resources = root.appendingPathComponent("kDriveResources/Resources")
         let languages = try FileManager.default.contentsOfDirectory(at: resources, includingPropertiesForKeys: nil)
             .filter {
                 $0.pathExtension == "lproj"

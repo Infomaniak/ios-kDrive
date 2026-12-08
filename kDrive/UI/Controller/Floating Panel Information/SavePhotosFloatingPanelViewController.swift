@@ -28,10 +28,10 @@ class SavePhotosFloatingPanelViewController: InformationFloatingPanelViewControl
         imageView.isHidden = true
         animationView.animation = LottieAnimation.named("illu_photos", bundle: KDriveResourcesResources.bundle)
         animationViewHeightConstraint.constant = 258
-        titleLabel.text = KDriveResourcesStrings.Localizable.syncConfigureTitle
+        titleLabel.text = KDriveResourcesStrings.syncConfigureTitle
         if let drive {
             descriptionLabel.attributedText = NSMutableAttributedString(
-                string: KDriveResourcesStrings.Localizable.syncConfigureDescription(drive.name),
+                string: KDriveResourcesStrings.syncConfigureDescription(drive.name),
                 boldText: drive.name
             )
         } else {
@@ -39,8 +39,8 @@ class SavePhotosFloatingPanelViewController: InformationFloatingPanelViewControl
         }
         additionalInformationLabel.isHidden = true
         copyStackView.isHidden = true
-        leftButton.setTitle(KDriveResourcesStrings.Localizable.buttonLater, for: .normal)
-        rightButton.setTitle(KDriveResourcesStrings.Localizable.buttonConfigure, for: .normal)
+        leftButton.setTitle(KDriveResourcesStrings.buttonLater, for: .normal)
+        rightButton.setTitle(KDriveResourcesStrings.buttonConfigure, for: .normal)
     }
 
     override class func instantiate() -> InformationFloatingPanelViewController {

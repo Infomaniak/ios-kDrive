@@ -64,7 +64,7 @@ class NewFolderShareRuleTableViewCell: InsetTableViewCell {
     }
 
     func configureMeOnly() {
-        titleLabel.text = KDriveResourcesStrings.Localizable.createFolderMeOnly
+        titleLabel.text = KDriveResourcesStrings.createFolderMeOnly
         descriptionLabel.isHidden = true
         imageStackViewWidth.constant = 30
         accessoryImageView.image = KDriveResourcesAsset.placeholderAvatar.image
@@ -91,8 +91,8 @@ class NewFolderShareRuleTableViewCell: InsetTableViewCell {
         accessoryImageView.isHidden = true
         collectionView.isHidden = false
         collectionView.reloadData()
-        titleLabel.text = KDriveResourcesStrings.Localizable.createFolderKeepParentsRightTitle
-        descriptionLabel.text = KDriveResourcesStrings.Localizable.createFolderKeepParentsRightDescription(folderName)
+        titleLabel.text = KDriveResourcesStrings.createFolderKeepParentsRightTitle
+        descriptionLabel.text = KDriveResourcesStrings.createFolderKeepParentsRightDescription(folderName)
     }
 
     func configureSomeUser() {
@@ -100,16 +100,16 @@ class NewFolderShareRuleTableViewCell: InsetTableViewCell {
         imageStackViewWidth.constant = 24
         accessoryImageView.image = KDriveResourcesAsset.users.image
         accessoryImageView.tintColor = KDriveResourcesAsset.iconColor.color
-        titleLabel.text = KDriveResourcesStrings.Localizable.createFolderSomeUsersTitle
-        descriptionLabel.text = KDriveResourcesStrings.Localizable.createFolderSomeUsersDescription
+        titleLabel.text = KDriveResourcesStrings.createFolderSomeUsersTitle
+        descriptionLabel.text = KDriveResourcesStrings.createFolderSomeUsersDescription
     }
 
     func configureAllUsers(driveName: String) {
         imageStackViewWidth.constant = 24
         accessoryImageView.image = KDriveResourcesAsset.drive.image
         accessoryImageView.tintColor = KDriveResourcesAsset.blueFolderColor.color
-        titleLabel.text = KDriveResourcesStrings.Localizable.allAllDriveUsers
-        descriptionLabel.text = KDriveResourcesStrings.Localizable.createCommonFolderAllUsersDescription(driveName)
+        titleLabel.text = KDriveResourcesStrings.allAllDriveUsers
+        descriptionLabel.text = KDriveResourcesStrings.createCommonFolderAllUsersDescription(driveName)
     }
 }
 
