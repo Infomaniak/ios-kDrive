@@ -59,7 +59,7 @@ class SwitchUserViewController: UIViewController {
         descriptionLabel.textColor = KDriveResourcesAsset.primaryTextColor.color
         addUserImageView.image = KDriveResourcesAsset.addUser.image
         addAccountButton.setTitleColor(KDriveResourcesAsset.primaryTextColor.color, for: .normal)
-        addAccountButton.setTitleColor(KDriveResourcesAsset.lightTextColor.color, for: .highlighted)
+        addAccountButton.setTitleColor(KDriveResourcesAsset.blueColor.color, for: .highlighted)
         tableView.backgroundColor = KDriveResourcesAsset.backgroundColor.color
         view.backgroundColor = KDriveResourcesAsset.backgroundColor.color
         tableView.register(cellView: UserAccountTableViewCell.self)

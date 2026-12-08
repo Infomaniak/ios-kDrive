@@ -40,7 +40,6 @@ class UploadCardView: UIView {
         detailsLabel.textColor = KDriveResourcesAsset.secondaryTextColor.color
         chevronImageView?.image = KDriveResourcesAsset.chevronRight.image
         chevronImageView?.tintColor = KDriveResourcesAsset.secondaryTextColor.color
-        detailsStackView?.tintColor = KDriveResourcesAsset.fileDescColor.color
         backgroundColor = KDriveResourcesAsset.backgroundCardViewColor.color
         iconView.image = KDriveResourcesAsset.fileAudio.image
         editImage?.image = KDriveResourcesAsset.edit.image
