@@ -110,7 +110,7 @@ class UploadCardCell: UICollectionViewCell {
 
     private func updateWifiView() {
         if photoLibraryUploader.isWifiOnly && ReachabilityListener.instance.currentStatus == .cellular {
-            uploadCardView.titleLabel.text = KDriveResourcesStrings.Localizable.uploadPausedTitle
+            uploadCardView.titleLabel.text = KDriveResourcesStrings.uploadPausedTitle
             uploadCardView.progressView.isHidden = true
             uploadCardView.iconView.image = UIImage(systemName: "exclamationmark.arrow.triangle.2.circlepath")
             uploadCardView.iconView.isAccessibilityElement = false
@@ -120,7 +120,7 @@ class UploadCardCell: UICollectionViewCell {
                 .forEach { $0.constant = 24 }
             uploadCardView.iconView.tintColor = .gray
         } else {
-            uploadCardView.titleLabel.text = KDriveResourcesStrings.Localizable.uploadInProgressTitle
+            uploadCardView.titleLabel.text = KDriveResourcesStrings.uploadInProgressTitle
             uploadCardView.progressView.isHidden = false
             uploadCardView.iconView.isHidden = true
             uploadCardView.progressView.setInfomaniakStyle()

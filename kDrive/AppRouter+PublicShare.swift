@@ -159,7 +159,7 @@ public extension AppRouter {
                     )
                 } else {
                     let virtualRoot = File(id: DriveFileManager.constants.rootID,
-                                           name: KDriveResourcesStrings.Localizable.sharedWithMeTitle,
+                                           name: KDriveResourcesStrings.sharedWithMeTitle,
                                            driveId: nil,
                                            visibility: nil)
 

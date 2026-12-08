@@ -41,8 +41,8 @@ class PhotoPickerDelegate: NSObject {
 
     @MainActor
     private func showUploadSnackbar(count: Int, filename: String) {
-        let message = count > 1 ? KDriveResourcesStrings.Localizable.allUploadInProgressPlural(count) : KDriveResourcesStrings
-            .Localizable.allUploadInProgress(filename)
+        let message = count > 1 ? KDriveResourcesStrings.allUploadInProgressPlural(count) : KDriveResourcesStrings
+            .allUploadInProgress(filename)
         UIConstants.showSnackBar(message: message)
     }
 }

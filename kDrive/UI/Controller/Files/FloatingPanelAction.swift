@@ -77,121 +77,121 @@ public class FloatingPanelAction: Equatable {
 
     static let openWith = FloatingPanelAction(
         id: .openWith,
-        name: KDriveResourcesStrings.Localizable.buttonOpenWith,
+        name: KDriveResourcesStrings.buttonOpenWith,
         image: KDriveResourcesAsset.openWith.image
     )
     static let edit = FloatingPanelAction(
         id: .edit,
-        name: KDriveResourcesStrings.Localizable.buttonEdit,
+        name: KDriveResourcesStrings.buttonEdit,
         image: KDriveResourcesAsset.editDocument.image
     )
     static let manageCategories = FloatingPanelAction(
         id: .manageCategories,
-        name: KDriveResourcesStrings.Localizable.manageCategoriesTitle,
+        name: KDriveResourcesStrings.manageCategoriesTitle,
         image: KDriveResourcesAsset.categories.image
     )
     static let favorite = FloatingPanelAction(
         id: .favorite,
-        name: KDriveResourcesStrings.Localizable.buttonAddFavorites,
-        reverseName: KDriveResourcesStrings.Localizable.buttonRemoveFavorites,
+        name: KDriveResourcesStrings.buttonAddFavorites,
+        reverseName: KDriveResourcesStrings.buttonRemoveFavorites,
         image: KDriveResourcesAsset.favorite.image
     )
     static let convertToDropbox = FloatingPanelAction(
         id: .convertToDropbox,
-        name: KDriveResourcesStrings.Localizable.buttonConvertToDropBox,
+        name: KDriveResourcesStrings.buttonConvertToDropBox,
         image: KDriveResourcesAsset.folderDropBox.image.withRenderingMode(.alwaysTemplate)
     )
     static let folderColor = FloatingPanelAction(
         id: .folderColor,
-        name: KDriveResourcesStrings.Localizable.buttonChangeFolderColor,
+        name: KDriveResourcesStrings.buttonChangeFolderColor,
         image: KDriveResourcesAsset.colorBucket.image
     )
     static let manageDropbox = FloatingPanelAction(
         id: .manageDropbox,
-        name: KDriveResourcesStrings.Localizable.buttonManageDropBox,
+        name: KDriveResourcesStrings.buttonManageDropBox,
         image: KDriveResourcesAsset.folderDropBox.image.withRenderingMode(.alwaysTemplate)
     )
     static let seeFolder = FloatingPanelAction(
         id: .seeFolder,
-        name: KDriveResourcesStrings.Localizable.buttonSeeFolder,
+        name: KDriveResourcesStrings.buttonSeeFolder,
         image: KDriveResourcesAsset.folderFilled.image.withRenderingMode(.alwaysTemplate)
     )
     static let offline = FloatingPanelAction(
         id: .offline,
-        name: KDriveResourcesStrings.Localizable.buttonAvailableOffline,
+        name: KDriveResourcesStrings.buttonAvailableOffline,
         image: KDriveResourcesAsset.availableOffline.image
     )
     static let download = FloatingPanelAction(
         id: .download,
-        name: KDriveResourcesStrings.Localizable.buttonDownload,
+        name: KDriveResourcesStrings.buttonDownload,
         image: KDriveResourcesAsset.download.image
     )
     static let move = FloatingPanelAction(
         id: .move,
-        name: KDriveResourcesStrings.Localizable.buttonMoveTo,
+        name: KDriveResourcesStrings.buttonMoveTo,
         image: KDriveResourcesAsset.folderSelect.image
     )
     static let duplicate = FloatingPanelAction(
         id: .duplicate,
-        name: KDriveResourcesStrings.Localizable.buttonDuplicate,
+        name: KDriveResourcesStrings.buttonDuplicate,
         image: KDriveResourcesAsset.duplicate.image
     )
     static let rename = FloatingPanelAction(
         id: .rename,
-        name: KDriveResourcesStrings.Localizable.buttonRename,
+        name: KDriveResourcesStrings.buttonRename,
         image: KDriveResourcesAsset.edit.image
     )
     static let delete = FloatingPanelAction(
         id: .delete,
-        name: KDriveResourcesStrings.Localizable.modalMoveTrashTitle,
+        name: KDriveResourcesStrings.modalMoveTrashTitle,
         image: KDriveResourcesAsset.delete.image,
         tintColor: KDriveResourcesAsset.binColor.color
     )
     static let leaveShare = FloatingPanelAction(
         id: .leaveShare,
-        name: KDriveResourcesStrings.Localizable.buttonLeaveShare,
+        name: KDriveResourcesStrings.buttonLeaveShare,
         image: KDriveResourcesAsset.linkBroken.image
     )
     static let cancelImport = FloatingPanelAction(
         id: .cancelImport,
-        name: KDriveResourcesStrings.Localizable.buttonCancelImport,
+        name: KDriveResourcesStrings.buttonCancelImport,
         image: KDriveResourcesAsset.remove.image,
         tintColor: KDriveResourcesAsset.binColor.color
     )
     static let informations = FloatingPanelAction(
         id: .informations,
-        name: KDriveResourcesStrings.Localizable.fileDetailsInfosTitle,
+        name: KDriveResourcesStrings.fileDetailsInfosTitle,
         image: KDriveResourcesAsset.info.image
     )
     static let add = FloatingPanelAction(
         id: .add,
-        name: KDriveResourcesStrings.Localizable.buttonAdd,
+        name: KDriveResourcesStrings.buttonAdd,
         image: KDriveResourcesAsset.add.image
     )
     static let sendCopy = FloatingPanelAction(
         id: .sendCopy,
-        name: KDriveResourcesStrings.Localizable.buttonSendCopy,
+        name: KDriveResourcesStrings.buttonSendCopy,
         image: KDriveResourcesAsset.exportIos.image
     )
     static let shareAndRights = FloatingPanelAction(
         id: .shareAndRights,
-        name: KDriveResourcesStrings.Localizable.buttonFileRights,
+        name: KDriveResourcesStrings.buttonFileRights,
         image: KDriveResourcesAsset.share.image
     )
     static let shareLink = FloatingPanelAction(
         id: .shareLink,
-        name: KDriveResourcesStrings.Localizable.buttonCreatePublicLink,
-        reverseName: KDriveResourcesStrings.Localizable.buttonSharePublicLink,
+        name: KDriveResourcesStrings.buttonCreatePublicLink,
+        reverseName: KDriveResourcesStrings.buttonSharePublicLink,
         image: KDriveResourcesAsset.link.image
     )
     static let upsaleColor = FloatingPanelAction(
         id: .upsaleColor,
-        name: KDriveResourcesStrings.Localizable.buttonChangeFolderColor,
+        name: KDriveResourcesStrings.buttonChangeFolderColor,
         image: KDriveResourcesAsset.colorBucket.image
     )
     static let addToMyDrive = FloatingPanelAction(
         id: .addToMyDrive,
-        name: KDriveResourcesStrings.Localizable.buttonAddToKDrive,
+        name: KDriveResourcesStrings.buttonAddToKDrive,
         image: KDriveResourcesAsset.drive.image
     )
 

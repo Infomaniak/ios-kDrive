@@ -46,15 +46,15 @@ public enum UserPermission: String, Codable, CaseIterable {
     public var title: String {
         switch self {
         case .read:
-            return KDriveResourcesStrings.Localizable.userPermissionRead
+            return KDriveResourcesStrings.userPermissionRead
         case .write:
-            return KDriveResourcesStrings.Localizable.userPermissionWrite
+            return KDriveResourcesStrings.userPermissionWrite
         case .manage:
-            return KDriveResourcesStrings.Localizable.userPermissionManage
+            return KDriveResourcesStrings.userPermissionManage
         case .delete:
-            return KDriveResourcesStrings.Localizable.buttonRemoveUserFromShare
+            return KDriveResourcesStrings.buttonRemoveUserFromShare
         case .removeDriveAccess:
-            return KDriveResourcesStrings.Localizable.buttonRemoveDriveAccess
+            return KDriveResourcesStrings.buttonRemoveDriveAccess
         }
     }
 

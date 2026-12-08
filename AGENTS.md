@@ -43,8 +43,8 @@ ios-kDrive/
 │   │   │   ├── Photo/           #       Photo gallery
 │   │   │   └── SwiftUI/         #       SwiftUI integration views
 │   │   └── View/                #     Custom UIViews
-│   ├── Resources/               #   Localized strings, app-only resources, Info.plist, entitlements
-│   │   ├── *.lproj/             #     Localizable.strings / .stringsdict (synced from Loco) and InfoPlist.strings
+│   ├── Resources/               #   App-only resources, Info.plist, entitlements
+│   │   ├── *.lproj/             #     InfoPlist.strings (app permission and shortcut strings)
 │   │   ├── LaunchAssets.xcassets  # App-only assets read by iOS from the app bundle: launch screen, Home Screen shortcut icons, infomaniakColor accent copy
 │   │   ├── package-list.json    #     Generated third-party licenses shown in Settings
 │   │   └── Info.plist           #     App configuration
@@ -95,6 +95,7 @@ ios-kDrive/
 │   │   ├── Alert/               #     Alert controllers
 │   │   └── Scan/                #     Document scanning
 │   ├── Utils/                   #   Core utilities
+│   │   ├── ResourceLocalization.swift  # Shared-bundle localization for Interface Builder controls
 │   │   ├── PHAsset/             #     Photo library utilities
 │   │   ├── FileProvider/        #     File provider utilities
 │   │   ├── Files/               #     File operations
@@ -107,7 +108,8 @@ ios-kDrive/
 │       └── CoreTargetAssembly.swift  # Core service factories
 │
 ├── kDriveResources/             # Shared resources framework (generated KDriveResources* accessors)
-│   └── Resources/               #   Single source of shared assets for app and extensions
+│   └── Resources/               #   Single source of shared resources for app and extensions
+│       ├── *.lproj/             #     Localizable.strings / .stringsdict (synced from Loco)
 │       ├── Assets.xcassets      #     Images, colors, icons
 │       └── illu_*.json          #     Shared Lottie illustrations
 ├── kDriveFileProvider/          # Files app integration (NSFileProviderExtension)

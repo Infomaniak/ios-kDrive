@@ -48,9 +48,9 @@ class WifiSyncSettingsViewController: BaseGroupedTableViewController {
         super.viewDidLoad()
 
         if offlineSync {
-            title = KDriveResourcesStrings.Localizable.syncWifiSettingsTitle
+            title = KDriveResourcesStrings.syncWifiSettingsTitle
         } else {
-            title = KDriveResourcesStrings.Localizable.syncWifiPicturesTitle
+            title = KDriveResourcesStrings.syncWifiPicturesTitle
         }
 
         tableView.register(cellView: ParameterSyncTableViewCell.self)

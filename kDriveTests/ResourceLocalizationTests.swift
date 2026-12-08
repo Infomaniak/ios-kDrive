@@ -30,11 +30,11 @@ struct ResourceLocalizationTests {
         func labels(in view: UIView) -> [UILabel] {
             (view as? UILabel).map { [$0] } ?? view.subviews.flatMap { labels(in: $0) }
         }
-        #expect(labels(in: cell).contains { $0.text == KDriveResourcesStrings.Localizable.uploadInProgressTitle })
+        #expect(labels(in: cell).contains { $0.text == KDriveResourcesStrings.uploadInProgressTitle })
     }
 
     @Test func runtimeAttributesResolveInSharedBundle() {
-        let expected = KDriveResourcesStrings.Localizable.buttonClose
+        let expected = KDriveResourcesStrings.buttonClose
         let controls: [(NSObject, String)] = [
             (UILabel(), "text"),
             (UINavigationItem(), "title"),
@@ -60,6 +60,6 @@ struct ResourceLocalizationTests {
         let segments = UISegmentedControl(items: ["first", "second"])
         segments.setValue("buttonClose,buttonValid", forKey: "xibLocKeys")
         #expect(segments.titleForSegment(at: 0) == expected)
-        #expect(segments.titleForSegment(at: 1) == KDriveResourcesStrings.Localizable.buttonValid)
+        #expect(segments.titleForSegment(at: 1) == KDriveResourcesStrings.buttonValid)
     }
 }

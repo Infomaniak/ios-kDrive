@@ -44,7 +44,7 @@ class SearchFilterCollectionViewCell: UICollectionViewCell {
 
         contentView.layer.cornerRadius = UIConstants.Button.cornerRadius
         contentView.clipsToBounds = true
-        removeButton.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonDelete
+        removeButton.accessibilityLabel = KDriveResourcesStrings.buttonDelete
     }
 
     func configure(with filter: Filterable) {

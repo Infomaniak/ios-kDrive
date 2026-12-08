@@ -145,8 +145,8 @@ class SaveFileViewController: UIViewController {
             selectedDirectory = getBestDirectory()
         }
 
-        closeBarButtonItem.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonClose
-        navigationItem.backButtonTitle = KDriveResourcesStrings.Localizable.saveExternalFileTitle
+        closeBarButtonItem.accessibilityLabel = KDriveResourcesStrings.buttonClose
+        navigationItem.backButtonTitle = KDriveResourcesStrings.saveExternalFileTitle
         closeBarButtonItem.image = UIImage(systemName: "xmark")
         navigationItem.hideBackButtonText()
 
@@ -182,7 +182,7 @@ class SaveFileViewController: UIViewController {
         navigationController?.setInfomaniakAppearanceNavigationBar()
         tableView.reloadData()
         Task {
-            guard await appLockHelper.evaluatePolicyInAppLockExtension(reason: KDriveResourcesStrings.Localizable.lockAppTitle)
+            guard await appLockHelper.evaluatePolicyInAppLockExtension(reason: KDriveResourcesStrings.lockAppTitle)
             else {
                 close(self)
                 return

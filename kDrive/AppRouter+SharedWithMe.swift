@@ -47,7 +47,7 @@ public extension AppRouter {
                   fileId: fileId
               )
         else {
-            UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.errorSharedWithMeLink)
+            UIConstants.showSnackBar(message: KDriveResourcesStrings.errorSharedWithMeLink)
             return
         }
 
@@ -70,7 +70,7 @@ public extension AppRouter {
             driveId: driveId,
             fileId: folderId
         ) else {
-            UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.errorSharedWithMeLink)
+            UIConstants.showSnackBar(message: KDriveResourcesStrings.errorSharedWithMeLink)
             return
         }
 

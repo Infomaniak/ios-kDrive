@@ -1,5 +1,5 @@
 platform: ios
 
-localizable_path: kDrive/Resources
+localizable_path: kDriveResources/Resources
 
 languages: [ da, de, el, en, es, fi, fr, it, nb, nl, pl, pt, sv ]

@@ -107,7 +107,7 @@ open class AlertViewController: UIViewController {
 
         // Cancel button
         cancelButton = UIButton(type: .system)
-        cancelButton.setTitle(cancelString ?? KDriveResourcesStrings.Localizable.buttonCancel, for: .normal)
+        cancelButton.setTitle(cancelString ?? KDriveResourcesStrings.buttonCancel, for: .normal)
         cancelButton.titleLabel?.font = UIFont.boldSystemFont(ofSize: UIFontMetrics.default.scaledValue(for: 15))
         cancelButton.sizeToFit()
         cancelButton.addTarget(self, action: #selector(cancel), for: .touchUpInside)

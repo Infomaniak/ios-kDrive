@@ -48,9 +48,9 @@ class FileDetailHeaderAltTableViewCell: UITableViewCell {
 
     private func resetSegmentedControl() {
         segmentedControl.setSegments([
-            KDriveResourcesStrings.Localizable.fileDetailsInfosTitle,
-            KDriveResourcesStrings.Localizable.fileDetailsActivitiesTitle,
-            KDriveResourcesStrings.Localizable.fileDetailsCommentsTitle
+            KDriveResourcesStrings.fileDetailsInfosTitle,
+            KDriveResourcesStrings.fileDetailsActivitiesTitle,
+            KDriveResourcesStrings.fileDetailsCommentsTitle
         ])
     }
 

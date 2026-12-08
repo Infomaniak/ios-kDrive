@@ -51,8 +51,6 @@ public extension Target {
             "kDrive/UI/View/Menu/PhotoList/ReusableHeaderView.xib",
             "kDrive/UI/View/Menu/SwitchUser/*.xib",
             "kDrive/UI/View/NewFolder/*.xib",
-            "kDrive/**/Localizable.strings",
-            "kDrive/**/*.stringsdict",
             "kDrive/**/PrivacyInfo.xcprivacy"
         ]
         resources.append(contentsOf: additionalResources)

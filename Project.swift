@@ -45,7 +45,6 @@ let project = Project(name: "kDrive",
                                       "kDrive/**/*.xcassets",
                                       "kDrive/Resources/AppIcon.icon/**",
                                       "kDrive/**/*.strings",
-                                      "kDrive/**/*.stringsdict",
                                       "kDrive/**/*.xib",
                                       "kDrive/**/*.json",
                                       "kDrive/IAP/ProductIds.plist",
@@ -171,11 +170,7 @@ let project = Project(name: "kDrive",
                                   bundleId: "com.infomaniak.drive.resources",
                                   deploymentTargets: Constants.deploymentTarget,
                                   infoPlist: .default,
-                                  resources: [
-                                      "kDriveResources/Resources/**",
-                                      "kDrive/**/*.strings",
-                                      "kDrive/**/*.stringsdict"
-                                  ],
+                                  resources: ["kDriveResources/Resources/**"],
                                   settings: .settings(release: [
                                       "STRIP_STYLE": "non-global"
                                   ])),

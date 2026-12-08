@@ -26,7 +26,7 @@ class FavoritesViewModel: FileListViewModel {
         let configuration = Configuration(normalFolderHierarchy: false,
                                           showUploadingFiles: false,
                                           selectAllSupported: false,
-                                          rootTitle: KDriveResourcesStrings.Localizable.favoritesTitle,
+                                          rootTitle: KDriveResourcesStrings.favoritesTitle,
                                           tabBarIcon: KDriveResourcesAsset.star,
                                           selectedTabBarIcon: KDriveResourcesAsset.starFill,
                                           emptyViewType: .noFavorite,

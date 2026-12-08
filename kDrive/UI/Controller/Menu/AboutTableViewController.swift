@@ -49,7 +49,7 @@ class AboutTableViewController: BaseGroupedTableViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = KDriveResourcesStrings.Localizable.aboutTitle
+        title = KDriveResourcesStrings.aboutTitle
 
         tableView.register(cellView: ParameterAboutTableViewCell.self)
         tableView.register(cellView: AboutDetailTableViewCell.self)
@@ -77,29 +77,29 @@ class AboutTableViewController: BaseGroupedTableViewController {
         switch rows[indexPath.row] {
         case .privacy:
             let cell = tableView.dequeueReusableCell(type: ParameterAboutTableViewCell.self, for: indexPath)
-            cell.titleLabel.text = KDriveResourcesStrings.Localizable.aboutPrivacyTitle
+            cell.titleLabel.text = KDriveResourcesStrings.aboutPrivacyTitle
             return cell
         case .dataPrivacy:
             let cell = tableView.dequeueReusableCell(type: ParameterAboutTableViewCell.self, for: indexPath)
-            cell.titleLabel.text = KDriveResourcesStrings.Localizable.settingsOptionDataManagement
+            cell.titleLabel.text = KDriveResourcesStrings.settingsOptionDataManagement
             return cell
         case .sourceCode:
             let cell = tableView.dequeueReusableCell(type: ParameterAboutTableViewCell.self, for: indexPath)
-            cell.titleLabel.text = KDriveResourcesStrings.Localizable.aboutSourceCodeTitle
+            cell.titleLabel.text = KDriveResourcesStrings.aboutSourceCodeTitle
             return cell
         case .libraries:
             let cell = tableView.dequeueReusableCell(type: ParameterAboutTableViewCell.self, for: indexPath)
-            cell.titleLabel.text = KDriveResourcesStrings.Localizable.aboutLibrariesTitle
+            cell.titleLabel.text = KDriveResourcesStrings.aboutLibrariesTitle
             return cell
         case .license:
             let cell = tableView.dequeueReusableCell(type: AboutDetailTableViewCell.self, for: indexPath)
-            cell.titleLabel.text = KDriveResourcesStrings.Localizable.aboutLicenseTitle
-            cell.detailLabel.text = KDriveResourcesStrings.Localizable.aboutLicenseDescription
+            cell.titleLabel.text = KDriveResourcesStrings.aboutLicenseTitle
+            cell.detailLabel.text = KDriveResourcesStrings.aboutLicenseDescription
             return cell
         case .version:
             let cell = tableView.dequeueReusableCell(type: AboutDetailTableViewCell.self, for: indexPath)
             cell.accessoryImageView.isHidden = true
-            cell.titleLabel.text = KDriveResourcesStrings.Localizable.aboutAppVersionTitle
+            cell.titleLabel.text = KDriveResourcesStrings.aboutAppVersionTitle
             cell.detailLabel.text = Constants.appVersionLabel()
             return cell
         }
@@ -123,7 +123,7 @@ class AboutTableViewController: BaseGroupedTableViewController {
             acknowledgmentsViewController.canOpenRepositoryLink = true
             navigationController?.pushViewController(acknowledgmentsViewController, animated: true)
             acknowledgmentsViewController.navigationItem.title =
-                KDriveResourcesStrings.Localizable.aboutLibrariesTitle
+                KDriveResourcesStrings.aboutLibrariesTitle
         case .version: break
         }
     }

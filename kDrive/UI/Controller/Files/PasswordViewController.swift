@@ -39,7 +39,7 @@ public class PasswordViewController: UIViewController, UITextFieldDelegate {
         label.style = .header2
         label.numberOfLines = 0
         label.textAlignment = .center
-        label.text = KDriveResourcesStrings.Localizable.publicSharePasswordNeededTitle
+        label.text = KDriveResourcesStrings.publicSharePasswordNeededTitle
         return label
     }()
 
@@ -49,13 +49,13 @@ public class PasswordViewController: UIViewController, UITextFieldDelegate {
         label.textColor = KDriveResourcesAsset.primaryTextColor.color
         label.numberOfLines = 0
         label.textAlignment = .center
-        label.text = KDriveResourcesStrings.Localizable.publicSharePasswordNeededDescription
+        label.text = KDriveResourcesStrings.publicSharePasswordNeededDescription
         return label
     }()
 
     lazy var validatePasswordButton: IKLargeButton = {
         let button = IKLargeButton(frame: .zero)
-        button.setTitle(KDriveResourcesStrings.Localizable.buttonValid, for: .normal)
+        button.setTitle(KDriveResourcesStrings.buttonValid, for: .normal)
         button.translatesAutoresizingMaskIntoConstraints = false
         button.addTarget(self, action: #selector(sendPassword(_:)), for: .touchUpInside)
         return button
@@ -91,7 +91,7 @@ public class PasswordViewController: UIViewController, UITextFieldDelegate {
         passwordTextField.backgroundColor = KDriveResourcesAsset.backgroundCardViewColor.color
         passwordTextField.setInfomaniakColors()
 
-        passwordTextField.setHint(KDriveResourcesStrings.Localizable.allPasswordHint)
+        passwordTextField.setHint(KDriveResourcesStrings.allPasswordHint)
         passwordTextField.isSecureTextEntry = !showPassword
         passwordTextField.keyboardType = .default
         passwordTextField.autocorrectionType = .no
@@ -104,7 +104,7 @@ public class PasswordViewController: UIViewController, UITextFieldDelegate {
         overlayButton.tintColor = KDriveResourcesAsset.iconColor.color
         overlayButton.addTarget(self, action: #selector(displayPassword), for: .touchUpInside)
         overlayButton.sizeToFit()
-        overlayButton.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonTogglePassword
+        overlayButton.accessibilityLabel = KDriveResourcesStrings.buttonTogglePassword
 
         let rightView = UIView(
             frame: CGRect(x: 0, y: 0, width: overlayButton.frame.width + 10, height: overlayButton.frame.height)

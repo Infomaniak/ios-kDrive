@@ -132,7 +132,7 @@ final class FilePresenter {
             completion?(true)
         }
         if file.isTrashed {
-            UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.errorPreviewTrash)
+            UIConstants.showSnackBar(message: KDriveResourcesStrings.errorPreviewTrash)
             completion?(false)
         }
     }
@@ -242,7 +242,7 @@ final class FilePresenter {
                         accessFileDriveFloatingPanelController.dismiss(animated: true)
                         self.navigationController?.pushViewController(accessingFileViewController, animated: true)
                     } else {
-                        UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.errorRightModification)
+                        UIConstants.showSnackBar(message: KDriveResourcesStrings.errorRightModification)
                     }
                 } catch {
                     UIConstants.showSnackBarIfNeeded(error: error)
@@ -293,11 +293,11 @@ final class FilePresenter {
                 let metadata = ["Scheme": url.scheme ?? "No scheme"]
                 SentryDebug.capture(message: message, context: metadata, contextKey: "Details")
 
-                UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.errorGetBookmarkURL)
+                UIConstants.showSnackBar(message: KDriveResourcesStrings.errorGetBookmarkURL)
                 completion?(false)
             }
         } else {
-            UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.errorGetBookmarkURL)
+            UIConstants.showSnackBar(message: KDriveResourcesStrings.errorGetBookmarkURL)
             completion?(false)
         }
     }

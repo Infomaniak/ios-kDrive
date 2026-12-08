@@ -39,13 +39,13 @@ struct SwipeCellAction: Equatable {
 extension SwipeCellAction {
     static let share = SwipeCellAction(
         identifier: .share,
-        title: KDriveResourcesStrings.Localizable.buttonFileRights,
+        title: KDriveResourcesStrings.buttonFileRights,
         backgroundColor: KDriveResourcesAsset.infomaniakColor.color,
         icon: KDriveResourcesAsset.share.image
     )
     static let delete = SwipeCellAction(
         identifier: .delete,
-        title: KDriveResourcesStrings.Localizable.buttonDelete,
+        title: KDriveResourcesStrings.buttonDelete,
         backgroundColor: KDriveResourcesAsset.binColor.color,
         icon: KDriveResourcesAsset.delete.image
     )

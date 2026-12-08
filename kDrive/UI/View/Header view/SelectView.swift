@@ -77,6 +77,6 @@ class SelectView: UIView {
     }
 
     func updateTitle(_ count: Int) {
-        titleLabel.text = KDriveResourcesStrings.Localizable.fileListMultiSelectedTitle(count)
+        titleLabel.text = KDriveResourcesStrings.fileListMultiSelectedTitle(count)
     }
 }

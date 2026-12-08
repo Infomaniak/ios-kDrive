@@ -47,12 +47,12 @@ class NewFolderTypeTableViewController: UITableViewController {
             target: self,
             action: #selector(closeButtonPressed)
         )
-        navigationItem.leftBarButtonItem?.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonClose
+        navigationItem.leftBarButtonItem?.accessibilityLabel = KDriveResourcesStrings.buttonClose
 
         navigationController?.setInfomaniakAppearanceNavigationBar()
         navigationItem.largeTitleDisplayMode = .always
 
-        title = KDriveResourcesStrings.Localizable.newFolderTitle
+        title = KDriveResourcesStrings.newFolderTitle
         navigationItem.hideBackButtonText()
 
         setupFolderType()
@@ -97,22 +97,22 @@ class NewFolderTypeTableViewController: UITableViewController {
         cell.lowerConstraint.constant = 0
         switch content[indexPath.section] {
         case .folder:
-            cell.titleLabel.text = KDriveResourcesStrings.Localizable.allFolder
+            cell.titleLabel.text = KDriveResourcesStrings.allFolder
             cell.accessoryImageView.image = KDriveResourcesAsset.folderFilled.image
-            cell.descriptionLabel.text = KDriveResourcesStrings.Localizable.folderDescription
+            cell.descriptionLabel.text = KDriveResourcesStrings.folderDescription
         case .commonFolder:
-            cell.titleLabel.text = KDriveResourcesStrings.Localizable.commonFolderTitle
+            cell.titleLabel.text = KDriveResourcesStrings.commonFolderTitle
             cell.accessoryImageView.image = KDriveResourcesAsset.folderCommonDocuments.image
             cell.descriptionLabel.attributedText = NSMutableAttributedString(
-                string: KDriveResourcesStrings.Localizable.commonFolderDescription(driveFileManager.drive.name),
+                string: KDriveResourcesStrings.commonFolderDescription(driveFileManager.drive.name),
                 boldText: driveFileManager.drive.name
             )
         case .dropbox:
             let drive = driveFileManager.drive
 
-            cell.titleLabel.text = KDriveResourcesStrings.Localizable.dropBoxTitle
+            cell.titleLabel.text = KDriveResourcesStrings.dropBoxTitle
             cell.accessoryImageView.image = KDriveResourcesAsset.folderDropBox.image
-            cell.descriptionLabel.text = KDriveResourcesStrings.Localizable.dropBoxDescription
+            cell.descriptionLabel.text = KDriveResourcesStrings.dropBoxDescription
             if packId == .myKSuite, drive.dropboxQuotaExceeded {
                 cell.setMykSuiteChip()
             } else if drive.pack.kSuiteProUpgradePath != nil, drive.dropboxQuotaExceeded {
