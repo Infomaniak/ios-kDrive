@@ -20,6 +20,7 @@ import InfomaniakCoreUIKit
 import InfomaniakDI
 import InfomaniakLogin
 import kDriveCore
+import kDriveResources
 import UIKit
 import VersionChecker
 
@@ -33,6 +34,7 @@ final class ShareNavigationViewController: TitleSizeAdjustingNavigationControlle
     override func viewDidLoad() {
         // log
         super.viewDidLoad()
+        view.tintColor = KDriveResourcesAsset.infomaniakColor.color
         // Modify sheet size on iPadOS, property is ignored on iOS
         preferredContentSize = CGSize(width: 540, height: 620)
         Logging.initLogging()
