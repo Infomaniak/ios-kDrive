@@ -29,12 +29,12 @@ class UnsupportedExtensionFloatingPanelViewController: InformationFloatingPanelV
         imageViewHeightConstraint.constant = 50
         imageView.tintColor = KDriveResourcesAsset.iconColor.color
         animationView.isHidden = true
-        titleLabel.text = KDriveResourcesStrings.notSupportedExtensionTitle("")
-        descriptionLabel.text = KDriveResourcesStrings.notSupportedExtensionDescription("")
+        titleLabel.text = KDriveResourcesStrings.Localizable.notSupportedExtensionTitle("")
+        descriptionLabel.text = KDriveResourcesStrings.Localizable.notSupportedExtensionDescription("")
         additionalInformationLabel.isHidden = true
         copyStackView.isHidden = true
-        leftButton.setTitle(KDriveResourcesStrings.buttonOpenReadOnly, for: .normal)
-        rightButton.setTitle(KDriveResourcesStrings.buttonCreateOnlyOfficeCopy(""), for: .normal)
+        leftButton.setTitle(KDriveResourcesStrings.Localizable.buttonOpenReadOnly, for: .normal)
+        rightButton.setTitle(KDriveResourcesStrings.Localizable.buttonCreateOnlyOfficeCopy(""), for: .normal)
     }
 
     override class func instantiate() -> InformationFloatingPanelViewController {

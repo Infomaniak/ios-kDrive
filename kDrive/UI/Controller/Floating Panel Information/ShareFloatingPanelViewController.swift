@@ -27,11 +27,11 @@ class ShareFloatingPanelViewController: InformationFloatingPanelViewController {
         imageView.image = KDriveResourcesAsset.folderDropBox.image
         imageViewHeightConstraint.constant = 78
         animationView.isHidden = true
-        titleLabel.text = KDriveResourcesStrings.dropBoxResultTitle("")
-        descriptionLabel.text = KDriveResourcesStrings.dropBoxResultDescription
+        titleLabel.text = KDriveResourcesStrings.Localizable.dropBoxResultTitle("")
+        descriptionLabel.text = KDriveResourcesStrings.Localizable.dropBoxResultDescription
         additionalInformationLabel.isHidden = true
         leftButton.isHidden = true
-        rightButton.setTitle(KDriveResourcesStrings.buttonLater, for: .normal)
+        rightButton.setTitle(KDriveResourcesStrings.Localizable.buttonLater, for: .normal)
     }
 
     override func rightButtonPressed(_ sender: UIButton) {

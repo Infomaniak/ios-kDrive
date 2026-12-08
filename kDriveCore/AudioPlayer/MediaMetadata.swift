@@ -42,14 +42,14 @@ public extension MediaMetadata {
            let titleString = try? await titleItem.load(.value) as? String {
             title = titleString
         } else {
-            title = playableFileName ?? KDriveResourcesStrings.unknownTitle
+            title = playableFileName ?? KDriveResourcesStrings.Localizable.unknownTitle
         }
 
         if let artistItem = metadata.first(where: { $0.commonKey == .commonKeyArtist }),
            let artistString = try? await artistItem.load(.value) as? String {
             artist = artistString
         } else {
-            artist = KDriveResourcesStrings.unknownArtist
+            artist = KDriveResourcesStrings.Localizable.unknownArtist
         }
 
         if let artworkItem = metadata.first(where: { $0.commonKey == .commonKeyArtwork }),

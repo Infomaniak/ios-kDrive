@@ -83,8 +83,8 @@ extension SaveFileViewController: FooterButtonDelegate {
         do {
             try await processForUpload(files: files, directory: directory, drive: drive)
 
-            message = files.count > 1 ? KDriveResourcesStrings
-                .allUploadInProgressPlural(files.count) : KDriveResourcesStrings
+            message = files.count > 1 ? KDriveResourcesStrings.Localizable
+                .allUploadInProgressPlural(files.count) : KDriveResourcesStrings.Localizable
                 .allUploadInProgress(files[0].name)
         } catch {
             message = error.localizedDescription

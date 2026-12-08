@@ -81,10 +81,10 @@ class UsersAccessTableViewCell: InsetTableViewCell {
             notAcceptedView.isHidden = false
             externalUserView.isHidden = true
         } else if let team = element as? TeamFileAccess {
-            titleLabel.text = team.isAllUsers ? KDriveResourcesStrings.allAllDriveUsers : team.name
+            titleLabel.text = team.isAllUsers ? KDriveResourcesStrings.Localizable.allAllDriveUsers : team.name
             if let savedTeam = driveInfosManager.getTeam(primaryKey: team.id),
                let usersCount = savedTeam.usersCount {
-                detailLabel.text = KDriveResourcesStrings.shareUsersCount(usersCount)
+                detailLabel.text = KDriveResourcesStrings.Localizable.shareUsersCount(usersCount)
             } else {
                 detailLabel.text = nil
             }

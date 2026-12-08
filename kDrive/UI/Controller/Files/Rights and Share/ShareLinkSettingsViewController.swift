@@ -38,35 +38,35 @@ class ShareLinkSettingsViewController: UIViewController {
         var title: String {
             switch self {
             case .optionPassword:
-                return KDriveResourcesStrings.shareLinkPasswordRightTitle
+                return KDriveResourcesStrings.Localizable.shareLinkPasswordRightTitle
             case .optionDownload:
-                return KDriveResourcesStrings.shareLinkSettingsAllowDownloadTitle
+                return KDriveResourcesStrings.Localizable.shareLinkSettingsAllowDownloadTitle
             case .optionDate:
-                return KDriveResourcesStrings.allAddExpirationDateTitle
+                return KDriveResourcesStrings.Localizable.allAddExpirationDateTitle
             }
         }
 
         var fileDescription: String {
             switch self {
             case .optionPassword:
-                return KDriveResourcesStrings
-                    .shareLinkPasswordRightDescription(KDriveResourcesStrings.shareLinkTypeFile)
+                return KDriveResourcesStrings.Localizable
+                    .shareLinkPasswordRightDescription(KDriveResourcesStrings.Localizable.shareLinkTypeFile)
             case .optionDownload:
-                return KDriveResourcesStrings.shareLinkSettingsAllowDownloadDescription
+                return KDriveResourcesStrings.Localizable.shareLinkSettingsAllowDownloadDescription
             case .optionDate:
-                return KDriveResourcesStrings.shareLinkSettingsAddExpirationDateDescription
+                return KDriveResourcesStrings.Localizable.shareLinkSettingsAddExpirationDateDescription
             }
         }
 
         var folderDescription: String {
             switch self {
             case .optionPassword:
-                return KDriveResourcesStrings
-                    .shareLinkPasswordRightDescription(KDriveResourcesStrings.shareLinkTypeFolder)
+                return KDriveResourcesStrings.Localizable
+                    .shareLinkPasswordRightDescription(KDriveResourcesStrings.Localizable.shareLinkTypeFolder)
             case .optionDownload:
-                return KDriveResourcesStrings.shareLinkSettingsAllowDownloadDescription
+                return KDriveResourcesStrings.Localizable.shareLinkSettingsAllowDownloadDescription
             case .optionDate:
-                return KDriveResourcesStrings.shareLinkSettingsAddExpirationDateDescription
+                return KDriveResourcesStrings.Localizable.shareLinkSettingsAddExpirationDateDescription
             }
         }
 
@@ -103,7 +103,7 @@ class ShareLinkSettingsViewController: UIViewController {
         tableView.backgroundColor = KDriveResourcesAsset.backgroundCardViewColor.color
         view.backgroundColor = KDriveResourcesAsset.backgroundCardViewColor.color
 
-        title = KDriveResourcesStrings.fileShareLinkSettingsTitle
+        title = KDriveResourcesStrings.Localizable.fileShareLinkSettingsTitle
 
         tableView.delegate = self
         tableView.dataSource = self
@@ -266,7 +266,7 @@ extension ShareLinkSettingsViewController: UITableViewDelegate, UITableViewDataS
 
     func tableView(_ tableView: UITableView, viewForFooterInSection section: Int) -> UIView? {
         if section == tableView.numberOfSections - 1 {
-            let view = FooterButtonView.instantiate(title: KDriveResourcesStrings.buttonSave)
+            let view = FooterButtonView.instantiate(title: KDriveResourcesStrings.Localizable.buttonSave)
             view.delegate = self
             view.footerButton.isEnabled = enableButton
             view.background.backgroundColor = tableView.backgroundColor

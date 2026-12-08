@@ -25,18 +25,18 @@ import RealmSwift
 import UIKit
 
 class LocationFolderViewController: SidebarViewController {
-    private static let recentItems: [RootMenuItem] = [RootMenuItem(name: KDriveResourcesStrings.lastEditsTitle,
+    private static let recentItems: [RootMenuItem] = [RootMenuItem(name: KDriveResourcesStrings.Localizable.lastEditsTitle,
                                                                    image: KDriveResourcesAsset.clock.image,
                                                                    destination: .file(DriveFileManager
                                                                        .lastModificationsRootFile))]
 
-    private static let mainItems: [RootMenuItem] = [RootMenuItem(name: KDriveResourcesStrings.favoritesTitle,
+    private static let mainItems: [RootMenuItem] = [RootMenuItem(name: KDriveResourcesStrings.Localizable.favoritesTitle,
                                                                  image: KDriveResourcesAsset.favorite.image,
                                                                  destination: .file(DriveFileManager.favoriteRootFile)),
-                                                    RootMenuItem(name: KDriveResourcesStrings.sharedWithMeTitle,
+                                                    RootMenuItem(name: KDriveResourcesStrings.Localizable.sharedWithMeTitle,
                                                                  image: KDriveResourcesAsset.folderSelect2.image,
                                                                  destination: .file(DriveFileManager.sharedWithMeRootFile)),
-                                                    RootMenuItem(name: KDriveResourcesStrings.mySharesTitle,
+                                                    RootMenuItem(name: KDriveResourcesStrings.Localizable.mySharesTitle,
                                                                  image: KDriveResourcesAsset.folderSelect.image,
                                                                  destination: .file(DriveFileManager.mySharedRootFile))]
 
@@ -137,7 +137,7 @@ class LocationFolderViewController: SidebarViewController {
             target: self,
             action: #selector(closeButtonPressed)
         )
-        closeButton.accessibilityLabel = KDriveResourcesStrings.buttonClose
+        closeButton.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonClose
         navigationItem.title = driveFileManager.drive.name
         navigationItem.leftBarButtonItem = closeButton
         navigationItem.rightBarButtonItem = nil

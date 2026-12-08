@@ -94,69 +94,69 @@ class EmptyTableView: UIView {
         case .noNetwork:
             view = instantiate(
                 logo: KDriveResourcesAsset.offline.image,
-                message: KDriveResourcesStrings.noFilesDescriptionNoNetwork,
+                message: KDriveResourcesStrings.Localizable.noFilesDescriptionNoNetwork,
                 button: button
             )
         case .noOffline:
             view = instantiate(
                 logo: KDriveResourcesAsset.availableOffline.image,
-                message: KDriveResourcesStrings.offlineFileNoFile,
-                details: KDriveResourcesStrings.offlineFileNoFileDescription
+                message: KDriveResourcesStrings.Localizable.offlineFileNoFile,
+                details: KDriveResourcesStrings.Localizable.offlineFileNoFileDescription
             )
         case .noTrash:
-            view = instantiate(logo: KDriveResourcesAsset.delete.image, message: KDriveResourcesStrings.trashNoFile)
+            view = instantiate(logo: KDriveResourcesAsset.delete.image, message: KDriveResourcesStrings.Localizable.trashNoFile)
         case .emptyFolder, .emptyFolderSelectFolder:
             view = instantiate(
                 logo: KDriveResourcesAsset.folderFilled.image,
-                message: KDriveResourcesStrings.noFilesDescription
+                message: KDriveResourcesStrings.Localizable.noFilesDescription
             )
         case .emptyFolderWithCreationRights:
             view = instantiate(
                 logo: KDriveResourcesAsset.folderFilled.image,
-                message: KDriveResourcesStrings.noFilesDescriptionWithCreationRights
+                message: KDriveResourcesStrings.Localizable.noFilesDescriptionWithCreationRights
             )
         case .noFavorite:
             view = instantiate(
                 logo: KDriveResourcesAsset.favorite.image,
-                message: KDriveResourcesStrings.favoritesNoFile
+                message: KDriveResourcesStrings.Localizable.favoritesNoFile
             )
             view.emptyImageView.tintColor = KDriveResourcesAsset.favoriteColor.color
         case .noShared:
-            view = instantiate(logo: KDriveResourcesAsset.share.image, message: KDriveResourcesStrings.mySharesNoFile)
+            view = instantiate(logo: KDriveResourcesAsset.share.image, message: KDriveResourcesStrings.Localizable.mySharesNoFile)
         case .noSharedWithMe:
             view = instantiate(
                 logo: KDriveResourcesAsset.share.image,
-                message: KDriveResourcesStrings.sharedWithMeNoFile
+                message: KDriveResourcesStrings.Localizable.sharedWithMeNoFile
             )
         case .noSearchResults:
-            view = instantiate(logo: KDriveResourcesAsset.search.image, message: KDriveResourcesStrings.searchNoFile)
+            view = instantiate(logo: KDriveResourcesAsset.search.image, message: KDriveResourcesStrings.Localizable.searchNoFile)
         case .noActivities:
             view = instantiate(
                 logo: KDriveResourcesAsset.copy.image,
-                message: KDriveResourcesStrings.homeNoActivities,
-                details: KDriveResourcesStrings.homeNoActivitiesDescription
+                message: KDriveResourcesStrings.Localizable.homeNoActivities,
+                details: KDriveResourcesStrings.Localizable.homeNoActivitiesDescription
             )
         case .noActivitiesSolo:
             view = instantiate(
                 logo: KDriveResourcesAsset.copy.image,
-                message: KDriveResourcesStrings.homeNoActivities,
-                details: KDriveResourcesStrings.homeNoActivitiesDescriptionSolo
+                message: KDriveResourcesStrings.Localizable.homeNoActivities,
+                details: KDriveResourcesStrings.Localizable.homeNoActivitiesDescriptionSolo
             )
         case .noImages:
             view = instantiate(
                 logo: KDriveResourcesAsset.images.image,
-                message: KDriveResourcesStrings.homeNoPictures
+                message: KDriveResourcesStrings.Localizable.homeNoPictures
             )
         case .noComments:
             view = instantiate(
                 logo: KDriveResourcesAsset.comment.image,
-                message: KDriveResourcesStrings.fileDetailsNoComments,
+                message: KDriveResourcesStrings.Localizable.fileDetailsNoComments,
                 backgroundColor: KDriveResourcesAsset.backgroundColor.color
             )
         case .noCategories:
             view = instantiate(
                 logo: KDriveResourcesAsset.categories.image,
-                message: KDriveResourcesStrings.manageCategoriesNoCategory
+                message: KDriveResourcesStrings.Localizable.manageCategoriesNoCategory
             )
         }
 

@@ -81,7 +81,7 @@ final class EditCategoryViewController: UITableViewController {
     }
 
     private func updateTitle() {
-        title = create ? KDriveResourcesStrings.createCategoryTitle : KDriveResourcesStrings
+        title = create ? KDriveResourcesStrings.Localizable.createCategoryTitle : KDriveResourcesStrings.Localizable
             .editCategoryTitle
     }
 
@@ -131,7 +131,7 @@ final class EditCategoryViewController: UITableViewController {
 
     override func tableView(_ tableView: UITableView, viewForFooterInSection section: Int) -> UIView? {
         guard section == sections.count - 1 else { return nil }
-        let view = FooterButtonView.instantiate(title: KDriveResourcesStrings.buttonSave)
+        let view = FooterButtonView.instantiate(title: KDriveResourcesStrings.Localizable.buttonSave)
         view.footerButton.isEnabled = saveButtonEnabled
         view.delegate = self
         return view
@@ -187,13 +187,13 @@ extension EditCategoryViewController: FooterButtonDelegate {
 extension EditCategoryViewController {
     private func editInfoCell(_ tableView: UITableView, indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(type: AlertTableViewCell.self, for: indexPath)
-        cell.configure(with: .info, message: KDriveResourcesStrings.editCategoryInfoDescription)
+        cell.configure(with: .info, message: KDriveResourcesStrings.Localizable.editCategoryInfoDescription)
         return cell
     }
 
     private func nameCell(_ tableView: UITableView, indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(type: FileNameTableViewCell.self, for: indexPath)
-        cell.textField.setHint(KDriveResourcesStrings.categoryNameField)
+        cell.textField.setHint(KDriveResourcesStrings.Localizable.categoryNameField)
         cell.textField.text = category?.name ?? name
         cell.textDidChange = { [weak self] text in
             guard let self else { return }

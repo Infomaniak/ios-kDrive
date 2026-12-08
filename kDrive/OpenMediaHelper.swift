@@ -65,9 +65,9 @@ class OpenMediaHelper: NSObject {
                 } else {
                     Task { @MainActor in
                         let alert = AlertTextViewController(
-                            title: KDriveResourcesStrings.photoLibraryAccessLimitedTitle,
-                            message: KDriveResourcesStrings.photoLibraryAccessLimitedDescription,
-                            action: KDriveResourcesStrings.buttonGoToSettings
+                            title: KDriveResourcesStrings.Localizable.photoLibraryAccessLimitedTitle,
+                            message: KDriveResourcesStrings.Localizable.photoLibraryAccessLimitedDescription,
+                            action: KDriveResourcesStrings.Localizable.buttonGoToSettings
                         ) {
                             Constants.openSettings()
                         }
@@ -81,9 +81,9 @@ class OpenMediaHelper: NSObject {
 
             guard sourceType != .camera || AVCaptureDevice.authorizationStatus(for: .video) != .denied else {
                 let alert = AlertTextViewController(
-                    title: KDriveResourcesStrings.cameraAccessDeniedTitle,
-                    message: KDriveResourcesStrings.cameraAccessDeniedDescription,
-                    action: KDriveResourcesStrings.buttonGoToSettings
+                    title: KDriveResourcesStrings.Localizable.cameraAccessDeniedTitle,
+                    message: KDriveResourcesStrings.Localizable.cameraAccessDeniedDescription,
+                    action: KDriveResourcesStrings.Localizable.buttonGoToSettings
                 ) {
                     Constants.openSettings()
                 }

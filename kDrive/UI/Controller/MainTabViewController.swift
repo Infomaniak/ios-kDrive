@@ -397,7 +397,7 @@ class MainTabViewController: UITabBarController, Restorable, PlusButtonObserver 
         let navigationViewController = TitleSizeAdjustingNavigationController(rootViewController: homeViewController)
         navigationViewController.navigationBar.prefersLargeTitles = true
         navigationViewController.restorationIdentifier = String(describing: HomeViewController.self)
-        navigationViewController.tabBarItem.accessibilityLabel = KDriveResourcesStrings.homeTitle
+        navigationViewController.tabBarItem.accessibilityLabel = KDriveResourcesStrings.Localizable.homeTitle
         navigationViewController.tabBarItem.image = KDriveResourcesAsset.house.image
         navigationViewController.tabBarItem.selectedImage = KDriveResourcesAsset.houseFill.image
         return navigationViewController
@@ -411,7 +411,7 @@ class MainTabViewController: UITabBarController, Restorable, PlusButtonObserver 
         )
         let navigationViewController = TitleSizeAdjustingNavigationController(rootViewController: homeViewController)
         navigationViewController.navigationBar.prefersLargeTitles = true
-        navigationViewController.tabBarItem.accessibilityLabel = KDriveResourcesStrings.fileListTitle
+        navigationViewController.tabBarItem.accessibilityLabel = KDriveResourcesStrings.Localizable.fileListTitle
         navigationViewController.tabBarItem.image = KDriveResourcesAsset.folder.image
         navigationViewController.tabBarItem.selectedImage = KDriveResourcesAsset.folderFilledTab.image
         return navigationViewController
@@ -422,7 +422,7 @@ class MainTabViewController: UITabBarController, Restorable, PlusButtonObserver 
         let navigationViewController = TitleSizeAdjustingNavigationController(rootViewController: menuViewController)
         let (placeholder, placeholderSelected) = generateProfileTabImages(image: KDriveResourcesAsset.placeholderAvatar.image)
         navigationViewController.restorationIdentifier = String(describing: MenuViewController.self)
-        navigationViewController.tabBarItem.accessibilityLabel = KDriveResourcesStrings.menuTitle
+        navigationViewController.tabBarItem.accessibilityLabel = KDriveResourcesStrings.Localizable.menuTitle
         navigationViewController.tabBarItem.image = placeholder
         navigationViewController.tabBarItem.selectedImage = placeholderSelected
         return navigationViewController
@@ -492,7 +492,7 @@ class MainTabViewController: UITabBarController, Restorable, PlusButtonObserver 
 
         let button = UIButton(configuration: config)
         button.translatesAutoresizingMaskIntoConstraints = false
-        button.accessibilityLabel = KDriveResourcesStrings.buttonAdd
+        button.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonAdd
 
         button.addTarget(
             self,

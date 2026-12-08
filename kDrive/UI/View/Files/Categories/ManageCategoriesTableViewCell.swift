@@ -102,13 +102,13 @@ class ManageCategoriesTableViewCell: InsetTableViewCell {
 
     func configure(with categories: [kDriveCore.Category]) {
         if categories.isEmpty {
-            label.text = canManage ? KDriveResourcesStrings.addCategoriesTitle : KDriveResourcesStrings
+            label.text = canManage ? KDriveResourcesStrings.Localizable.addCategoriesTitle : KDriveResourcesStrings.Localizable
                 .categoriesFilterTitle
             collectionViewBottomConstraint.constant = 0
             viewCenterConstraint.isActive = true
             contentViewHeightConstraint.isActive = true
         } else {
-            label.text = canManage ? KDriveResourcesStrings.manageCategoriesTitle : KDriveResourcesStrings
+            label.text = canManage ? KDriveResourcesStrings.Localizable.manageCategoriesTitle : KDriveResourcesStrings.Localizable
                 .categoriesFilterTitle
             collectionViewBottomConstraint.constant = 16
             viewCenterConstraint.isActive = false

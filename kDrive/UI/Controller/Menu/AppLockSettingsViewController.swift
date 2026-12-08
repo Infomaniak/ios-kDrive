@@ -93,13 +93,13 @@ extension AppLockSettingsViewController: UITableViewDataSource, UITableViewDeleg
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(type: ParameterSwitchTableViewCell.self, for: indexPath)
-        cell.valueLabel.text = KDriveResourcesStrings.buttonSettingsLockApp
+        cell.valueLabel.text = KDriveResourcesStrings.Localizable.buttonSettingsLockApp
         cell.valueSwitch.isOn = UserDefaults.shared.isAppLockEnabled
         cell.switchHandler = { [weak self] sender in
             guard let self else { return }
 
             let context = LAContext()
-            let reason = KDriveResourcesStrings.appSecurityDescription
+            let reason = KDriveResourcesStrings.Localizable.appSecurityDescription
             var error: NSError?
             matomo.track(eventWithCategory: .settings, name: "lockApp", value: sender.isOn)
 

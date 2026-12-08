@@ -36,7 +36,7 @@ class SecurityTableViewController: BaseGroupedTableViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = KDriveResourcesStrings.securityTitle
+        title = KDriveResourcesStrings.Localizable.securityTitle
 
         tableView.register(cellView: ParameterTableViewCell.self)
         tableView.register(cellView: ParameterWifiTableViewCell.self)
@@ -64,15 +64,15 @@ class SecurityTableViewController: BaseGroupedTableViewController {
         switch tableContent[indexPath.row] {
         case .appLock:
             let cell = tableView.dequeueReusableCell(type: ParameterTableViewCell.self, for: indexPath)
-            cell.titleLabel.text = KDriveResourcesStrings.appSecurityTitle
-            cell.valueLabel.text = UserDefaults.shared.isAppLockEnabled ? KDriveResourcesStrings
-                .allActivated : KDriveResourcesStrings.allDisabled
+            cell.titleLabel.text = KDriveResourcesStrings.Localizable.appSecurityTitle
+            cell.valueLabel.text = UserDefaults.shared.isAppLockEnabled ? KDriveResourcesStrings.Localizable
+                .allActivated : KDriveResourcesStrings.Localizable.allDisabled
             return cell
         case .fileProviderExtension:
             let cell = tableView.dequeueReusableCell(type: ParameterWifiTableViewCell.self, for: indexPath)
             cell.valueSwitch.isOn = UserDefaults.shared.isFileProviderExtensionEnabled
-            cell.titleLabel.text = KDriveResourcesStrings.fileProviderExtensionTitle
-            cell.detailsLabel.text = KDriveResourcesStrings.fileProviderExtensionDescription
+            cell.titleLabel.text = KDriveResourcesStrings.Localizable.fileProviderExtensionTitle
+            cell.detailsLabel.text = KDriveResourcesStrings.Localizable.fileProviderExtensionDescription
             cell.switchHandler = { sender in
                 let toggleStatus = sender.isOn
                 cell.valueSwitch.isEnabled = false

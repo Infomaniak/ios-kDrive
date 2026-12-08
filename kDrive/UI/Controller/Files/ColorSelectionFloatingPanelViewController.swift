@@ -154,7 +154,7 @@ class ColorSelectionFloatingPanelViewController: UICollectionViewController {
                 for: indexPath
             ) as! WrapperCollectionViewCell
             let cell = wrapperCell.reuse(withCellType: FloatingPanelSortOptionTableViewCell.self)
-            cell.titleLabel.text = KDriveResourcesStrings.buttonChangeFolderColor
+            cell.titleLabel.text = KDriveResourcesStrings.Localizable.buttonChangeFolderColor
             cell.isHeader = true
             cell.iconImageView.image = KDriveResourcesAsset.colorBucket.image
             cell.iconImageView.tintColor = KDriveResourcesAsset.iconColor.color

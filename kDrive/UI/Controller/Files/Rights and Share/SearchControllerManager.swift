@@ -46,7 +46,7 @@ final class SearchControllerManager: NSObject, UISearchControllerDelegate, UISea
         searchController.delegate = self
         searchController.obscuresBackgroundDuringPresentation = true
         searchController.searchResultsUpdater = self
-        searchController.searchBar.placeholder = KDriveResourcesStrings.shareFileInputUserAndEmail
+        searchController.searchBar.placeholder = KDriveResourcesStrings.Localizable.shareFileInputUserAndEmail
         hostViewController?.definesPresentationContext = true
 
         configureSearchViewController(file: file, driveFileManager: driveFileManager,

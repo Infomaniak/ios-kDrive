@@ -27,7 +27,7 @@ class LastModificationsViewModel: FileListViewModel {
         let fakeRootLastModifications = driveFileManager.getManagedFile(from: DriveFileManager.lastModificationsRootFile)
         let configuration = Configuration(normalFolderHierarchy: false,
                                           selectAllSupported: false,
-                                          rootTitle: KDriveResourcesStrings.lastEditsTitle,
+                                          rootTitle: KDriveResourcesStrings.Localizable.lastEditsTitle,
                                           emptyViewType: .noActivitiesSolo,
                                           sortingOptions: [],
                                           matomoViewPath: [MatomoUtils.View.menu.displayName, "LastModifications"])

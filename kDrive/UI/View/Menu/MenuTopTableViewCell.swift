@@ -64,7 +64,7 @@ class MenuTopTableViewCell: UITableViewCell {
         userAvatarImageView.layer.cornerRadius = userAvatarImageView.frame.width / 2
 
         switchDriveButton.tintColor = KDriveResourcesAsset.primaryTextColor.color
-        switchDriveButton.accessibilityLabel = KDriveResourcesStrings.buttonSwitchDrive
+        switchDriveButton.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonSwitchDrive
         switchDriveButton.isHidden = accountManager.drives.count <= 1
 
         driveNameLabel.text = drive.name

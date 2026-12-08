@@ -38,10 +38,10 @@ class AlertDocViewController: AlertFieldViewController {
         self.directory = directory
         self.driveFileManager = driveFileManager
         super.init(
-            title: KDriveResourcesStrings.modalCreateFileTitle,
-            label: KDriveResourcesStrings.hintInputFileName,
+            title: KDriveResourcesStrings.Localizable.modalCreateFileTitle,
+            label: KDriveResourcesStrings.Localizable.hintInputFileName,
             placeholder: nil,
-            action: KDriveResourcesStrings.buttonCreate,
+            action: KDriveResourcesStrings.Localizable.buttonCreate,
             handler: nil
         )
         textFieldConfiguration = .fileNameConfiguration
@@ -107,7 +107,7 @@ class AlertDocViewController: AlertFieldViewController {
                     name: name.addingExtension(fileType),
                     type: fileType
                 )
-                UIConstants.showSnackBar(message: KDriveResourcesStrings.snackbarFileCreateConfirmation)
+                UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.snackbarFileCreateConfirmation)
             } catch {
                 UIConstants.showSnackBarIfNeeded(error: error)
             }

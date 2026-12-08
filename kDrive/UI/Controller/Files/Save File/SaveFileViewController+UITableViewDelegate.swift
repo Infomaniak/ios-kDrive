@@ -28,10 +28,10 @@ extension SaveFileViewController: UITableViewDelegate {
             let item = items[indexPath.row]
             if items.count > 1 {
                 let alert = AlertFieldViewController(
-                    title: KDriveResourcesStrings.buttonRename,
-                    placeholder: KDriveResourcesStrings.hintInputFileName,
+                    title: KDriveResourcesStrings.Localizable.buttonRename,
+                    placeholder: KDriveResourcesStrings.Localizable.hintInputFileName,
                     text: item.name,
-                    action: KDriveResourcesStrings.buttonSave,
+                    action: KDriveResourcesStrings.Localizable.buttonSave,
                     loading: false
                 ) { newName in
                     item.name = newName

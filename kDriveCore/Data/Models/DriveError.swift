@@ -92,7 +92,7 @@ public struct DriveError: Error, Equatable, ErrorWithCode {
 
     private init(type: DriveErrorType,
                  code: String,
-                 localizedString: String = KDriveResourcesStrings.errorGeneric,
+                 localizedString: String = KDriveResourcesStrings.Localizable.errorGeneric,
                  underlyingError: Error? = nil) {
         self.type = type
         self.code = code
@@ -102,7 +102,7 @@ public struct DriveError: Error, Equatable, ErrorWithCode {
 
     private init(type: DriveErrorType,
                  localCode: LocalCode,
-                 localizedString: String = KDriveResourcesStrings.errorGeneric,
+                 localizedString: String = KDriveResourcesStrings.Localizable.errorGeneric,
                  underlyingError: Error? = nil) {
         self.init(type: type, code: localCode.rawValue, localizedString: localizedString, underlyingError: underlyingError)
     }
@@ -123,7 +123,7 @@ public struct DriveError: Error, Equatable, ErrorWithCode {
     public static let localError = DriveError(type: .localError, code: "localError")
     public static let errorDeviceStorage = DriveError(type: .localError,
                                                       localCode: .errorDeviceStorage,
-                                                      localizedString: KDriveResourcesStrings.errorDeviceStorage)
+                                                      localizedString: KDriveResourcesStrings.Localizable.errorDeviceStorage)
     /// The task is cancelled by the user.
     public static let taskCancelled = DriveError(type: .localError, code: "taskCancelled")
 
@@ -132,23 +132,23 @@ public struct DriveError: Error, Equatable, ErrorWithCode {
     public static let searchCancelled = DriveError(type: .localError, code: "searchCancelled")
     public static let photoLibraryWriteAccessDenied = DriveError(type: .localError,
                                                                  localCode: .photoLibraryWriteAccessDenied,
-                                                                 localizedString: KDriveResourcesStrings
+                                                                 localizedString: KDriveResourcesStrings.Localizable
                                                                      .errorPhotoLibraryAccessLimited)
     public static let downloadFailed = DriveError(type: .localError,
                                                   localCode: .errorDownload,
-                                                  localizedString: KDriveResourcesStrings.errorDownload)
+                                                  localizedString: KDriveResourcesStrings.Localizable.errorDownload)
     public static let cachingFailed = DriveError(type: .localError,
                                                  localCode: .errorCache,
-                                                 localizedString: KDriveResourcesStrings.errorCache)
+                                                 localizedString: KDriveResourcesStrings.Localizable.errorCache)
     public static let unknownError = DriveError(type: .localError, code: "unknownError")
 
     public static let uploadOverDataRestrictedError = DriveError(type: .localError,
                                                                  code: "uploadOverDataRestrictedError",
-                                                                 localizedString: KDriveResourcesStrings
+                                                                 localizedString: KDriveResourcesStrings.Localizable
                                                                      .uploadOverDataRestrictedError)
     public static let moveLocalError = DriveError(type: .localError,
                                                   code: "localMoveError",
-                                                  localizedString: KDriveResourcesStrings.errorMove)
+                                                  localizedString: KDriveResourcesStrings.Localizable.errorMove)
 
     // MARK: - Server
 
@@ -157,53 +157,53 @@ public struct DriveError: Error, Equatable, ErrorWithCode {
     public static let noDrive = DriveError(type: .serverError, code: "no_drive")
     public static let quotaExceeded = DriveError(type: .serverError,
                                                  code: "quota_exceeded_error",
-                                                 localizedString: KDriveResourcesStrings.notEnoughStorageDescription1)
+                                                 localizedString: KDriveResourcesStrings.Localizable.notEnoughStorageDescription1)
     public static let shareLinkAlreadyExists = DriveError(type: .serverError,
                                                           code: "file_share_link_already_exists",
-                                                          localizedString: KDriveResourcesStrings.errorShareLink)
+                                                          localizedString: KDriveResourcesStrings.Localizable.errorShareLink)
     public static let objectNotFound = DriveError(type: .serverError,
                                                   code: "object_not_found",
-                                                  localizedString: KDriveResourcesStrings.uploadFolderNotFoundError)
+                                                  localizedString: KDriveResourcesStrings.Localizable.uploadFolderNotFoundError)
     public static let destinationAlreadyExists = DriveError(type: .serverError,
                                                             code: "destination_already_exists",
-                                                            localizedString: KDriveResourcesStrings
+                                                            localizedString: KDriveResourcesStrings.Localizable
                                                                 .errorFileAlreadyExists)
     public static let forbidden = DriveError(type: .serverError,
                                              code: "forbidden_error",
-                                             localizedString: KDriveResourcesStrings.accessDeniedTitle)
+                                             localizedString: KDriveResourcesStrings.Localizable.accessDeniedTitle)
     public static let conflict = DriveError(type: .serverError,
                                             code: "conflict_error",
-                                            localizedString: KDriveResourcesStrings.errorConflict)
+                                            localizedString: KDriveResourcesStrings.Localizable.errorConflict)
     public static let productMaintenance = DriveError(type: .serverError,
                                                       code: "product_maintenance",
-                                                      localizedString: KDriveResourcesStrings
+                                                      localizedString: KDriveResourcesStrings.Localizable
                                                           .driveMaintenanceDescription)
     public static let driveMaintenance = DriveError(type: .serverError,
                                                     code: "drive_is_in_maintenance_error",
-                                                    localizedString: KDriveResourcesStrings
+                                                    localizedString: KDriveResourcesStrings.Localizable
                                                         .driveMaintenanceDescription)
     public static let blocked = DriveError(type: .serverError,
                                            code: "product_blocked",
-                                           localizedString: KDriveResourcesStrings.driveBlockedDescriptionPlural)
+                                           localizedString: KDriveResourcesStrings.Localizable.driveBlockedDescriptionPlural)
     public static let lock = DriveError(type: .serverError,
                                         code: "lock_error",
-                                        localizedString: KDriveResourcesStrings.errorFileLocked)
+                                        localizedString: KDriveResourcesStrings.Localizable.errorFileLocked)
     public static let downloadPermission = DriveError(type: .serverError,
                                                       code: "you_must_add_at_least_one_file",
-                                                      localizedString: KDriveResourcesStrings.errorDownloadPermission)
+                                                      localizedString: KDriveResourcesStrings.Localizable.errorDownloadPermission)
     public static let categoryAlreadyExists = DriveError(type: .serverError,
                                                          code: "category_already_exist_error",
-                                                         localizedString: KDriveResourcesStrings
+                                                         localizedString: KDriveResourcesStrings.Localizable
                                                              .errorCategoryAlreadyExists)
     public static let stillUploadingError = DriveError(type: .serverError,
                                                        code: "still_uploading_error",
-                                                       localizedString: KDriveResourcesStrings.errorStillUploading)
+                                                       localizedString: KDriveResourcesStrings.Localizable.errorStillUploading)
 
     public static let fileAlreadyExistsError = DriveError(type: .serverError, code: "file_already_exists_error")
 
     public static let fileExistsUnknownError = DriveError(type: .serverError,
                                                           code: "file_exists_unknown_error",
-                                                          localizedString: KDriveResourcesStrings.errorNetwork)
+                                                          localizedString: KDriveResourcesStrings.Localizable.errorNetwork)
 
     public static let notAuthorized = DriveError(type: .serverError, code: "not_authorized")
 
@@ -236,13 +236,13 @@ public struct DriveError: Error, Equatable, ErrorWithCode {
     public static let limitExceededError = DriveError(
         type: .serverError,
         code: "limit_exceeded_error",
-        localizedString: KDriveResourcesStrings.errorLimitExceeded
+        localizedString: KDriveResourcesStrings.Localizable.errorLimitExceeded
     )
 
     public static let networkError = DriveError(
         type: .networkError,
         code: "networkError",
-        localizedString: KDriveResourcesStrings.errorNetwork
+        localizedString: KDriveResourcesStrings.Localizable.errorNetwork
     )
 
     public static let invalidCursorError = DriveError(type: .serverError, code: "invalid_cursor_error")

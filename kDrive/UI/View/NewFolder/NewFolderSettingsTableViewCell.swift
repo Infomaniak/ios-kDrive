@@ -78,7 +78,7 @@ class NewFolderSettingsTableViewCell: InsetTableViewCell {
         toolBar.sizeToFit()
 
         let doneButton = UIBarButtonItem(
-            title: KDriveResourcesStrings.buttonClose,
+            title: KDriveResourcesStrings.Localizable.buttonClose,
             style: .done,
             target: self,
             action: #selector(donePicker)
@@ -156,15 +156,15 @@ class NewFolderSettingsTableViewCell: InsetTableViewCell {
     }
 
     func configureMail() {
-        titleLabel.text = KDriveResourcesStrings.createFolderEmailWhenFinishedTitle
+        titleLabel.text = KDriveResourcesStrings.Localizable.createFolderEmailWhenFinishedTitle
         bottomStackView.isHidden = true
     }
 
     func configurePassword(switchValue: Bool, newPassword: Bool, setting: Any?) {
-        titleLabel.text = KDriveResourcesStrings.createFolderPasswordTitle
-        detailLabel.text = KDriveResourcesStrings.createFolderPasswordDescription
+        titleLabel.text = KDriveResourcesStrings.Localizable.createFolderPasswordTitle
+        detailLabel.text = KDriveResourcesStrings.Localizable.createFolderPasswordDescription
         togglePasswordTextField(newPassword: newPassword)
-        textField.setHint(KDriveResourcesStrings.allPasswordHint)
+        textField.setHint(KDriveResourcesStrings.Localizable.allPasswordHint)
         textField.isSecureTextEntry = !showPassword
         textField.keyboardType = .default
         textField.autocorrectionType = .no
@@ -177,7 +177,7 @@ class NewFolderSettingsTableViewCell: InsetTableViewCell {
         overlayButton.tintColor = KDriveResourcesAsset.iconColor.color
         overlayButton.addTarget(self, action: #selector(displayPassword), for: .touchUpInside)
         overlayButton.sizeToFit()
-        overlayButton.accessibilityLabel = KDriveResourcesStrings.buttonTogglePassword
+        overlayButton.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonTogglePassword
         let rightView = UIView(frame: CGRect(
             x: 0,
             y: 0,
@@ -202,8 +202,8 @@ class NewFolderSettingsTableViewCell: InsetTableViewCell {
     }
 
     func configureDate(switchValue: Bool, setting: Any?) {
-        titleLabel.text = KDriveResourcesStrings.allAddExpirationDateTitle
-        detailLabel.text = KDriveResourcesStrings.createFolderValidUntilDescription
+        titleLabel.text = KDriveResourcesStrings.Localizable.allAddExpirationDateTitle
+        detailLabel.text = KDriveResourcesStrings.Localizable.createFolderValidUntilDescription
 
         datePicker.isHidden = !switchValue
         datePicker.date = setting as? Date ?? Date()
@@ -214,8 +214,8 @@ class NewFolderSettingsTableViewCell: InsetTableViewCell {
     }
 
     func configureSize(switchValue: Bool, setting: Any?) {
-        titleLabel.text = KDriveResourcesStrings.createFolderLimitFileSizeTitle
-        detailLabel.text = KDriveResourcesStrings.createFolderLimitFileSizeDescription
+        titleLabel.text = KDriveResourcesStrings.Localizable.createFolderLimitFileSizeTitle
+        detailLabel.text = KDriveResourcesStrings.Localizable.createFolderLimitFileSizeDescription
         textField.isHidden = !switchValue
         textFieldStackView.isHidden = !switchValue
         textField.isSecureTextEntry = false
@@ -228,7 +228,7 @@ class NewFolderSettingsTableViewCell: InsetTableViewCell {
         }
 
         let label = UILabel()
-        label.text = KDriveResourcesStrings.createFolderLimitFileSizeUnitTitle
+        label.text = KDriveResourcesStrings.Localizable.createFolderLimitFileSizeUnitTitle
         label.font = UIFont.systemFont(ofSize: 14)
         label.sizeToFit()
         let rightView = UIView(frame: CGRect(x: 0, y: 0, width: label.frame.width + 10, height: label.frame.height))

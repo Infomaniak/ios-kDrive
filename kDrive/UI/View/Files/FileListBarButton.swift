@@ -26,33 +26,33 @@ final class FileListBarButton: UIBarButtonItem {
     convenience init(type: FileListBarButtonType, target: Any?, action: Selector?) {
         switch type {
         case .selectAll:
-            self.init(title: KDriveResourcesStrings.buttonSelectAll, style: .plain, target: target, action: action)
+            self.init(title: KDriveResourcesStrings.Localizable.buttonSelectAll, style: .plain, target: target, action: action)
         case .deselectAll:
-            self.init(title: KDriveResourcesStrings.buttonDeselectAll, style: .plain, target: target, action: action)
+            self.init(title: KDriveResourcesStrings.Localizable.buttonDeselectAll, style: .plain, target: target, action: action)
         case .loading:
             let activityView = UIActivityIndicatorView(style: .medium)
             activityView.startAnimating()
             self.init(customView: activityView)
         case .cancel:
             self.init(image: UIImage(systemName: "xmark"), style: .plain, target: target, action: action)
-            accessibilityLabel = KDriveResourcesStrings.buttonClose
+            accessibilityLabel = KDriveResourcesStrings.Localizable.buttonClose
         case .search:
             self.init(barButtonSystemItem: .search, target: target, action: action)
         case .emptyTrash:
-            self.init(title: KDriveResourcesStrings.buttonEmptyTrash, style: .plain, target: target, action: action)
+            self.init(title: KDriveResourcesStrings.Localizable.buttonEmptyTrash, style: .plain, target: target, action: action)
         case .searchFilters:
             self.init(image: KDriveResourcesAsset.filter.image, style: .plain, target: target, action: action)
-            accessibilityLabel = KDriveResourcesStrings.filtersTitle
+            accessibilityLabel = KDriveResourcesStrings.Localizable.filtersTitle
         case .photoSort:
             self.init(image: KDriveResourcesAsset.filter.image, style: .plain, target: target, action: action)
-            accessibilityLabel = KDriveResourcesStrings.sortTitle
+            accessibilityLabel = KDriveResourcesStrings.Localizable.sortTitle
         case .addFolder:
             self.init(image: KDriveResourcesAsset.folderAdd.image, style: .plain, target: target, action: action)
-            accessibilityLabel = KDriveResourcesStrings.createFolderTitle
+            accessibilityLabel = KDriveResourcesStrings.Localizable.createFolderTitle
         case .downloadAll:
             let image = KDriveResourcesAsset.download.image
             self.init(image: image, style: .plain, target: target, action: action)
-            accessibilityLabel = KDriveResourcesStrings.buttonDownload
+            accessibilityLabel = KDriveResourcesStrings.Localizable.buttonDownload
         case .downloadingAll:
             self.init(title: nil, style: .plain, target: target, action: action)
 
@@ -66,7 +66,7 @@ final class FileListBarButton: UIBarButtonItem {
         case .addToMyDrive:
             let image = KDriveResourcesAsset.drive.image
             self.init(image: image, style: .plain, target: target, action: action)
-            accessibilityLabel = KDriveResourcesStrings.buttonAddToKDrive
+            accessibilityLabel = KDriveResourcesStrings.Localizable.buttonAddToKDrive
         }
         self.type = type
     }

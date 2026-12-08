@@ -37,6 +37,6 @@ class UploadsInProgressTableViewCell: InsetTableViewCell {
     }
 
     func setUploadCount(_ count: Int) {
-        subtitleLabel.text = KDriveResourcesStrings.uploadInProgressNumberFile(count)
+        subtitleLabel.text = KDriveResourcesStrings.Localizable.uploadInProgressNumberFile(count)
     }
 }

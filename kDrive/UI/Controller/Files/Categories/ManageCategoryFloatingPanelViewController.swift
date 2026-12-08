@@ -38,10 +38,10 @@ class CategoryFloatingPanelAction: Equatable {
     }
 
     static let edit = CategoryFloatingPanelAction(id: 1,
-                                                  name: KDriveResourcesStrings.buttonEdit,
+                                                  name: KDriveResourcesStrings.Localizable.buttonEdit,
                                                   image: KDriveResourcesAsset.edit.image)
     static let delete = CategoryFloatingPanelAction(id: 2,
-                                                    name: KDriveResourcesStrings.buttonDelete,
+                                                    name: KDriveResourcesStrings.Localizable.buttonDelete,
                                                     image: KDriveResourcesAsset.delete.image,
                                                     tintColor: KDriveResourcesAsset.binColor.color)
 
@@ -124,12 +124,12 @@ class ManageCategoryFloatingPanelViewController: UICollectionViewController {
             dismiss(animated: true)
         case .delete:
             let attrString = NSMutableAttributedString(
-                string: KDriveResourcesStrings.modalDeleteCategoryDescription(category.name),
+                string: KDriveResourcesStrings.Localizable.modalDeleteCategoryDescription(category.name),
                 boldText: category.name
             )
-            let alert = AlertTextViewController(title: KDriveResourcesStrings.buttonDelete,
+            let alert = AlertTextViewController(title: KDriveResourcesStrings.Localizable.buttonDelete,
                                                 message: attrString,
-                                                action: KDriveResourcesStrings.buttonDelete,
+                                                action: KDriveResourcesStrings.Localizable.buttonDelete,
                                                 destructive: true,
                                                 loading: true) {
                 matomo.track(eventWithCategory: .categories, name: "delete")
@@ -139,9 +139,9 @@ class ManageCategoryFloatingPanelViewController: UICollectionViewController {
                         // Dismiss panel
                         (self.presentingParent as? ManageCategoriesViewController)?.reloadCategories()
                         self.presentingParent?.dismiss(animated: true)
-                        UIConstants.showSnackBar(message: KDriveResourcesStrings.snackBarCategoryDeleted)
+                        UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.snackBarCategoryDeleted)
                     } else {
-                        UIConstants.showSnackBar(message: KDriveResourcesStrings.errorDelete)
+                        UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.errorDelete)
                     }
                 } catch {
                     UIConstants.showSnackBarIfNeeded(error: error)

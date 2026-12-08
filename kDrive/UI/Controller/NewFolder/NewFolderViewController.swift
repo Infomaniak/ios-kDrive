@@ -97,7 +97,7 @@ class NewFolderViewController: UIViewController {
         tableView.sectionHeaderHeight = 0
         hideKeyboardWhenTappedAround()
 
-        navigationItem.backButtonTitle = KDriveResourcesStrings.createFolderTitle
+        navigationItem.backButtonTitle = KDriveResourcesStrings.Localizable.createFolderTitle
         navigationItem.hideBackButtonText()
 
         fetchAccessIfNeeded()
@@ -208,7 +208,7 @@ class NewFolderViewController: UIViewController {
         dismiss(animated: true) {
             viewController?.present(driveFloatingPanelController, animated: true) {
                 floatingPanelViewController?.copyTextField.text = url
-                floatingPanelViewController?.titleLabel.text = KDriveResourcesStrings.dropBoxResultTitle(fileName)
+                floatingPanelViewController?.titleLabel.text = KDriveResourcesStrings.Localizable.dropBoxResultTitle(fileName)
             }
         }
     }
@@ -304,12 +304,12 @@ extension NewFolderViewController: UITableViewDelegate, UITableViewDataSource {
         if section == 1 {
             let sectionHeaderView = NewFolderSectionHeaderView.instantiate()
 
-            sectionHeaderView.titleLabel.text = KDriveResourcesStrings.createFolderAccessPermissionTitle
+            sectionHeaderView.titleLabel.text = KDriveResourcesStrings.Localizable.createFolderAccessPermissionTitle
 
             return sectionHeaderView
         } else if section == sections.count - 1 && folderType == .commonFolder {
             let sectionHeaderView = NewFolderSectionHeaderView.instantiate()
-            sectionHeaderView.titleLabel.text = KDriveResourcesStrings.allPathTitle
+            sectionHeaderView.titleLabel.text = KDriveResourcesStrings.Localizable.allPathTitle
             return sectionHeaderView
         }
         return nil
@@ -324,7 +324,7 @@ extension NewFolderViewController: UITableViewDelegate, UITableViewDataSource {
 
     func tableView(_ tableView: UITableView, viewForFooterInSection section: Int) -> UIView? {
         if section == tableView.numberOfSections - 1 {
-            let view = FooterButtonView.instantiate(title: KDriveResourcesStrings.buttonCreateFolder)
+            let view = FooterButtonView.instantiate(title: KDriveResourcesStrings.Localizable.buttonCreateFolder)
             view.delegate = self
             view.footerButton.isEnabled = enableButton
             return view
@@ -450,7 +450,7 @@ extension NewFolderViewController: FooterButtonDelegate {
                         self.navigationController?.pushViewController(shareVC, animated: true)
                     } else {
                         self.dismissAndRefreshDataSource()
-                        UIConstants.showSnackBar(message: KDriveResourcesStrings.createPrivateFolderSuccess)
+                        UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.createPrivateFolderSuccess)
                     }
                 } catch {
                     UIConstants.showSnackBarIfNeeded(error: error)
@@ -483,7 +483,7 @@ extension NewFolderViewController: FooterButtonDelegate {
                         self.navigationController?.pushViewController(shareVC, animated: true)
                     } else {
                         self.dismissAndRefreshDataSource()
-                        UIConstants.showSnackBar(message: KDriveResourcesStrings.createCommonFolderSuccess)
+                        UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.createCommonFolderSuccess)
                     }
                 } catch {
                     UIConstants.showSnackBarIfNeeded(error: error)

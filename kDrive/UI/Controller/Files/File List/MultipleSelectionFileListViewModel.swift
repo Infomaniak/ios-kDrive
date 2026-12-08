@@ -41,27 +41,27 @@ struct MultipleSelectionAction: Equatable {
 
     static let move = MultipleSelectionAction(
         id: .move,
-        name: KDriveResourcesStrings.buttonMove,
+        name: KDriveResourcesStrings.Localizable.buttonMove,
         icon: KDriveResourcesAsset.folderSelect
     )
     static let delete = MultipleSelectionAction(
         id: .delete,
-        name: KDriveResourcesStrings.buttonDelete,
+        name: KDriveResourcesStrings.Localizable.buttonDelete,
         icon: KDriveResourcesAsset.delete
     )
     static let more = MultipleSelectionAction(
         id: .more,
-        name: KDriveResourcesStrings.buttonMenu,
+        name: KDriveResourcesStrings.Localizable.buttonMenu,
         icon: KDriveResourcesAsset.menu
     )
     static let deletePermanently = MultipleSelectionAction(
         id: .deletePermanently,
-        name: KDriveResourcesStrings.buttonDelete,
+        name: KDriveResourcesStrings.Localizable.buttonDelete,
         icon: KDriveResourcesAsset.delete
     )
     static let download = MultipleSelectionAction(
         id: .download,
-        name: KDriveResourcesStrings.buttonDownload,
+        name: KDriveResourcesStrings.Localizable.buttonDownload,
         icon: KDriveResourcesAsset.menu
     )
 }
@@ -170,16 +170,16 @@ class MultipleSelectionFileListViewModel {
             if selectedCount == 1,
                let firstItem = selectedItems.first {
                 message = NSMutableAttributedString(
-                    string: KDriveResourcesStrings.modalMoveTrashDescription(selectedItems.first!.name),
+                    string: KDriveResourcesStrings.Localizable.modalMoveTrashDescription(selectedItems.first!.name),
                     boldText: firstItem.name
                 )
             } else {
-                message = NSMutableAttributedString(string: KDriveResourcesStrings
+                message = NSMutableAttributedString(string: KDriveResourcesStrings.Localizable
                     .modalMoveTrashDescriptionPlural(selectedCount))
             }
-            let alert = AlertTextViewController(title: KDriveResourcesStrings.modalMoveTrashTitle,
+            let alert = AlertTextViewController(title: KDriveResourcesStrings.Localizable.modalMoveTrashTitle,
                                                 message: message,
-                                                action: KDriveResourcesStrings.buttonMove,
+                                                action: KDriveResourcesStrings.Localizable.buttonMove,
                                                 destructive: true, loading: true) { [weak self] in
                 await self?.deleteSelectedItems()
             }
@@ -317,7 +317,7 @@ class MultipleSelectionFileListViewModel {
                 }
 
                 UIConstants
-                    .showSnackBar(message: KDriveResourcesStrings
+                    .showSnackBar(message: KDriveResourcesStrings.Localizable
                         .fileListMoveTrashConfirmationSnackbar(proxySelectedItems.count))
             } catch {
                 UIConstants.showSnackBarIfNeeded(error: error)

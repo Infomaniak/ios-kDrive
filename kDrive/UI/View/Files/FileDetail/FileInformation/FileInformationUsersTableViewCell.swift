@@ -42,7 +42,7 @@ class FileInformationUsersTableViewCell: UITableViewCell {
         collectionView.delegate = self
         collectionView.dataSource = self
         collectionView.register(cellView: FileDetailInformationUserCollectionViewCell.self)
-        shareButton.accessibilityLabel = KDriveResourcesStrings.buttonFileRights
+        shareButton.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonFileRights
     }
 
     @IBAction func shareButtonTapped(_ sender: Any) {

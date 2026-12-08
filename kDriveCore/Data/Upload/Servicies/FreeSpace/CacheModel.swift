@@ -155,7 +155,7 @@ public enum CacheItem {
             return url.lastPathComponent
 
         case .storageImageCache:
-            return KDriveResourcesStrings.manageStorageImageCache
+            return KDriveResourcesStrings.Localizable.manageStorageImageCache
         }
     }
 
@@ -164,23 +164,23 @@ public enum CacheItem {
         case .fileSystem:
             switch name {
             case "drives":
-                return KDriveResourcesStrings.drivesDirectory
+                return KDriveResourcesStrings.Localizable.drivesDirectory
             case "Documents":
-                return KDriveResourcesStrings.manageStorageDocumentsDirectory
+                return KDriveResourcesStrings.Localizable.manageStorageDocumentsDirectory
             case "import":
-                return KDriveResourcesStrings.manageStorageImportDirectory
+                return KDriveResourcesStrings.Localizable.manageStorageImportDirectory
             case "tmp":
-                return KDriveResourcesStrings.manageStorageTempDirectory
+                return KDriveResourcesStrings.Localizable.manageStorageTempDirectory
             case "Caches":
-                return KDriveResourcesStrings.manageStorageCacheDirectory
+                return KDriveResourcesStrings.Localizable.manageStorageCacheDirectory
             case ".shared":
-                return KDriveResourcesStrings.manageStorageOpenInPlaceDirectory
+                return KDriveResourcesStrings.Localizable.manageStorageOpenInPlaceDirectory
             default:
                 return name.capitalized
             }
 
         case .storageImageCache:
-            return KDriveResourcesStrings.manageStorageImageCache
+            return KDriveResourcesStrings.Localizable.manageStorageImageCache
         }
     }
 

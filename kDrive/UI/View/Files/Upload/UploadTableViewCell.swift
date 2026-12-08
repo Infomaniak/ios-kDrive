@@ -75,7 +75,7 @@ final class UploadTableViewCell: InsetTableViewCell {
         }
 
         if let error = uploadFile.error, error != .taskRescheduled {
-            if error.localizedDescription == KDriveResourcesStrings.uploadOverDataRestrictedError {
+            if error.localizedDescription == KDriveResourcesStrings.Localizable.uploadOverDataRestrictedError {
                 cardContentView.detailsLabel.text = error.localizedDescription
                 cardContentView.retryButton?.isHidden = true
             } else {
@@ -84,13 +84,13 @@ final class UploadTableViewCell: InsetTableViewCell {
             }
 
         } else {
-            var status = KDriveResourcesStrings.uploadInProgressPending
+            var status = KDriveResourcesStrings.Localizable.uploadInProgressPending
             if ReachabilityListener.instance.currentStatus == .offline {
-                status = KDriveResourcesStrings.uploadNetworkErrorDescription
+                status = KDriveResourcesStrings.Localizable.uploadNetworkErrorDescription
                 cardContentView.retryButton?.isHidden = true
             } else if isUploadLimited,
                       uploadFile.isPhotoSyncUpload {
-                status = KDriveResourcesStrings.uploadNetworkErrorWifiRequired
+                status = KDriveResourcesStrings.Localizable.uploadNetworkErrorWifiRequired
                 cardContentView.retryButton?.isHidden = true
             } else if uploadFile.error != nil {
                 cardContentView.retryButton?
@@ -211,12 +211,12 @@ final class UploadTableViewCell: InsetTableViewCell {
         cardContentView.progressView.isHidden = false
         cardContentView.progressView.updateProgress(progress, animated: animated)
 
-        var status = KDriveResourcesStrings.uploadInProgressTitle
+        var status = KDriveResourcesStrings.Localizable.uploadInProgressTitle
         if ReachabilityListener.instance.currentStatus == .offline {
-            status += " • " + KDriveResourcesStrings.uploadNetworkErrorDescription
+            status += " • " + KDriveResourcesStrings.Localizable.uploadNetworkErrorDescription
         } else if isUploadLimited,
                   frozenUploadFile.isPhotoSyncUpload {
-            status += " • " + KDriveResourcesStrings.uploadNetworkErrorWifiRequired
+            status += " • " + KDriveResourcesStrings.Localizable.uploadNetworkErrorWifiRequired
         }
         cardContentView.detailsLabel.text = status
     }

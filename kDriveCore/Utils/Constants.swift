@@ -130,9 +130,9 @@ public enum Constants {
         if relative && style != .date && timeInterval < 3600 {
             let minutes = Int(timeInterval / 60)
             if minutes < 1 {
-                return KDriveResourcesStrings.allJustNow
+                return KDriveResourcesStrings.Localizable.allJustNow
             } else if minutes < 60 {
-                return KDriveResourcesStrings.allMinutesShort(minutes)
+                return KDriveResourcesStrings.Localizable.allMinutesShort(minutes)
             }
         }
 
@@ -156,13 +156,13 @@ public enum Constants {
             let relativeDateFormatter = RelativeDateTimeFormatter()
             let timeInterval = lastModified.timeIntervalSinceNow < -1 ? lastModified.timeIntervalSinceNow : -1
             let relativeTime = relativeDateFormatter.localizedString(fromTimeInterval: timeInterval)
-            return KDriveResourcesStrings.allLastModifiedFileRelativeTime(relativeTime)
+            return KDriveResourcesStrings.Localizable.allLastModifiedFileRelativeTime(relativeTime)
         }
         return formatFileLastModifiedDate(lastModified)
     }
 
     public static func formatFileLastModifiedDate(_ lastModified: Date) -> String {
-        dateFormatter.dateFormat = KDriveResourcesStrings.allLastModifiedFilePattern
+        dateFormatter.dateFormat = KDriveResourcesStrings.Localizable.allLastModifiedFilePattern
         return dateFormatter.string(from: lastModified)
     }
 
@@ -171,13 +171,13 @@ public enum Constants {
             let relativeDateFormatter = RelativeDateTimeFormatter()
             let timeInterval = deletionDate.timeIntervalSinceNow < -1 ? deletionDate.timeIntervalSinceNow : -1
             let relativeTime = relativeDateFormatter.localizedString(fromTimeInterval: timeInterval)
-            return KDriveResourcesStrings.allDeletedFileRelativeTime(relativeTime)
+            return KDriveResourcesStrings.Localizable.allDeletedFileRelativeTime(relativeTime)
         }
         return formatFileDeletionDate(deletionDate)
     }
 
     public static func formatFileDeletionDate(_ deletionDate: Date) -> String {
-        dateFormatter.dateFormat = KDriveResourcesStrings.allDeletedFilePattern
+        dateFormatter.dateFormat = KDriveResourcesStrings.Localizable.allDeletedFilePattern
         return dateFormatter.string(from: deletionDate)
     }
 

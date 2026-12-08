@@ -1,5 +1,5 @@
 {
-  "originHash" : "1a51eedcd9b09f1bb89f4ec18ea8f534c12d6b738402d77e06291a55c95ab857",
+  "originHash" : "3234d8bede65ef0abf53e3a3d60e0f7d906925db2738851b28965473c17571db",
   "pins" : [
     {
       "identity" : "alamofire",
@@ -170,6 +170,15 @@
       "state" : {
         "revision" : "88888674d772ddcf19671159ed0022cb0bc37be2",
         "version" : "1.0.6"
+      }
+    },
+    {
+      "identity" : "localizekit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Infomaniak/LocalizeKit",
+      "state" : {
+        "revision" : "e7dbea6d3a8d57f8352e1457649c45e49699b5eb",
+        "version" : "1.0.2"
       }
     },
     {

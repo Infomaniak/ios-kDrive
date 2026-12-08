@@ -51,8 +51,8 @@ class ShareLinkAccessRightTableViewCell: InsetTableViewCell {
         accessRightView.isAccessibilityElement = true
         accessRightView.accessibilityTraits = .button
 
-        titleLabel.text = KDriveResourcesStrings.fileShareLinkSettingsAccessRightTitle
-        buttonNewPassword.setTitle(KDriveResourcesStrings.buttonNewPassword, for: .normal)
+        titleLabel.text = KDriveResourcesStrings.Localizable.fileShareLinkSettingsAccessRightTitle
+        buttonNewPassword.setTitle(KDriveResourcesStrings.Localizable.buttonNewPassword, for: .normal)
 
         textField.delegate = self
         textField.setInfomaniakColors()
@@ -60,7 +60,7 @@ class ShareLinkAccessRightTableViewCell: InsetTableViewCell {
         textField.isAccessibilityElement = true
         buttonNewPassword.isHidden = true
 
-        textField.setHint(KDriveResourcesStrings.allPasswordHint)
+        textField.setHint(KDriveResourcesStrings.Localizable.allPasswordHint)
         textField.isSecureTextEntry = !showPassword
         textField.keyboardType = .default
         textField.autocorrectionType = .no
@@ -72,7 +72,7 @@ class ShareLinkAccessRightTableViewCell: InsetTableViewCell {
         overlayButton.tintColor = KDriveResourcesAsset.iconColor.color
         overlayButton.addTarget(self, action: #selector(displayPassword), for: .touchUpInside)
         overlayButton.sizeToFit()
-        overlayButton.accessibilityLabel = KDriveResourcesStrings.buttonTogglePassword
+        overlayButton.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonTogglePassword
         let rightView = UIView(frame: CGRect(
             x: 0,
             y: 0,

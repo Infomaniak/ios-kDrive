@@ -273,7 +273,7 @@ final class PhotoListViewController: FileListViewController {
     }
 
     func updateTitle(_ count: Int) {
-        headerTitleLabel.text = KDriveResourcesStrings.fileListMultiSelectedTitle(count)
+        headerTitleLabel.text = KDriveResourcesStrings.Localizable.fileListMultiSelectedTitle(count)
     }
 
     @objc func handleSelectionPan(_ gesture: UIPanGestureRecognizer) {

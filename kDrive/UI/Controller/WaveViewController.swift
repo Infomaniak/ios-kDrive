@@ -90,7 +90,7 @@ class WaveViewController: UIViewController {
         let nextButtonHeight = 80.0
         nextButton.setImage(KDriveResourcesAsset.arrowRight.image.withRenderingMode(.alwaysTemplate), for: .normal)
         nextButton.imageView?.tintColor = .white
-        nextButton.accessibilityLabel = KDriveResourcesStrings.buttonPlayerNext
+        nextButton.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonPlayerNext
         nextButton.elevated = true
         nextButton.layer.cornerRadius = nextButtonHeight / 2
         nextButton.translatesAutoresizingMaskIntoConstraints = false
@@ -170,8 +170,8 @@ extension Slide {
                       lottieConfiguration: .init(renderingEngine: .mainThread)
                   )),
                   bottomViewController: OnboardingBottomViewController(
-                      title: KDriveResourcesStrings.onBoardingTitle1,
-                      description: KDriveResourcesStrings.onBoardingDescription1
+                      title: KDriveResourcesStrings.Localizable.onBoardingTitle1,
+                      description: KDriveResourcesStrings.Localizable.onBoardingDescription1
                   )),
             Slide(backgroundImage: KDriveResourcesAsset.background2.image,
                   backgroundImageTintColor: KDriveResourcesAsset.backgroundColor.color,
@@ -184,8 +184,8 @@ extension Slide {
                       lottieConfiguration: .init(renderingEngine: .mainThread)
                   )),
                   bottomViewController: OnboardingBottomViewController(
-                      title: KDriveResourcesStrings.onBoardingTitle2,
-                      description: KDriveResourcesStrings.onBoardingDescription2
+                      title: KDriveResourcesStrings.Localizable.onBoardingTitle2,
+                      description: KDriveResourcesStrings.Localizable.onBoardingDescription2
                   )),
             Slide(backgroundImage: KDriveResourcesAsset.background3.image,
                   backgroundImageTintColor: KDriveResourcesAsset.backgroundColor.color,
@@ -198,8 +198,8 @@ extension Slide {
                       lottieConfiguration: .init(renderingEngine: .mainThread)
                   )),
                   bottomViewController: OnboardingBottomViewController(
-                      title: KDriveResourcesStrings.onBoardingTitle3,
-                      description: KDriveResourcesStrings.onBoardingDescription3
+                      title: KDriveResourcesStrings.Localizable.onBoardingTitle3,
+                      description: KDriveResourcesStrings.Localizable.onBoardingDescription3
                   ))
         ]
     }
@@ -217,8 +217,8 @@ extension Slide {
                       lottieConfiguration: .init(renderingEngine: .mainThread)
                   )),
                   bottomViewController: OnboardingBottomViewController(
-                      title: KDriveResourcesStrings.onBoardingTitle3,
-                      description: KDriveResourcesStrings.onBoardingDescription3
+                      title: KDriveResourcesStrings.Localizable.onBoardingTitle3,
+                      description: KDriveResourcesStrings.Localizable.onBoardingDescription3
                   ))
         ]
 }

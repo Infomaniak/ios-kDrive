@@ -64,17 +64,17 @@ class NewFolderHeaderTableViewCell: InsetTableViewCell, UITextFieldDelegate {
 
     func configureWith(folderType: FolderType) {
         if folderType == .folder {
-            titleLabel.text = KDriveResourcesStrings.createFolderTitle
+            titleLabel.text = KDriveResourcesStrings.Localizable.createFolderTitle
             accessoryImageView.image = KDriveResourcesAsset.folderFilled.image
-            titleTextField.setHint(KDriveResourcesStrings.hintInputDirName)
+            titleTextField.setHint(KDriveResourcesStrings.Localizable.hintInputDirName)
         } else if folderType == .commonFolder {
-            titleLabel.text = KDriveResourcesStrings.createCommonFolderTitle
+            titleLabel.text = KDriveResourcesStrings.Localizable.createCommonFolderTitle
             accessoryImageView.image = KDriveResourcesAsset.folderCommonDocuments.image
-            titleTextField.setHint(KDriveResourcesStrings.hintInputDirName)
+            titleTextField.setHint(KDriveResourcesStrings.Localizable.hintInputDirName)
         } else {
-            titleLabel.text = KDriveResourcesStrings.createDropBoxTitle
+            titleLabel.text = KDriveResourcesStrings.Localizable.createDropBoxTitle
             accessoryImageView.image = KDriveResourcesAsset.folderDropBox.image
-            titleTextField.setHint(KDriveResourcesStrings.createDropBoxHint)
+            titleTextField.setHint(KDriveResourcesStrings.Localizable.createDropBoxHint)
         }
     }
 }

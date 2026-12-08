@@ -65,7 +65,7 @@ class BaseInfoViewController: UIViewController {
             target: self,
             action: #selector(closeButtonPressed)
         )
-        closeButton.accessibilityLabel = KDriveResourcesStrings.buttonClose
+        closeButton.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonClose
         navigationItem.leftBarButtonItem = closeButton
     }
 

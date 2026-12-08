@@ -623,7 +623,7 @@ extension HomeViewController: RecentActivityDelegate {
     func didSelectActivity(index: Int, activities: [FileActivity]) {
         let activity = activities[index]
         guard let file = activity.file else {
-            UIConstants.showSnackBar(message: KDriveResourcesStrings.errorPreviewDeleted)
+            UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.errorPreviewDeleted)
             return
         }
 

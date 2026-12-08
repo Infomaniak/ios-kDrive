@@ -77,7 +77,7 @@ class FileListViewController: UICollectionViewController, SceneStateRestorable {
 
     lazy var addToKDriveButton: IKLargeButton = {
         let button = IKLargeButton(frame: .zero)
-        button.setTitle(KDriveResourcesStrings.buttonAddToKDrive, for: .normal)
+        button.setTitle(KDriveResourcesStrings.Localizable.buttonAddToKDrive, for: .normal)
         button.translatesAutoresizingMaskIntoConstraints = false
         button.addTarget(self, action: #selector(addToMyDriveButtonTapped(_:)), for: .touchUpInside)
         return button
@@ -184,7 +184,7 @@ class FileListViewController: UICollectionViewController, SceneStateRestorable {
     open func setUpHeaderView(_ headerView: FilesHeaderView, isEmptyViewHidden: Bool) {
         if viewModel.currentDirectory.visibility == .isTeamSpace {
             let driveOrganisationName = viewModel.driveFileManager.drive.account.name
-            let commonDocumentsDescription = KDriveResourcesStrings.commonDocumentsDescription(driveOrganisationName)
+            let commonDocumentsDescription = KDriveResourcesStrings.Localizable.commonDocumentsDescription(driveOrganisationName)
 
             headerView.commonDocumentsDescriptionLabel.text = commonDocumentsDescription
             headerView.commonDocumentsDescriptionLabel.isHidden = false
@@ -702,7 +702,7 @@ class FileListViewController: UICollectionViewController, SceneStateRestorable {
             // swiftlint:disable:next trailing_closure
             actionProvider: { _ in
                 let selectionAction = UIAction(
-                    title: KDriveResourcesStrings.buttonSelect,
+                    title: KDriveResourcesStrings.Localizable.buttonSelect,
                     image: KDriveResourcesAsset.checklist.image
                 ) { _ in
                     self.handleLongPress(indexPath: indexPath)

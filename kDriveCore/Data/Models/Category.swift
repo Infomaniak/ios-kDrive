@@ -74,31 +74,31 @@ public enum PredefinedCategory: String {
     var title: String {
         switch self {
         case .banking:
-            return KDriveResourcesStrings.categoryBanking
+            return KDriveResourcesStrings.Localizable.categoryBanking
         case .bill:
-            return KDriveResourcesStrings.categoryBill
+            return KDriveResourcesStrings.Localizable.categoryBill
         case .contract:
-            return KDriveResourcesStrings.categoryContract
+            return KDriveResourcesStrings.Localizable.categoryContract
         case .form:
-            return KDriveResourcesStrings.categoryForm
+            return KDriveResourcesStrings.Localizable.categoryForm
         case .hobbies:
-            return KDriveResourcesStrings.categoryHobbies
+            return KDriveResourcesStrings.Localizable.categoryHobbies
         case .id:
-            return KDriveResourcesStrings.categoryID
+            return KDriveResourcesStrings.Localizable.categoryID
         case .insurance:
-            return KDriveResourcesStrings.categoryInsurance
+            return KDriveResourcesStrings.Localizable.categoryInsurance
         case .quotation:
-            return KDriveResourcesStrings.categoryQuotation
+            return KDriveResourcesStrings.Localizable.categoryQuotation
         case .resume:
-            return KDriveResourcesStrings.categoryResume
+            return KDriveResourcesStrings.Localizable.categoryResume
         case .taxation:
-            return KDriveResourcesStrings.categoryTaxation
+            return KDriveResourcesStrings.Localizable.categoryTaxation
         case .transportation:
-            return KDriveResourcesStrings.categoryTransportation
+            return KDriveResourcesStrings.Localizable.categoryTransportation
         case .warranty:
-            return KDriveResourcesStrings.categoryWarranty
+            return KDriveResourcesStrings.Localizable.categoryWarranty
         case .work:
-            return KDriveResourcesStrings.categoryWork
+            return KDriveResourcesStrings.Localizable.categoryWork
         }
     }
 }

@@ -29,34 +29,34 @@ class DriveMaintenanceFloatingPanelViewController: InformationFloatingPanelViewC
         animationView.isHidden = true
         additionalInformationLabel.isHidden = true
         copyStackView.isHidden = true
-        rightButton.setTitle(KDriveResourcesStrings.buttonClose, for: .normal)
+        rightButton.setTitle(KDriveResourcesStrings.Localizable.buttonClose, for: .normal)
         leftButton.isHidden = true
 
         if let drive, !drive.isInTechnicalMaintenance {
-            titleLabel.text = KDriveResourcesStrings.driveBlockedTitle(drive.name)
+            titleLabel.text = KDriveResourcesStrings.Localizable.driveBlockedTitle(drive.name)
             imageView.image = KDriveResourcesAsset.driveBlocked.image
-            descriptionLabel.text = KDriveResourcesStrings.driveBlockedDescription(Constants.formatDate(
+            descriptionLabel.text = KDriveResourcesStrings.Localizable.driveBlockedDescription(Constants.formatDate(
                 drive.updatedAt,
                 style: .date
             ))
             #if !ISEXTENSION
             if drive.isUserAdmin {
-                leftButton.setTitle(KDriveResourcesStrings.buttonRenew, for: .normal)
+                leftButton.setTitle(KDriveResourcesStrings.Localizable.buttonRenew, for: .normal)
                 leftButton.isHidden = false
             }
             #endif
         } else if let drive, drive.isAsleep {
-            titleLabel.text = KDriveResourcesStrings.maintenanceAsleepTitle(drive.name)
+            titleLabel.text = KDriveResourcesStrings.Localizable.maintenanceAsleepTitle(drive.name)
             imageView.image = KDriveResourcesAsset.maintenance.image
-            descriptionLabel.text = KDriveResourcesStrings.maintenanceAsleepDescription
+            descriptionLabel.text = KDriveResourcesStrings.Localizable.maintenanceAsleepDescription
             #if !ISEXTENSION
-            leftButton.setTitle(KDriveResourcesStrings.maintenanceWakeUpButton, for: .normal)
+            leftButton.setTitle(KDriveResourcesStrings.Localizable.maintenanceWakeUpButton, for: .normal)
             leftButton.isHidden = false
             #endif
         } else {
-            titleLabel.text = KDriveResourcesStrings.driveMaintenanceTitle(drive?.name ?? "")
+            titleLabel.text = KDriveResourcesStrings.Localizable.driveMaintenanceTitle(drive?.name ?? "")
             imageView.image = KDriveResourcesAsset.maintenance.image
-            descriptionLabel.text = KDriveResourcesStrings.driveMaintenanceDescription
+            descriptionLabel.text = KDriveResourcesStrings.Localizable.driveMaintenanceDescription
         }
     }
 

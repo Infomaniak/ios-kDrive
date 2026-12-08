@@ -28,15 +28,15 @@ class DropBoxFloatingPanelViewController: InformationFloatingPanelViewController
         imageView.isHidden = true
         animationView.animation = LottieAnimation.named("illu_drop_box", bundle: KDriveResourcesResources.bundle)
         animationViewHeightConstraint.constant = 130
-        titleLabel.text = KDriveResourcesStrings.dropBoxTitle
-        descriptionLabel.text = KDriveResourcesStrings.dropBoxDescription
+        titleLabel.text = KDriveResourcesStrings.Localizable.dropBoxTitle
+        descriptionLabel.text = KDriveResourcesStrings.Localizable.dropBoxDescription
         additionalInformationLabel.attributedText = NSMutableAttributedString(
-            string: KDriveResourcesStrings.allPackAvailability,
+            string: KDriveResourcesStrings.Localizable.allPackAvailability,
             highlightedText: Constants.kDriveTeams
         )
         copyStackView.isHidden = true
-        leftButton.setTitle(KDriveResourcesStrings.buttonLater, for: .normal)
-        rightButton.setTitle(KDriveResourcesStrings.buttonUpgradeOffer, for: .normal)
+        leftButton.setTitle(KDriveResourcesStrings.Localizable.buttonLater, for: .normal)
+        rightButton.setTitle(KDriveResourcesStrings.Localizable.buttonUpgradeOffer, for: .normal)
     }
 
     override class func instantiate() -> InformationFloatingPanelViewController {

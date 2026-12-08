@@ -31,7 +31,7 @@ final class TrashListViewModel: InMemoryFileListViewModel {
 
     required init(driveFileManager: DriveFileManager, currentDirectory: File? = nil) {
         let configuration = Configuration(selectAllSupported: false,
-                                          rootTitle: KDriveResourcesStrings.trashTitle,
+                                          rootTitle: KDriveResourcesStrings.Localizable.trashTitle,
                                           emptyViewType: currentDirectory == nil ? .noTrash : .emptyFolder,
                                           sortingOptions: [.nameAZ, .nameZA, .newerDelete, .olderDelete, .biggest, .smallest],
                                           matomoViewPath: [MatomoUtils.View.menu.displayName, "TrashList"])
@@ -98,9 +98,9 @@ final class TrashListViewModel: InMemoryFileListViewModel {
 
     override func barButtonPressed(sender: Any?, type: FileListBarButtonType) {
         if type == .emptyTrash {
-            let alert = AlertTextViewController(title: KDriveResourcesStrings.modalEmptyTrashTitle,
-                                                message: KDriveResourcesStrings.modalEmptyTrashDescription,
-                                                action: KDriveResourcesStrings.buttonEmpty,
+            let alert = AlertTextViewController(title: KDriveResourcesStrings.Localizable.modalEmptyTrashTitle,
+                                                message: KDriveResourcesStrings.Localizable.modalEmptyTrashDescription,
+                                                action: KDriveResourcesStrings.Localizable.buttonEmpty,
                                                 destructive: true, loading: true) { [self] in
                 matomo.track(eventWithCategory: .trash, name: "emptyTrash")
                 await emptyTrash()
@@ -131,8 +131,8 @@ final class TrashListViewModel: InMemoryFileListViewModel {
             ImagePipeline.shared.cache.removeAll()
 
             let success = try await driveFileManager.apiFetcher.emptyTrash(drive: driveFileManager.drive)
-            let message = success ? KDriveResourcesStrings.snackbarEmptyTrashConfirmation : KDriveResourcesStrings
-                .errorDelete
+            let message = success ? KDriveResourcesStrings.Localizable.snackbarEmptyTrashConfirmation : KDriveResourcesStrings
+                .Localizable.errorDelete
             UIConstants.showSnackBar(message: message)
             if success {
                 forceRefresh()
@@ -185,23 +185,23 @@ final class TrashListViewModel: InMemoryFileListViewModel {
             if restoredFilesCount > 1 {
                 guard let directoryName else {
                     UIConstants
-                        .showSnackBar(message: KDriveResourcesStrings
+                        .showSnackBar(message: KDriveResourcesStrings.Localizable
                             .trashedFileRestoreFileToOriginalPlaceSuccessPlural(restoredFilesCount))
                     return
                 }
 
                 UIConstants
-                    .showSnackBar(message: KDriveResourcesStrings
+                    .showSnackBar(message: KDriveResourcesStrings.Localizable
                         .trashedFileRestoreFileInSuccessPlural(restoredFilesCount, directoryName))
             } else if let directoryName {
                 UIConstants
-                    .showSnackBar(message: KDriveResourcesStrings.trashedFileRestoreFileInSuccess(
+                    .showSnackBar(message: KDriveResourcesStrings.Localizable.trashedFileRestoreFileInSuccess(
                         firstFilename,
                         directoryName
                     ))
             } else {
                 UIConstants
-                    .showSnackBar(message: KDriveResourcesStrings
+                    .showSnackBar(message: KDriveResourcesStrings.Localizable
                         .trashedFileRestoreFileToOriginalPlaceSuccess(firstFilename))
             }
 
@@ -278,17 +278,17 @@ private enum TrashViewModelHelper {
         let message: NSMutableAttributedString
         if files.count == 1 {
             message = NSMutableAttributedString(
-                string: KDriveResourcesStrings.modalDeleteDescription(firstFilename),
+                string: KDriveResourcesStrings.Localizable.modalDeleteDescription(firstFilename),
                 boldText: firstFilename
             )
         } else {
-            message = NSMutableAttributedString(string: KDriveResourcesStrings
+            message = NSMutableAttributedString(string: KDriveResourcesStrings.Localizable
                 .modalDeleteDescriptionPlural(files.count))
         }
 
-        return AlertTextViewController(title: KDriveResourcesStrings.trashActionDelete,
+        return AlertTextViewController(title: KDriveResourcesStrings.Localizable.trashActionDelete,
                                        message: message,
-                                       action: KDriveResourcesStrings.buttonDelete,
+                                       action: KDriveResourcesStrings.Localizable.buttonDelete,
                                        destructive: true, loading: true) {
             let files = await deleteFiles(files, firstFilename: firstFilename, driveFileManager: driveFileManager)
             await completion(files)
@@ -305,7 +305,7 @@ private enum TrashViewModelHelper {
                 }
 
             await UIConstants
-                .showSnackBar(message: KDriveResourcesStrings
+                .showSnackBar(message: KDriveResourcesStrings.Localizable
                     .trashedFileDeletedPermanentlyConfirmationSnackbar(definitelyDeletedFiles.count))
             return definitelyDeletedFiles
         } catch {

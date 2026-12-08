@@ -59,9 +59,9 @@ public enum ImportError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .accessDenied:
-            return KDriveResourcesStrings.allFileAddRightError
+            return KDriveResourcesStrings.Localizable.allFileAddRightError
         case .emptyImageData:
-            return KDriveResourcesStrings.errorUpload
+            return KDriveResourcesStrings.Localizable.errorUpload
         }
     }
 }

@@ -29,7 +29,7 @@ extension UIViewController {
         onPresent: @escaping (PlusButtonFloatingPanelViewController) -> Void
     ) -> UIBarButtonItem {
         let addItem = UIBarButtonItem(
-            title: KDriveResourcesStrings.buttonAdd,
+            title: KDriveResourcesStrings.Localizable.buttonAdd,
             image: KDriveResourcesAsset.plus.image,
             primaryAction: UIAction { [weak self] _ in
                 guard let self,
@@ -48,7 +48,7 @@ extension UIViewController {
             }
         )
         addItem.style = .prominent
-        addItem.accessibilityLabel = KDriveResourcesStrings.buttonAdd
+        addItem.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonAdd
         return addItem
     }
 

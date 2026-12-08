@@ -108,7 +108,7 @@ final class PhotoSyncSettingsViewController: BaseGroupedTableViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = KDriveResourcesStrings.syncSettingsTitle
+        title = KDriveResourcesStrings.Localizable.syncSettingsTitle
 
         navigationItem.hideBackButtonText()
 
@@ -122,7 +122,7 @@ final class PhotoSyncSettingsViewController: BaseGroupedTableViewController {
         tableView.register(cellView: PhotoFormatTableViewCell.self)
         tableView.register(cellView: AboutDetailTableViewCell.self)
 
-        let view = FooterButtonView.instantiate(title: KDriveResourcesStrings.buttonSave)
+        let view = FooterButtonView.instantiate(title: KDriveResourcesStrings.Localizable.buttonSave)
         view.delegate = self
         tableView.tableFooterView = view
 
@@ -265,7 +265,7 @@ extension PhotoSyncSettingsViewController {
     override func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
         switch sections[section] {
         case .syncSwitch:
-            let saveDetailsHeaderText = KDriveResourcesStrings.syncSettingsDescription
+            let saveDetailsHeaderText = KDriveResourcesStrings.Localizable.syncSettingsDescription
             // We recycle the header view, it's easier to add \n than setting dynamic constraints
             let headerView = HomeTitleView.instantiate(
                 title: saveDetailsHeaderText,
@@ -276,12 +276,12 @@ extension PhotoSyncSettingsViewController {
             return headerView
         case .syncLocation:
             return HomeTitleView.instantiate(
-                title: KDriveResourcesStrings.syncSettingsSaveOn,
+                title: KDriveResourcesStrings.Localizable.syncSettingsSaveOn,
                 insets: NSDirectionalEdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0)
             )
         case .syncSettings:
             return HomeTitleView.instantiate(
-                title: KDriveResourcesStrings.settingsTitle,
+                title: KDriveResourcesStrings.Localizable.settingsTitle,
                 insets: NSDirectionalEdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0)
             )
         case .syncDenied:
@@ -312,7 +312,7 @@ extension PhotoSyncSettingsViewController {
             switch switchSyncRows[indexPath.row] {
             case .syncSwitch:
                 let cell = tableView.dequeueReusableCell(type: ParameterSwitchTableViewCell.self, for: indexPath)
-                cell.valueLabel.text = KDriveResourcesStrings.syncSettingsButtonActiveSync
+                cell.valueLabel.text = KDriveResourcesStrings.Localizable.syncSettingsButtonActiveSync
                 cell.valueSwitch.setOn(photoSyncEnabled, animated: true)
                 cell.switchHandler = { [weak self] sender in
                     guard let self else { return }
@@ -352,7 +352,7 @@ extension PhotoSyncSettingsViewController {
                     cell.isUserInteractionEnabled = true
                     cell.backgroundColor = .clear
                 } else {
-                    cell.titleLabel.text = KDriveResourcesStrings.selectFolderTitle
+                    cell.titleLabel.text = KDriveResourcesStrings.Localizable.selectFolderTitle
                     cell.titleLabel.textColor = KDriveResourcesAsset.secondaryTextColor.color
                     cell.logoImage.image = KDriveResourcesAsset.folderFilled.image
                     cell.logoImage.tintColor = KDriveResourcesAsset.secondaryTextColor.color
@@ -365,7 +365,7 @@ extension PhotoSyncSettingsViewController {
             switch settingsRows[indexPath.row] {
             case .importPicturesSwitch:
                 let cell = tableView.dequeueReusableCell(type: ParameterSwitchTableViewCell.self, for: indexPath)
-                cell.valueLabel.text = KDriveResourcesStrings.syncSettingsButtonSyncPicture
+                cell.valueLabel.text = KDriveResourcesStrings.Localizable.syncSettingsButtonSyncPicture
                 cell.valueSwitch.setOn(liveNewSyncSettings.syncPicturesEnabled, animated: true)
                 cell.switchHandler = { [weak self] sender in
                     self?.liveNewSyncSettings.syncPicturesEnabled = sender.isOn
@@ -374,7 +374,7 @@ extension PhotoSyncSettingsViewController {
                 return cell
             case .importVideosSwitch:
                 let cell = tableView.dequeueReusableCell(type: ParameterSwitchTableViewCell.self, for: indexPath)
-                cell.valueLabel.text = KDriveResourcesStrings.syncSettingsButtonSyncVideo
+                cell.valueLabel.text = KDriveResourcesStrings.Localizable.syncSettingsButtonSyncVideo
                 cell.valueSwitch.setOn(liveNewSyncSettings.syncVideosEnabled, animated: true)
                 cell.switchHandler = { [weak self] sender in
                     self?.liveNewSyncSettings.syncVideosEnabled = sender.isOn
@@ -383,7 +383,7 @@ extension PhotoSyncSettingsViewController {
                 return cell
             case .importScreenshotsSwitch:
                 let cell = tableView.dequeueReusableCell(type: ParameterSwitchTableViewCell.self, for: indexPath)
-                cell.valueLabel.text = KDriveResourcesStrings.syncSettingsButtonSyncScreenshot
+                cell.valueLabel.text = KDriveResourcesStrings.Localizable.syncSettingsButtonSyncScreenshot
                 cell.valueSwitch.setOn(liveNewSyncSettings.syncScreenshotsEnabled, animated: true)
                 cell.switchHandler = { [weak self] sender in
                     self?.liveNewSyncSettings.syncScreenshotsEnabled = sender.isOn
@@ -392,8 +392,8 @@ extension PhotoSyncSettingsViewController {
                 return cell
             case .createDatedSubFolders:
                 let cell = tableView.dequeueReusableCell(type: ParameterWifiTableViewCell.self, for: indexPath)
-                cell.titleLabel.text = KDriveResourcesStrings.createDatedSubFoldersTitle
-                cell.detailsLabel.text = KDriveResourcesStrings.createDatedSubFoldersDescription
+                cell.titleLabel.text = KDriveResourcesStrings.Localizable.createDatedSubFoldersTitle
+                cell.detailsLabel.text = KDriveResourcesStrings.Localizable.createDatedSubFoldersDescription
                 cell.valueSwitch.setOn(liveNewSyncSettings.createDatedSubFolders, animated: true)
                 cell.switchHandler = { [weak self] sender in
                     self?.liveNewSyncSettings.createDatedSubFolders = sender.isOn
@@ -402,8 +402,8 @@ extension PhotoSyncSettingsViewController {
                 return cell
             case .deleteAssetsAfterImport:
                 let cell = tableView.dequeueReusableCell(type: ParameterWifiTableViewCell.self, for: indexPath)
-                cell.titleLabel.text = KDriveResourcesStrings.deletePicturesTitle
-                cell.detailsLabel.text = KDriveResourcesStrings.deletePicturesDescription
+                cell.titleLabel.text = KDriveResourcesStrings.Localizable.deletePicturesTitle
+                cell.detailsLabel.text = KDriveResourcesStrings.Localizable.deletePicturesDescription
                 cell.valueSwitch.setOn(liveNewSyncSettings.deleteAssetsAfterImport, animated: true)
                 cell.switchHandler = { [weak self] sender in
                     self?.liveNewSyncSettings.deleteAssetsAfterImport = sender.isOn
@@ -412,7 +412,7 @@ extension PhotoSyncSettingsViewController {
                 return cell
             case .syncMode:
                 let cell = tableView.dequeueReusableCell(type: PhotoSyncSettingsTableViewCell.self, for: indexPath)
-                cell.titleLabel.text = KDriveResourcesStrings.syncSettingsButtonSaveDate
+                cell.titleLabel.text = KDriveResourcesStrings.Localizable.syncSettingsButtonSaveDate
                 cell.valueLabel.text = liveNewSyncSettings.syncMode.title.lowercased()
                 cell.delegate = self
                 if liveNewSyncSettings.syncMode == .fromDate {
@@ -428,7 +428,7 @@ extension PhotoSyncSettingsViewController {
                 return cell
             case .wifiSync:
                 let cell = tableView.dequeueReusableCell(type: AboutDetailTableViewCell.self, for: indexPath)
-                cell.titleLabel.text = KDriveResourcesStrings.syncWifiPicturesTitle
+                cell.titleLabel.text = KDriveResourcesStrings.Localizable.syncWifiPicturesTitle
                 cell.detailLabel.text = liveNewSyncSettings.wifiSync.title
                 return cell
             }
@@ -470,12 +470,12 @@ extension PhotoSyncSettingsViewController {
             switch row {
             case .syncMode:
                 let alert = AlertChoiceViewController(
-                    title: KDriveResourcesStrings.syncSettingsButtonSaveDate,
-                    choices: [KDriveResourcesStrings.syncSettingsSaveDateNowValue2,
-                              KDriveResourcesStrings.syncSettingsSaveDateAllPictureValue,
-                              KDriveResourcesStrings.syncSettingsSaveDateFromDateValue2],
+                    title: KDriveResourcesStrings.Localizable.syncSettingsButtonSaveDate,
+                    choices: [KDriveResourcesStrings.Localizable.syncSettingsSaveDateNowValue2,
+                              KDriveResourcesStrings.Localizable.syncSettingsSaveDateAllPictureValue,
+                              KDriveResourcesStrings.Localizable.syncSettingsSaveDateFromDateValue2],
                     selected: liveNewSyncSettings.syncMode.rawValue,
-                    action: KDriveResourcesStrings.buttonValid
+                    action: KDriveResourcesStrings.Localizable.buttonValid
                 ) { selectedIndex in
                     self.liveNewSyncSettings.syncMode = PhotoSyncMode(rawValue: selectedIndex) ?? .new
                     self.updateSaveButtonState()

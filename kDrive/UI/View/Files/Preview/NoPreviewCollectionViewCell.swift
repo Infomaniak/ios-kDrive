@@ -71,13 +71,13 @@ class NoPreviewCollectionViewCell: UICollectionViewCell, DownloadProgressObserve
 
         iconImageView.image = file.icon
         iconImageView.tintColor = file.tintColor
-        subtitleLabel.text = KDriveResourcesStrings.previewNoPreview
+        subtitleLabel.text = KDriveResourcesStrings.Localizable.previewNoPreview
         offlineView.isHidden = !isOffline
         // Hide "open with" button if file will be downloaded and displayed
         openButton.isHidden = ConvertedType.downloadableTypes.contains(file.convertedType)
 
         if isOffline {
-            subtitleLabel.text = KDriveResourcesStrings.previewLoadError
+            subtitleLabel.text = KDriveResourcesStrings.Localizable.previewLoadError
             openButton.isHidden = !file.isMostRecentDownloaded
         }
     }
@@ -85,7 +85,7 @@ class NoPreviewCollectionViewCell: UICollectionViewCell, DownloadProgressObserve
     func setDownloadProgress(_ progress: Progress) {
         progressView.isHidden = false
         progressView.observedProgress = progress
-        subtitleLabel.text = KDriveResourcesStrings.previewDownloadIndication
+        subtitleLabel.text = KDriveResourcesStrings.Localizable.previewDownloadIndication
     }
 
     func observeProgress(_ showProgress: Bool, file: File) {
@@ -103,7 +103,7 @@ class NoPreviewCollectionViewCell: UICollectionViewCell, DownloadProgressObserve
 
     func errorDownloading() {
         progressView.isHidden = true
-        subtitleLabel.text = KDriveResourcesStrings.errorDownload
+        subtitleLabel.text = KDriveResourcesStrings.Localizable.errorDownload
     }
 
     @IBAction func openFileWith(_ sender: UIButton) {

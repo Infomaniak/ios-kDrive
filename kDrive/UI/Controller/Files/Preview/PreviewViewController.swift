@@ -600,7 +600,7 @@ final class PreviewViewController: UIViewController, PreviewContentCellDelegate,
         if #available(iOS 26.0, *) {
             let editItem = UIBarButtonItem(image: KDriveResourcesAsset.editDocument.image,
                                            style: .plain, target: self, action: #selector(editFile))
-            editItem.accessibilityLabel = KDriveResourcesStrings.buttonEdit
+            editItem.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonEdit
             navigationItem.rightBarButtonItem = editButtonHidden ? nil : editItem
         } else {
             let editImage = makeImageWithCircle(
@@ -608,7 +608,7 @@ final class PreviewViewController: UIViewController, PreviewContentCellDelegate,
             )
 
             let editItem = UIBarButtonItem(image: editImage, style: .plain, target: self, action: #selector(editFile))
-            editItem.accessibilityLabel = KDriveResourcesStrings.buttonEdit
+            editItem.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonEdit
 
             editItem.imageInsets = UIEdgeInsets(top: -1, left: -2, bottom: 1, right: 2)
             navigationItem.rightBarButtonItem = editButtonHidden ? nil : editItem
@@ -622,7 +622,7 @@ final class PreviewViewController: UIViewController, PreviewContentCellDelegate,
         if #available(iOS 26.0, *) {
             let openItem = UIBarButtonItem(image: KDriveResourcesAsset.openWith.image,
                                            style: .plain, target: self, action: #selector(openFile))
-            openItem.accessibilityLabel = KDriveResourcesStrings.buttonOpenWith
+            openItem.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonOpenWith
 
             navigationItem.rightBarButtonItem = openItem
         } else {
@@ -631,7 +631,7 @@ final class PreviewViewController: UIViewController, PreviewContentCellDelegate,
             )
 
             let openItem = UIBarButtonItem(image: openImage, style: .plain, target: self, action: #selector(openFile))
-            openItem.accessibilityLabel = KDriveResourcesStrings.buttonOpenWith
+            openItem.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonOpenWith
 
             openItem.imageInsets = UIEdgeInsets(top: -2, left: -2, bottom: 2, right: 2)
             navigationItem.rightBarButtonItem = openItem
@@ -640,7 +640,7 @@ final class PreviewViewController: UIViewController, PreviewContentCellDelegate,
 
     private func setNavbarForPdf(currentPage: Int, totalPages: Int) {
         navigationItem.rightBarButtonItem = nil
-        pdfPageLabel.text = KDriveResourcesStrings.previewPdfPages(currentPage, totalPages)
+        pdfPageLabel.text = KDriveResourcesStrings.Localizable.previewPdfPages(currentPage, totalPages)
         pdfPageLabel.sizeToFit()
         let width = pdfPageLabel.frame.width + 32
         let height = pdfPageLabel.frame.height + 16
@@ -1246,7 +1246,7 @@ extension PreviewViewController: UICollectionViewDataSource {
             }
         } else if let previewError = previewErrors[file.id], let avError = previewError.underlyingError as? AVError {
             let errorMessage = avError.userInfo[NSLocalizedFailureReasonErrorKey] as? String
-                ?? KDriveResourcesStrings.errorGeneric
+                ?? KDriveResourcesStrings.Localizable.errorGeneric
             let cell = collectionView.dequeueReusableCell(type: NoPreviewCollectionViewCell.self, for: indexPath)
             cell.configureWith(file: file, errorReason: errorMessage)
             cell.previewDelegate = self

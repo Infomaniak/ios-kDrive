@@ -324,7 +324,7 @@ class FileListViewModel: SelectDelegate {
         let floatingPanelViewController = FloatingPanelSelectOptionViewController<SortType>
             .instantiateSheet(options: configuration.sortingOptions,
                               selectedOption: sortType,
-                              headerTitle: KDriveResourcesStrings.sortTitle,
+                              headerTitle: KDriveResourcesStrings.Localizable.sortTitle,
                               delegate: self)
         onPresentViewController?(.modal, floatingPanelViewController, true)
     }
@@ -398,8 +398,8 @@ class FileListViewModel: SelectDelegate {
                     do {
                         let cancelResponse = try await driveFileManager.delete(file: proxyFile)
                         UIConstants.showCancelableSnackBar(
-                            message: KDriveResourcesStrings.snackbarMoveTrashConfirmation(filename),
-                            cancelSuccessMessage: KDriveResourcesStrings.allTrashActionCancelled,
+                            message: KDriveResourcesStrings.Localizable.snackbarMoveTrashConfirmation(filename),
+                            cancelSuccessMessage: KDriveResourcesStrings.Localizable.allTrashActionCancelled,
                             cancelableResponse: cancelResponse,
                             parentFile: proxyParent,
                             driveFileManager: driveFileManager

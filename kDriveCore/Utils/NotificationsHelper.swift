@@ -130,10 +130,10 @@ public struct NotificationsHelper: NotificationsHelpable {
         let content = UNMutableNotificationContent()
         content.categoryIdentifier = CategoryIdentifier.upload
         content.sound = .default
-        content.title = KDriveResourcesStrings.errorDeviceStorage
-        content.body = KDriveResourcesStrings.allUploadErrorDescription(
+        content.title = KDriveResourcesStrings.Localizable.errorDeviceStorage
+        content.body = KDriveResourcesStrings.Localizable.allUploadErrorDescription(
             filename,
-            KDriveResourcesStrings.errorDeviceStorage
+            KDriveResourcesStrings.Localizable.errorDeviceStorage
         )
 
         sendImmediately(notification: content, id: UUID().uuidString)
@@ -144,8 +144,8 @@ public struct NotificationsHelper: NotificationsHelpable {
         content.categoryIdentifier = CategoryIdentifier.upload
         content.sound = .default
 
-        content.title = KDriveResourcesStrings.errorUpload
-        content.body = KDriveResourcesStrings.allUploadErrorDescription(filename, error.localizedDescription)
+        content.title = KDriveResourcesStrings.Localizable.errorUpload
+        content.body = KDriveResourcesStrings.Localizable.allUploadErrorDescription(filename, error.localizedDescription)
         content.userInfo[UserInfoKey.parentId] = parentId
 
         sendImmediately(notification: content, id: UUID().uuidString)
@@ -171,10 +171,10 @@ public struct NotificationsHelper: NotificationsHelpable {
         content.sound = .default
 
         UNUserNotificationCenter.current().getDeliveredNotifications { _ in
-            content.title = KDriveResourcesStrings.allUploadFinishedTitle
-            content.body = KDriveResourcesStrings.allUploadFinishedDescription(filename)
+            content.title = KDriveResourcesStrings.Localizable.allUploadFinishedTitle
+            content.body = KDriveResourcesStrings.Localizable.allUploadFinishedDescription(filename)
             content.userInfo[UserInfoKey.parentId] = parentId
-            let action = IKSnackBar.Action(title: KDriveResourcesStrings.locateButton) {
+            let action = IKSnackBar.Action(title: KDriveResourcesStrings.Localizable.locateButton) {
                 NotificationCenter.default.post(name: .locateUploadActionTapped, object: nil, userInfo: ["parentId": parentId])
             }
             sendImmediately(notification: content, id: NotificationIdentifier.uploadDone, action: action)
@@ -186,10 +186,10 @@ public struct NotificationsHelper: NotificationsHelpable {
         let content = UNMutableNotificationContent()
         content.categoryIdentifier = CategoryIdentifier.upload
         content.sound = .default
-        content.title = KDriveResourcesStrings.allUploadFinishedTitle
-        content.body = KDriveResourcesStrings.allUploadFinishedDescriptionPlural(uploadCount)
+        content.title = KDriveResourcesStrings.Localizable.allUploadFinishedTitle
+        content.body = KDriveResourcesStrings.Localizable.allUploadFinishedDescriptionPlural(uploadCount)
         content.userInfo[UserInfoKey.parentId] = parentId
-        let action = IKSnackBar.Action(title: KDriveResourcesStrings.locateButton) {
+        let action = IKSnackBar.Action(title: KDriveResourcesStrings.Localizable.locateButton) {
             NotificationCenter.default.post(name: .locateUploadActionTapped, object: nil, userInfo: ["parentId": parentId as Any])
         }
         sendImmediately(notification: content, id: NotificationIdentifier.uploadDone, action: action)
@@ -197,8 +197,8 @@ public struct NotificationsHelper: NotificationsHelpable {
 
     public func sendPausedUploadQueueNotification() {
         let content = UNMutableNotificationContent()
-        content.title = KDriveResourcesStrings.uploadPausedTitle
-        content.body = KDriveResourcesStrings.uploadPausedDescription
+        content.title = KDriveResourcesStrings.Localizable.uploadPausedTitle
+        content.body = KDriveResourcesStrings.Localizable.uploadPausedDescription
         content.categoryIdentifier = CategoryIdentifier.upload
         content.sound = .default
         sendImmediately(notification: content, id: NotificationIdentifier.uploadPaused)
@@ -206,8 +206,8 @@ public struct NotificationsHelper: NotificationsHelpable {
 
     public func sendDisconnectedNotification() {
         let content = UNMutableNotificationContent()
-        content.title = KDriveResourcesStrings.errorGeneric
-        content.body = KDriveResourcesStrings.refreshTokenError
+        content.title = KDriveResourcesStrings.Localizable.errorGeneric
+        content.body = KDriveResourcesStrings.Localizable.refreshTokenError
         content.categoryIdentifier = CategoryIdentifier.general
         content.sound = .default
         sendImmediately(notification: content, id: NotificationIdentifier.disconnected)
@@ -215,8 +215,8 @@ public struct NotificationsHelper: NotificationsHelpable {
 
     public func sendPhotoSyncErrorNotification() {
         let content = UNMutableNotificationContent()
-        content.title = KDriveResourcesStrings.errorGeneric
-        content.body = KDriveResourcesStrings.uploadFolderNotFoundSyncDisabledError
+        content.title = KDriveResourcesStrings.Localizable.errorGeneric
+        content.body = KDriveResourcesStrings.Localizable.uploadFolderNotFoundSyncDisabledError
         content.categoryIdentifier = CategoryIdentifier.photoSyncError
         content.sound = .default
         sendImmediately(notification: content, id: NotificationIdentifier.photoSyncError)
@@ -226,11 +226,11 @@ public struct NotificationsHelper: NotificationsHelpable {
         let content = UNMutableNotificationContent()
         content.categoryIdentifier = CategoryIdentifier.upload
         content.sound = .default
-        content.title = KDriveResourcesStrings.errorGeneric
+        content.title = KDriveResourcesStrings.Localizable.errorGeneric
         if failedUpload <= 1 {
-            content.body = KDriveResourcesStrings.uploadImportedFailedAmount(totalUpload)
+            content.body = KDriveResourcesStrings.Localizable.uploadImportedFailedAmount(totalUpload)
         } else {
-            content.body = KDriveResourcesStrings.uploadImportedFailedAmountPlural(totalUpload, failedUpload)
+            content.body = KDriveResourcesStrings.Localizable.uploadImportedFailedAmountPlural(totalUpload, failedUpload)
         }
 
         sendImmediately(notification: content, id: UUID().uuidString)
@@ -238,8 +238,8 @@ public struct NotificationsHelper: NotificationsHelpable {
 
     public func sendDeleteUploadedPhotosNotification(photosToDelete: Int) {
         let content = UNMutableNotificationContent()
-        content.title = KDriveResourcesStrings.deleteUploadedPhotosTitle(photosToDelete)
-        content.body = KDriveResourcesStrings.deleteUploadedPhotosDescription
+        content.title = KDriveResourcesStrings.Localizable.deleteUploadedPhotosTitle(photosToDelete)
+        content.body = KDriveResourcesStrings.Localizable.deleteUploadedPhotosDescription
         content.categoryIdentifier = CategoryIdentifier.general
         content.sound = .default
         sendImmediately(notification: content, id: NotificationIdentifier.deleteUploadedPhotos)
@@ -247,8 +247,8 @@ public struct NotificationsHelper: NotificationsHelpable {
 
     public func sendWrongPasswordNotification() {
         let content = UNMutableNotificationContent()
-        content.title = KDriveResourcesStrings.errorGeneric
-        content.body = KDriveResourcesStrings.errorWrongPassword
+        content.title = KDriveResourcesStrings.Localizable.errorGeneric
+        content.body = KDriveResourcesStrings.Localizable.errorWrongPassword
         content.categoryIdentifier = CategoryIdentifier.general
         content.sound = .default
         sendImmediately(notification: content, id: UUID().uuidString)

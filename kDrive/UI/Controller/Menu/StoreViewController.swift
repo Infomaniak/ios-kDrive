@@ -50,9 +50,9 @@ final class StoreViewController: UICollectionViewController, SceneStateRestorabl
         var title: String {
             switch self {
             case .monthly:
-                return KDriveResourcesStrings.storeMonthly
+                return KDriveResourcesStrings.Localizable.storeMonthly
             case .yearly:
-                return KDriveResourcesStrings.storeYearly
+                return KDriveResourcesStrings.Localizable.storeYearly
             }
         }
     }
@@ -104,12 +104,12 @@ final class StoreViewController: UICollectionViewController, SceneStateRestorabl
                 target: self,
                 action: #selector(closeButtonPressed)
             )
-            closeButton.accessibilityLabel = KDriveResourcesStrings.buttonClose
+            closeButton.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonClose
             navigationItem.leftBarButtonItem = closeButton
         }
 
         navigationItem.rightBarButtonItem = UIBarButtonItem(
-            title: KDriveResourcesStrings.buttonRedeemPromoCode,
+            title: KDriveResourcesStrings.Localizable.buttonRedeemPromoCode,
             style: .plain,
             target: self,
             action: #selector(redeemButtonPressed)
@@ -184,7 +184,7 @@ final class StoreViewController: UICollectionViewController, SceneStateRestorabl
     private func fetchProductInformation() {
         guard StoreObserver.shared.isAuthorizedForPayments else {
             // Warn the user that they are not allowed to make purchases
-            UIConstants.showSnackBar(message: KDriveResourcesStrings.storePaymentNotAuthorized)
+            UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.storePaymentNotAuthorized)
             return
         }
 
@@ -228,14 +228,14 @@ final class StoreViewController: UICollectionViewController, SceneStateRestorabl
     }
 
     private func showBlockingMessage(existingIAP: Bool) {
-        let title = existingIAP ? KDriveResourcesStrings.storeExistingIAPTitle : KDriveResourcesStrings
+        let title = existingIAP ? KDriveResourcesStrings.Localizable.storeExistingIAPTitle : KDriveResourcesStrings.Localizable
             .storeAccessDeniedTitle
-        let message = existingIAP ? KDriveResourcesStrings.storeExistingIAPDescription : KDriveResourcesStrings
-            .storeAccessDeniedDescription
+        let message = existingIAP ? KDriveResourcesStrings.Localizable.storeExistingIAPDescription : KDriveResourcesStrings
+            .Localizable.storeAccessDeniedDescription
         let alert = AlertTextViewController(
             title: title,
             message: message,
-            action: KDriveResourcesStrings.buttonClose,
+            action: KDriveResourcesStrings.Localizable.buttonClose,
             hasCancelButton: false
         ) {
             let viewControllersCount = self.navigationController?.viewControllers.count ?? 0
@@ -284,7 +284,7 @@ final class StoreViewController: UICollectionViewController, SceneStateRestorabl
                 for: indexPath
             ) as! WrapperCollectionViewCell
             let tableCell = cell.reuse(withCellType: AlertTableViewCell.self)
-            tableCell.configure(with: .warning, message: KDriveResourcesStrings.storeBillingWarningDescription)
+            tableCell.configure(with: .warning, message: KDriveResourcesStrings.Localizable.storeBillingWarningDescription)
             return cell
         case .offers:
             let cell = collectionView.dequeueReusableCell(type: StoreCollectionViewCell.self, for: indexPath)

@@ -230,7 +230,7 @@ struct CreateFolderIntent {
 
     func perform() async throws -> some ReturnsValue<KDriveFileEntity> {
         let folderNameDialog = IntentDialog(
-            stringLiteral: KDriveResourcesStrings.hintInputDirName
+            stringLiteral: KDriveResourcesStrings.Localizable.hintInputDirName
         )
         guard let fileName else {
             throw $fileName.needsValueError(folderNameDialog)

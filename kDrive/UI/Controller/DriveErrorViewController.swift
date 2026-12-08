@@ -105,41 +105,41 @@ class DriveErrorViewController: UIViewController {
         switch driveErrorViewType {
         case .noDrive:
             imageView.image = KDriveResourcesAsset.noDrive.image
-            titleLabel.text = KDriveResourcesStrings.noDriveTitle
-            descriptionLabel.text = KDriveResourcesStrings.noDriveDescription
-            mainButton.setTitle(KDriveResourcesStrings.buttonNoDriveFreeTest, for: .normal)
+            titleLabel.text = KDriveResourcesStrings.Localizable.noDriveTitle
+            descriptionLabel.text = KDriveResourcesStrings.Localizable.noDriveDescription
+            mainButton.setTitle(KDriveResourcesStrings.Localizable.buttonNoDriveFreeTest, for: .normal)
         case .maintenance:
             imageView.image = KDriveResourcesAsset.maintenance.image
             imageView.tintColor = KDriveResourcesAsset.iconColor.color
             if let drive, drive.isAsleep {
-                titleLabel.text = KDriveResourcesStrings.maintenanceAsleepTitle(drive.name)
-                descriptionLabel.text = KDriveResourcesStrings.maintenanceAsleepDescription
-                mainButton.setTitle(KDriveResourcesStrings.maintenanceWakeUpButton, for: .normal)
+                titleLabel.text = KDriveResourcesStrings.Localizable.maintenanceAsleepTitle(drive.name)
+                descriptionLabel.text = KDriveResourcesStrings.Localizable.maintenanceAsleepDescription
+                mainButton.setTitle(KDriveResourcesStrings.Localizable.maintenanceWakeUpButton, for: .normal)
             } else {
                 if let driveName {
-                    titleLabel.text = KDriveResourcesStrings.driveMaintenanceTitle(driveName)
+                    titleLabel.text = KDriveResourcesStrings.Localizable.driveMaintenanceTitle(driveName)
                 } else {
-                    titleLabel.text = KDriveResourcesStrings.driveMaintenanceTitlePlural
+                    titleLabel.text = KDriveResourcesStrings.Localizable.driveMaintenanceTitlePlural
                 }
-                descriptionLabel.text = KDriveResourcesStrings.driveMaintenanceDescription
+                descriptionLabel.text = KDriveResourcesStrings.Localizable.driveMaintenanceDescription
                 mainButton.isHidden = true
             }
         case .blocked:
             imageView.image = KDriveResourcesAsset.driveBlocked.image
             mainButton.isHidden = true
             if let drive {
-                titleLabel.text = KDriveResourcesStrings.driveBlockedTitle(drive.name)
-                descriptionLabel.text = KDriveResourcesStrings.driveBlockedDescription(Constants.formatDate(
+                titleLabel.text = KDriveResourcesStrings.Localizable.driveBlockedTitle(drive.name)
+                descriptionLabel.text = KDriveResourcesStrings.Localizable.driveBlockedDescription(Constants.formatDate(
                     drive.updatedAt,
                     style: .date
                 ))
                 if drive.isUserAdmin {
                     mainButton.isHidden = false
-                    mainButton.setTitle(KDriveResourcesStrings.buttonRenew, for: .normal)
+                    mainButton.setTitle(KDriveResourcesStrings.Localizable.buttonRenew, for: .normal)
                 }
             } else {
-                titleLabel.text = KDriveResourcesStrings.driveBlockedTitlePlural
-                descriptionLabel.text = KDriveResourcesStrings.driveBlockedDescriptionPlural
+                titleLabel.text = KDriveResourcesStrings.Localizable.driveBlockedTitlePlural
+                descriptionLabel.text = KDriveResourcesStrings.Localizable.driveBlockedDescriptionPlural
             }
         }
     }

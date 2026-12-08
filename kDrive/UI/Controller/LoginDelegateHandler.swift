@@ -160,8 +160,8 @@ public final class LoginDelegateHandler: ObservableObject, @preconcurrency Infom
             SentryDebug.capture(error: error, context: metadata, contextKey: "Error")
 
             topMostViewController.okAlert(
-                title: KDriveResourcesStrings.errorTitle,
-                message: KDriveResourcesStrings.errorConnection
+                title: KDriveResourcesStrings.Localizable.errorTitle,
+                message: KDriveResourcesStrings.Localizable.errorConnection
             )
         }
     }

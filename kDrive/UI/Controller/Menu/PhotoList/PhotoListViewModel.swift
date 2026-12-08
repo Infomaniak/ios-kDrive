@@ -69,7 +69,7 @@ class PhotoListViewModel: FileListViewModel {
                                                 showUploadingFiles: false,
                                                 presentationOrigin: PresentationOrigin.photoList,
                                                 selectAllSupported: false,
-                                                rootTitle: KDriveResourcesStrings.galleryTitle,
+                                                rootTitle: KDriveResourcesStrings.Localizable.galleryTitle,
                                                 emptyViewType: .noImages,
                                                 rightBarButtons: [.search, .photoSort],
                                                 matomoViewPath: [MatomoUtils.View.menu.displayName, "PhotoList"]),
@@ -163,7 +163,7 @@ class PhotoListViewModel: FileListViewModel {
         } else if type == .photoSort {
             let floatingPanelViewController = FloatingPanelSelectOptionViewController<PhotoSortMode>
                 .instantiateSheet(options: PhotoSortMode.allCases, selectedOption: sortMode,
-                                  headerTitle: KDriveResourcesStrings.sortTitle,
+                                  headerTitle: KDriveResourcesStrings.Localizable.sortTitle,
                                   delegate: self)
             onPresentViewController?(.modal, floatingPanelViewController, true)
         } else {

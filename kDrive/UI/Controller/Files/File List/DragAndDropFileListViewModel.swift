@@ -141,7 +141,7 @@ final class DroppableFileListViewModel {
 
     func handleExternalDrop(externalFiles: [NSItemProvider], destinationDirectory: File) {
         if !externalFiles.isEmpty {
-            UIConstants.showSnackBar(message: KDriveResourcesStrings.snackbarProcessingUploads)
+            UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.snackbarProcessingUploads)
             _ = fileImportHelper.importItems(externalFiles) { [
                 weak self,
                 frozenDestination = destinationDirectory.freeze()
@@ -149,7 +149,7 @@ final class DroppableFileListViewModel {
                 guard let self else { return }
                 if errorCount > 0 {
                     Task {
-                        UIConstants.showSnackBar(message: KDriveResourcesStrings.snackBarUploadError(errorCount))
+                        UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.snackBarUploadError(errorCount))
                     }
                 }
                 guard !importedFiles.isEmpty else {

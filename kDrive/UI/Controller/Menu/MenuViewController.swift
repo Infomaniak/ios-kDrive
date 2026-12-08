@@ -48,23 +48,23 @@ final class MenuViewController: UITableViewController, SelectSwitchDriveDelegate
         let image: UIImage
 
         static let store = MenuAction(
-            name: KDriveResourcesStrings.upgradeOfferTitle,
+            name: KDriveResourcesStrings.Localizable.upgradeOfferTitle,
             image: KDriveResourcesAsset.upgradeKdrive.image
         )
         static let switchUser = MenuAction(
-            name: KDriveResourcesStrings.switchAccountTitle,
+            name: KDriveResourcesStrings.Localizable.switchAccountTitle,
             image: KDriveResourcesAsset.userSwitch.image
         )
         static let parameters = MenuAction(
-            name: KDriveResourcesStrings.settingsTitle,
+            name: KDriveResourcesStrings.Localizable.settingsTitle,
             image: KDriveResourcesAsset.parameters.image
         )
         static let help = MenuAction(
-            name: KDriveResourcesStrings.supportTitle,
+            name: KDriveResourcesStrings.Localizable.supportTitle,
             image: KDriveResourcesAsset.supportLink.image
         )
         static let disconnect = MenuAction(
-            name: KDriveResourcesStrings.buttonLogout,
+            name: KDriveResourcesStrings.Localizable.buttonLogout,
             image: KDriveResourcesAsset.logout.image
         )
     }
@@ -114,7 +114,7 @@ final class MenuViewController: UITableViewController, SelectSwitchDriveDelegate
 
         updateTableContent()
 
-        navigationItem.title = isModallyPresented ? "" : KDriveResourcesStrings.menuTitle
+        navigationItem.title = isModallyPresented ? "" : KDriveResourcesStrings.Localizable.menuTitle
         navigationItem.hideBackButtonText()
 
         NotificationCenter.default.addObserver(
@@ -291,10 +291,10 @@ extension MenuViewController {
         let action = section.actions[indexPath.row]
         switch action {
         case .disconnect:
-            let alert = AlertTextViewController(title: KDriveResourcesStrings.alertRemoveUserTitle,
-                                                message: KDriveResourcesStrings
+            let alert = AlertTextViewController(title: KDriveResourcesStrings.Localizable.alertRemoveUserTitle,
+                                                message: KDriveResourcesStrings.Localizable
                                                     .alertRemoveUserDescription(currentUser?.displayName ?? ""),
-                                                action: KDriveResourcesStrings.buttonConfirm,
+                                                action: KDriveResourcesStrings.Localizable.buttonConfirm,
                                                 destructive: true) {
                 self.accountManager.logoutCurrentAccountAndSwitchToNextIfPossible()
             }
@@ -327,6 +327,7 @@ extension MenuViewController {
                                                                                                           selectedOption: driveFileManager
                                                                                                               .drive,
                                                                                                           headerTitle: KDriveResourcesStrings
+                                                                                                              .Localizable
                                                                                                               .buttonSwitchDrive,
                                                                                                           delegate: self)
         present(floatingPanelViewController, animated: true)

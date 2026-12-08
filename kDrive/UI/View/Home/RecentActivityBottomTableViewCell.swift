@@ -38,7 +38,7 @@ class RecentActivityBottomTableViewCell: UITableViewCell {
     func configureWith(recentActivity: FileActivity, more: Int?) {
         if let count = more {
             fileImage.image = KDriveResourcesAsset.copy.image
-            fileNameLabel.text = KDriveResourcesStrings.fileActivityOtherFiles(count)
+            fileNameLabel.text = KDriveResourcesStrings.Localizable.fileActivityOtherFiles(count)
             fileImage.tintColor = KDriveResourcesAsset.secondaryTextColor.color
         } else {
             if let file = recentActivity.file {

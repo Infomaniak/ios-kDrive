@@ -61,7 +61,7 @@ struct Right {
         var detailDescription: String?
         if driveFileManager.drive.pack.kSuiteProUpgradePath != nil {
             if driveFileManager.drive.sharedLinkQuotaExceeded {
-                upgradeDescription = KDriveResourcesStrings.buttonUpgradeOffer
+                upgradeDescription = KDriveResourcesStrings.Localizable.buttonUpgradeOffer
             }
         } else if driveFileManager.drive.pack.drivePackId == .kSuiteEntreprise && driveFileManager.drive.sharedLinkQuotaExceeded {
             if driveFileManager.drive.accountAdmin {
@@ -72,34 +72,34 @@ struct Right {
         }
 
         return [Right(key: ShareLinkPermission.restricted.rawValue,
-                      title: KDriveResourcesStrings.shareLinkPrivateRightTitle,
+                      title: KDriveResourcesStrings.Localizable.shareLinkPrivateRightTitle,
                       icon: KDriveResourcesAsset.lock.image,
-                      fileDescription: KDriveResourcesStrings.shareLinkRestrictedRightFileDescriptionShort,
-                      folderDescription: KDriveResourcesStrings.shareLinkRestrictedRightFolderDescriptionShort,
-                      documentDescription: KDriveResourcesStrings.shareLinkRestrictedRightDocumentDescriptionShort),
+                      fileDescription: KDriveResourcesStrings.Localizable.shareLinkRestrictedRightFileDescriptionShort,
+                      folderDescription: KDriveResourcesStrings.Localizable.shareLinkRestrictedRightFolderDescriptionShort,
+                      documentDescription: KDriveResourcesStrings.Localizable.shareLinkRestrictedRightDocumentDescriptionShort),
                 Right(key: ShareLinkPermission.public.rawValue,
-                      title: KDriveResourcesStrings.shareLinkPublicRightTitle,
+                      title: KDriveResourcesStrings.Localizable.shareLinkPublicRightTitle,
                       icon: KDriveResourcesAsset.unlock.image,
-                      fileDescription: KDriveResourcesStrings.shareLinkPublicRightFileDescriptionShort,
-                      folderDescription: KDriveResourcesStrings.shareLinkPublicRightFolderDescriptionShort,
-                      documentDescription: KDriveResourcesStrings.shareLinkPublicRightDocumentDescriptionShort,
+                      fileDescription: KDriveResourcesStrings.Localizable.shareLinkPublicRightFileDescriptionShort,
+                      folderDescription: KDriveResourcesStrings.Localizable.shareLinkPublicRightFolderDescriptionShort,
+                      documentDescription: KDriveResourcesStrings.Localizable.shareLinkPublicRightDocumentDescriptionShort,
                       upgradeDescription: upgradeDescription,
                       detailDescription: detailDescription)]
     }
 
     static let onlyOfficeRights = [
         Right(key: EditPermission.read.rawValue,
-              title: KDriveResourcesStrings.shareLinkOfficePermissionReadTitle,
+              title: KDriveResourcesStrings.Localizable.shareLinkOfficePermissionReadTitle,
               icon: KDriveResourcesAsset.view.image,
-              fileDescription: KDriveResourcesStrings.shareLinkOfficePermissionReadFileDescription,
-              folderDescription: KDriveResourcesStrings.shareLinkOfficePermissionReadFolderDescription,
-              documentDescription: KDriveResourcesStrings.shareLinkOfficePermissionReadFileDescription),
+              fileDescription: KDriveResourcesStrings.Localizable.shareLinkOfficePermissionReadFileDescription,
+              folderDescription: KDriveResourcesStrings.Localizable.shareLinkOfficePermissionReadFolderDescription,
+              documentDescription: KDriveResourcesStrings.Localizable.shareLinkOfficePermissionReadFileDescription),
         Right(key: EditPermission.write.rawValue,
-              title: KDriveResourcesStrings.shareLinkOfficePermissionWriteTitle,
+              title: KDriveResourcesStrings.Localizable.shareLinkOfficePermissionWriteTitle,
               icon: KDriveResourcesAsset.edit.image,
-              fileDescription: KDriveResourcesStrings.shareLinkOfficePermissionWriteFileDescription,
-              folderDescription: KDriveResourcesStrings.shareLinkOfficePermissionWriteFolderDescription,
-              documentDescription: KDriveResourcesStrings.shareLinkOfficePermissionWriteFileDescription)
+              fileDescription: KDriveResourcesStrings.Localizable.shareLinkOfficePermissionWriteFileDescription,
+              folderDescription: KDriveResourcesStrings.Localizable.shareLinkOfficePermissionWriteFolderDescription,
+              documentDescription: KDriveResourcesStrings.Localizable.shareLinkOfficePermissionWriteFileDescription)
     ]
 }
 
@@ -141,7 +141,7 @@ class RightsSelectionViewController: UIViewController {
             target: self,
             action: #selector(cancelButtonPressed)
         )
-        navigationItem.leftBarButtonItem?.accessibilityLabel = KDriveResourcesStrings.buttonClose
+        navigationItem.leftBarButtonItem?.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonClose
         navigationItem.largeTitleDisplayMode = .always
 
         setupView()
@@ -179,18 +179,18 @@ class RightsSelectionViewController: UIViewController {
             let getUserRightDescription = { (permission: UserPermission) -> (String) in
                 switch permission {
                 case .read:
-                    return KDriveResourcesStrings.userPermissionReadDescription
+                    return KDriveResourcesStrings.Localizable.userPermissionReadDescription
                 case .write:
                     if isInvitation || !isInternalUser {
-                        return KDriveResourcesStrings.userPermissionWriteExternalDescription
+                        return KDriveResourcesStrings.Localizable.userPermissionWriteExternalDescription
                     }
-                    return KDriveResourcesStrings.userPermissionWriteDescription
+                    return KDriveResourcesStrings.Localizable.userPermissionWriteDescription
                 case .manage:
-                    return KDriveResourcesStrings.userPermissionManageDescription
+                    return KDriveResourcesStrings.Localizable.userPermissionManageDescription
                 case .delete:
-                    return KDriveResourcesStrings.userPermissionRemove
+                    return KDriveResourcesStrings.Localizable.userPermissionRemove
                 case .removeDriveAccess:
-                    return KDriveResourcesStrings.userDriveRemoveDescription
+                    return KDriveResourcesStrings.Localizable.userDriveRemoveDescription
                 }
             }
             let userPermissions = UserPermission.allCases
@@ -214,7 +214,7 @@ class RightsSelectionViewController: UIViewController {
             rights = Right.onlyOfficeRights
         }
         selectRight()
-        closeButton.setTitle(KDriveResourcesStrings.buttonSave, for: .normal)
+        closeButton.setTitle(KDriveResourcesStrings.Localizable.buttonSave, for: .normal)
     }
 
     private func selectRight() {
@@ -314,13 +314,13 @@ extension RightsSelectionViewController: UITableViewDelegate, UITableViewDataSou
         case UserPermission.delete.rawValue:
             let deleteUser = fileAccessElement?.name ?? ""
             let attrString = NSMutableAttributedString(
-                string: KDriveResourcesStrings.modalUserPermissionRemoveDescription(deleteUser),
+                string: KDriveResourcesStrings.Localizable.modalUserPermissionRemoveDescription(deleteUser),
                 boldText: deleteUser
             )
             let alert = AlertTextViewController(
-                title: KDriveResourcesStrings.buttonDelete,
+                title: KDriveResourcesStrings.Localizable.buttonDelete,
                 message: attrString,
-                action: KDriveResourcesStrings.buttonDelete,
+                action: KDriveResourcesStrings.Localizable.buttonDelete,
                 destructive: true
             ) {
                 self.delegate?.didDeleteUserRight()
@@ -332,16 +332,16 @@ extension RightsSelectionViewController: UITableViewDelegate, UITableViewDataSou
         case UserPermission.removeDriveAccess.rawValue:
             let deleteUser = fileAccessElement?.name ?? ""
             let attrString = NSMutableAttributedString(
-                string: KDriveResourcesStrings.modalRemoveUserDriveAccessDescription(
+                string: KDriveResourcesStrings.Localizable.modalRemoveUserDriveAccessDescription(
                     deleteUser,
                     driveFileManager.drive.name
                 ),
                 boldText: deleteUser
             )
             let alert = AlertTextViewController(
-                title: KDriveResourcesStrings.buttonDelete,
+                title: KDriveResourcesStrings.Localizable.buttonDelete,
                 message: attrString,
-                action: KDriveResourcesStrings.buttonDelete,
+                action: KDriveResourcesStrings.Localizable.buttonDelete,
                 destructive: true
             ) {
                 self.delegate?.didRemoveUserDriveAccess()

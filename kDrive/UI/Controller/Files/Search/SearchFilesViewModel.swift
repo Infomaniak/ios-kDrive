@@ -63,7 +63,7 @@ class SearchFilesViewModel: FileListViewModel {
         let configuration = Configuration(normalFolderHierarchy: false,
                                           showUploadingFiles: false,
                                           isMultipleSelectionEnabled: false,
-                                          rootTitle: KDriveResourcesStrings.searchTitle,
+                                          rootTitle: KDriveResourcesStrings.Localizable.searchTitle,
                                           emptyViewType: .noSearchResults,
                                           leftBarButtons: [.cancel],
                                           rightBarButtons: [.searchFilters],

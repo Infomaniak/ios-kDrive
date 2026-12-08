@@ -56,7 +56,7 @@ class ParameterTableViewController: BaseGroupedTableViewController {
                     return "my kSuite+"
                 }
             case .general:
-                return KDriveResourcesStrings.settingsSectionGeneral
+                return KDriveResourcesStrings.Localizable.settingsSectionGeneral
             }
         }
     }
@@ -90,25 +90,25 @@ class ParameterTableViewController: BaseGroupedTableViewController {
         var title: String {
             switch self {
             case .photos:
-                return KDriveResourcesStrings.syncSettingsTitle
+                return KDriveResourcesStrings.Localizable.syncSettingsTitle
             case .theme:
                 return InfomaniakCoreUIResources.CoreUILocalizable.themeTitle
             case .notifications:
-                return KDriveResourcesStrings.notificationTitle
+                return KDriveResourcesStrings.Localizable.notificationTitle
             case .security:
-                return KDriveResourcesStrings.securityTitle
+                return KDriveResourcesStrings.Localizable.securityTitle
             case .offlineSync:
-                return KDriveResourcesStrings.syncWifiSettingsTitle
+                return KDriveResourcesStrings.Localizable.syncWifiSettingsTitle
             case .storage:
-                return KDriveResourcesStrings.manageStorageTitle
+                return KDriveResourcesStrings.Localizable.manageStorageTitle
             case .about:
-                return KDriveResourcesStrings.aboutTitle
+                return KDriveResourcesStrings.Localizable.aboutTitle
             case .joinBeta:
                 return CoreUILocalizable.joinTheBetaButton
             case .feedback:
-                return KDriveResourcesStrings.buttonFeedback
+                return KDriveResourcesStrings.Localizable.buttonFeedback
             case .deleteAccount:
-                return KDriveResourcesStrings.deleteMyAccount
+                return KDriveResourcesStrings.Localizable.deleteMyAccount
             }
         }
     }
@@ -123,7 +123,7 @@ class ParameterTableViewController: BaseGroupedTableViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = KDriveResourcesStrings.settingsTitle
+        title = KDriveResourcesStrings.Localizable.settingsTitle
 
         tableView.register(cellView: ParameterTableViewCell.self)
         tableView.register(cellView: ParameterAboutTableViewCell.self)
@@ -147,13 +147,13 @@ class ParameterTableViewController: BaseGroupedTableViewController {
 
     private func getNotificationText() -> String {
         if !UserDefaults.shared.isNotificationEnabled {
-            return KDriveResourcesStrings.notificationDisable
+            return KDriveResourcesStrings.Localizable.notificationDisable
         } else if UserDefaults.shared.generalNotificationEnabled && UserDefaults.shared
             .newCommentNotificationsEnabled && UserDefaults.shared.importNotificationsEnabled && UserDefaults.shared
             .sharingNotificationsEnabled {
-            return KDriveResourcesStrings.notificationAll
+            return KDriveResourcesStrings.Localizable.notificationAll
         } else {
-            return KDriveResourcesStrings.notificationCustom
+            return KDriveResourcesStrings.Localizable.notificationCustom
         }
     }
 
@@ -236,8 +236,8 @@ class ParameterTableViewController: BaseGroupedTableViewController {
             let cell = tableView.dequeueReusableCell(type: ParameterTableViewCell.self, for: indexPath)
             cell.titleLabel.text = row.title
             if row == .photos {
-                cell.valueLabel.text = photoLibraryUploader.isSyncEnabled ? KDriveResourcesStrings
-                    .allActivated : KDriveResourcesStrings.allDisabled
+                cell.valueLabel.text = photoLibraryUploader.isSyncEnabled ? KDriveResourcesStrings.Localizable
+                    .allActivated : KDriveResourcesStrings.Localizable.allDisabled
             } else if row == .theme {
                 cell.valueLabel.text = UserDefaults.shared.theme.title
             } else if row == .notifications {
@@ -252,7 +252,7 @@ class ParameterTableViewController: BaseGroupedTableViewController {
 
         case .offlineSync:
             let cell = tableView.dequeueReusableCell(type: AboutDetailTableViewCell.self, for: indexPath)
-            cell.titleLabel.text = KDriveResourcesStrings.syncWifiSettingsTitle
+            cell.titleLabel.text = KDriveResourcesStrings.Localizable.syncWifiSettingsTitle
             cell.detailLabel.text = UserDefaults.shared.syncOfflineMode.title
             return cell
         }
@@ -334,7 +334,7 @@ class ParameterTableViewController: BaseGroupedTableViewController {
                     present(BugTrackerViewController(), animated: true)
                     matomo.track(eventWithCategory: .settings, name: "feedback")
                 } else {
-                    guard let url = URL(string: KDriveResourcesStrings.urlUserReportiOS) else {
+                    guard let url = URL(string: KDriveResourcesStrings.Localizable.urlUserReportiOS) else {
                         return
                     }
                     await UIApplication.shared.open(url)
@@ -385,11 +385,11 @@ extension ParameterTableViewController: DeleteAccountDelegate {
             )
             SentrySDK.setUser(nil)
         }
-        UIConstants.showSnackBar(message: KDriveResourcesStrings.snackBarAccountDeleted)
+        UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.snackBarAccountDeleted)
     }
 
     func didFailDeleteAccount(error: InfomaniakLoginError) {
         SentryDebug.capture(error: error)
-        UIConstants.showSnackBar(message: KDriveResourcesStrings.snackBarErrorAccountDeletion)
+        UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.snackBarErrorAccountDeletion)
     }
 }

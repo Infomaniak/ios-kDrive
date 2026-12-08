@@ -28,15 +28,15 @@ class FolderColorFloatingPanelViewController: InformationFloatingPanelViewContro
         imageView.isHidden = true
         animationView.animation = LottieAnimation.named("illu_upgrade", bundle: KDriveResourcesResources.bundle)
         animationViewHeightConstraint.constant = 105
-        titleLabel.text = KDriveResourcesStrings.folderColorTitle
-        descriptionLabel.text = KDriveResourcesStrings.folderColorDescription
+        titleLabel.text = KDriveResourcesStrings.Localizable.folderColorTitle
+        descriptionLabel.text = KDriveResourcesStrings.Localizable.folderColorDescription
         additionalInformationLabel.attributedText = NSMutableAttributedString(
-            string: KDriveResourcesStrings.allPackAvailability,
+            string: KDriveResourcesStrings.Localizable.allPackAvailability,
             highlightedText: Constants.kDriveTeams
         )
         copyStackView.isHidden = true
-        leftButton.setTitle(KDriveResourcesStrings.buttonLater, for: .normal)
-        rightButton.setTitle(KDriveResourcesStrings.buttonUpgradeOffer, for: .normal)
+        leftButton.setTitle(KDriveResourcesStrings.Localizable.buttonLater, for: .normal)
+        rightButton.setTitle(KDriveResourcesStrings.Localizable.buttonUpgradeOffer, for: .normal)
         rightButton?.titleLabel?.lineBreakMode = .byWordWrapping
         rightButton.titleLabel?.textAlignment = .center
     }

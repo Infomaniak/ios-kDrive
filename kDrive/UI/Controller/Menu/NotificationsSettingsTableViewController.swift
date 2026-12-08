@@ -37,7 +37,7 @@ class NotificationsSettingsTableViewController: BaseGroupedTableViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = KDriveResourcesStrings.notificationTitle
+        title = KDriveResourcesStrings.Localizable.notificationTitle
 
         tableView.register(cellView: ParameterSwitchTableViewCell.self)
         tableView.register(cellView: ParameterAccessDeniedTableViewCell.self)
@@ -92,7 +92,7 @@ class NotificationsSettingsTableViewController: BaseGroupedTableViewController {
         switch rows[indexPath.row] {
         case .receiveNotification:
             let cell = tableView.dequeueReusableCell(type: ParameterSwitchTableViewCell.self, for: indexPath)
-            cell.titleLabel.text = KDriveResourcesStrings.notificationReceiveNotifications
+            cell.titleLabel.text = KDriveResourcesStrings.Localizable.notificationReceiveNotifications
             cell.valueSwitch.isEnabled = !disableSwitch
             cell.valueSwitch.isOn = UserDefaults.shared.isNotificationEnabled
             cell.switchHandler = { [weak self] sender in
@@ -102,7 +102,7 @@ class NotificationsSettingsTableViewController: BaseGroupedTableViewController {
             return cell
         case .general:
             let cell = tableView.dequeueReusableCell(type: ParameterSwitchTableViewCell.self, for: indexPath)
-            cell.titleLabel.text = KDriveResourcesStrings.notificationGeneralChannelName
+            cell.titleLabel.text = KDriveResourcesStrings.Localizable.notificationGeneralChannelName
             cell.separator?.isHidden = true
             cell.valueSwitch.isEnabled = !disableSwitch
             cell.valueSwitch.isOn = UserDefaults.shared.generalNotificationEnabled
@@ -113,7 +113,7 @@ class NotificationsSettingsTableViewController: BaseGroupedTableViewController {
             return cell
         case .importFile:
             let cell = tableView.dequeueReusableCell(type: ParameterSwitchTableViewCell.self, for: indexPath)
-            cell.titleLabel.text = KDriveResourcesStrings.notificationFileUpload
+            cell.titleLabel.text = KDriveResourcesStrings.Localizable.notificationFileUpload
             cell.separator?.isHidden = true
             cell.valueSwitch.isEnabled = !disableSwitch
             cell.valueSwitch.isOn = UserDefaults.shared.importNotificationsEnabled
@@ -124,7 +124,7 @@ class NotificationsSettingsTableViewController: BaseGroupedTableViewController {
             return cell
         case .sharedWithMe:
             let cell = tableView.dequeueReusableCell(type: ParameterSwitchTableViewCell.self, for: indexPath)
-            cell.titleLabel.text = KDriveResourcesStrings.notificationSharedWithMeChannelName
+            cell.titleLabel.text = KDriveResourcesStrings.Localizable.notificationSharedWithMeChannelName
             cell.separator?.isHidden = true
             cell.valueSwitch.isEnabled = !disableSwitch
             cell.valueSwitch.isOn = UserDefaults.shared.sharingNotificationsEnabled
@@ -135,7 +135,7 @@ class NotificationsSettingsTableViewController: BaseGroupedTableViewController {
             return cell
         case .newComments:
             let cell = tableView.dequeueReusableCell(type: ParameterSwitchTableViewCell.self, for: indexPath)
-            cell.titleLabel.text = KDriveResourcesStrings.notificationCommentChannelName
+            cell.titleLabel.text = KDriveResourcesStrings.Localizable.notificationCommentChannelName
             cell.valueSwitch.isEnabled = !disableSwitch
             cell.valueSwitch.isOn = UserDefaults.shared.newCommentNotificationsEnabled
             cell.switchHandler = { [weak self] sender in
@@ -145,7 +145,7 @@ class NotificationsSettingsTableViewController: BaseGroupedTableViewController {
             return cell
         case .notificationMainSetting:
             let cell = tableView.dequeueReusableCell(type: ParameterAccessDeniedTableViewCell.self, for: indexPath)
-            cell.descriptionLabel.text = KDriveResourcesStrings.notificationsDisabledDescription
+            cell.descriptionLabel.text = KDriveResourcesStrings.Localizable.notificationsDisabledDescription
             return cell
         }
     }

@@ -44,7 +44,7 @@ public enum PhotoFileFormat: Int, CaseIterable, PersistableEnum {
     public var selectionTitle: String {
         switch self {
         case .jpg:
-            return "JPG \(KDriveResourcesStrings.savePhotoJpegDetail)"
+            return "JPG \(KDriveResourcesStrings.Localizable.savePhotoJpegDetail)"
         case .heic:
             return "HEIC"
         case .png:

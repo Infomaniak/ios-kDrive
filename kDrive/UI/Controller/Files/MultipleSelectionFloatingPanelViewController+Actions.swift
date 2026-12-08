@@ -172,9 +172,9 @@ extension MultipleSelectionFloatingPanelViewController {
            let operation = downloadQueue.archiveOperationsInQueue[currentArchiveId] {
             group.enter()
             let alert = AlertTextViewController(
-                title: KDriveResourcesStrings.cancelDownloadTitle,
-                message: KDriveResourcesStrings.cancelDownloadDescription,
-                action: KDriveResourcesStrings.buttonYes,
+                title: KDriveResourcesStrings.Localizable.cancelDownloadTitle,
+                message: KDriveResourcesStrings.Localizable.cancelDownloadDescription,
+                action: KDriveResourcesStrings.Localizable.buttonYes,
                 destructive: true
             ) {
                 operation.cancel()
@@ -265,43 +265,43 @@ extension MultipleSelectionFloatingPanelViewController {
                     let filesUpdatedNumber = self.files.filter { !$0.isDirectory }.count
                     if self.addAction {
                         UIConstants
-                            .showSnackBar(message: KDriveResourcesStrings
+                            .showSnackBar(message: KDriveResourcesStrings.Localizable
                                 .fileListAddOfflineConfirmationSnackbar(filesUpdatedNumber))
                     } else {
                         UIConstants
-                            .showSnackBar(message: KDriveResourcesStrings
+                            .showSnackBar(message: KDriveResourcesStrings.Localizable
                                 .fileListRemoveOfflineConfirmationSnackbar(filesUpdatedNumber))
                     }
                 case .favorite:
                     if self.addAction {
                         UIConstants
-                            .showSnackBar(message: KDriveResourcesStrings
+                            .showSnackBar(message: KDriveResourcesStrings.Localizable
                                 .fileListAddFavoritesConfirmationSnackbar(self.files.count))
                     } else {
                         UIConstants
-                            .showSnackBar(message: KDriveResourcesStrings
+                            .showSnackBar(message: KDriveResourcesStrings.Localizable
                                 .fileListRemoveFavoritesConfirmationSnackbar(self.files.count))
                     }
                 case .folderColor:
                     UIConstants
-                        .showSnackBar(message: KDriveResourcesStrings
+                        .showSnackBar(message: KDriveResourcesStrings.Localizable
                             .fileListColorFolderConfirmationSnackbar(self.files.filter(\.canBeColored).count))
                 case .duplicate:
                     guard self.addAction else { break }
                     UIConstants
-                        .showSnackBar(message: KDriveResourcesStrings
+                        .showSnackBar(message: KDriveResourcesStrings.Localizable
                             .fileListDuplicationConfirmationSnackbar(self.files.count))
                 case .download:
                     guard !self.files.isEmpty && self.files
                         .allSatisfy({ $0.convertedType == .image || $0.convertedType == .video }) else { break }
                     if self.files.count <= 1, let file = self.files.first {
                         let message = file.convertedType == .image
-                            ? KDriveResourcesStrings.snackbarImageSavedConfirmation
-                            : KDriveResourcesStrings.snackbarVideoSavedConfirmation
+                            ? KDriveResourcesStrings.Localizable.snackbarImageSavedConfirmation
+                            : KDriveResourcesStrings.Localizable.snackbarVideoSavedConfirmation
                         UIConstants.showSnackBar(message: message)
                     } else {
                         UIConstants
-                            .showSnackBar(message: KDriveResourcesStrings.snackBarImageVideoSaved(self.files.count))
+                            .showSnackBar(message: KDriveResourcesStrings.Localizable.snackBarImageVideoSaved(self.files.count))
                     }
                 default:
                     break

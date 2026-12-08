@@ -48,57 +48,57 @@ public class PlusButtonFloatingPanelViewController: UITableViewController {
         var matomoName = ""
 
         static let takePictureAction = PlusButtonMenuAction(
-            name: KDriveResourcesStrings.buttonTakePhotoOrVideo,
+            name: KDriveResourcesStrings.Localizable.buttonTakePhotoOrVideo,
             image: KDriveResourcesAsset.camera.image,
             matomoName: "takePhotoOrVideo"
         )
         static let importMediaAction = PlusButtonMenuAction(
-            name: KDriveResourcesStrings.buttonUploadPhotoOrVideo,
+            name: KDriveResourcesStrings.Localizable.buttonUploadPhotoOrVideo,
             image: KDriveResourcesAsset.images.image,
             matomoName: "uploadMedia"
         )
         static let importAction = PlusButtonMenuAction(
-            name: KDriveResourcesStrings.buttonUploadFile,
+            name: KDriveResourcesStrings.Localizable.buttonUploadFile,
             image: KDriveResourcesAsset.upload.image,
             matomoName: "uploadFile"
         )
         static let scanAction = PlusButtonMenuAction(
-            name: KDriveResourcesStrings.buttonDocumentScanning,
+            name: KDriveResourcesStrings.Localizable.buttonDocumentScanning,
             image: KDriveResourcesAsset.scan.image,
             matomoName: "scan"
         )
         static let folderAction = PlusButtonMenuAction(
-            name: KDriveResourcesStrings.allFolder,
+            name: KDriveResourcesStrings.Localizable.allFolder,
             image: KDriveResourcesAsset.folderFilled.image.withRenderingMode(.alwaysTemplate)
         )
 
         static let docsAction = PlusButtonMenuAction(
-            name: KDriveResourcesStrings.allOfficeDocs,
+            name: KDriveResourcesStrings.Localizable.allOfficeDocs,
             image: KDriveResourcesAsset.fileText.image,
             color: KDriveResourcesAsset.infomaniakColor.color,
             docType: "docx",
             matomoName: "createDocument"
         )
         static let pointsAction = PlusButtonMenuAction(
-            name: KDriveResourcesStrings.allOfficePoints,
+            name: KDriveResourcesStrings.Localizable.allOfficePoints,
             image: KDriveResourcesAsset.filePresentation.image,
             docType: "pptx",
             matomoName: "createPresentation"
         )
         static let gridsAction = PlusButtonMenuAction(
-            name: KDriveResourcesStrings.allOfficeGrids,
+            name: KDriveResourcesStrings.Localizable.allOfficeGrids,
             image: KDriveResourcesAsset.fileSheets.image,
             docType: "xlsx",
             matomoName: "createTable"
         )
         static let formAction = PlusButtonMenuAction(
-            name: KDriveResourcesStrings.allOfficeForm,
+            name: KDriveResourcesStrings.Localizable.allOfficeForm,
             image: KDriveResourcesAsset.fileForm.image,
             docType: "docxf",
             matomoName: "createForm"
         )
         static let noteAction = PlusButtonMenuAction(
-            name: KDriveResourcesStrings.allOfficeNote,
+            name: KDriveResourcesStrings.Localizable.allOfficeNote,
             image: KDriveResourcesAsset.fileText.image,
             color: KDriveResourcesAsset.secondaryTextColor.color,
             docType: "txt",

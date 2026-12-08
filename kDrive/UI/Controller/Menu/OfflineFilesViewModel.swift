@@ -28,7 +28,7 @@ class OfflineFilesViewModel: FileListViewModel {
                                           showUploadingFiles: false,
                                           isRefreshControlEnabled: true,
                                           selectAllSupported: true,
-                                          rootTitle: KDriveResourcesStrings.offlineFileTitle,
+                                          rootTitle: KDriveResourcesStrings.Localizable.offlineFileTitle,
                                           emptyViewType: .noOffline,
                                           matomoViewPath: [MatomoUtils.View.menu.displayName, "Offline"])
         // We don't really need a current directory for offline files

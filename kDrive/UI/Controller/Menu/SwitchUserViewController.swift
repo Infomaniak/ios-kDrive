@@ -222,12 +222,12 @@ extension SwitchUserViewController: InfomaniakLoginDelegate {
 
                 switchToConnectedUserId(connectedAccount.userId)
             } catch {
-                UIConstants.showSnackBar(message: KDriveResourcesStrings.errorConnection)
+                UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.errorConnection)
             }
         }
     }
 
     func didFailLoginWith(error: Error) {
-        UIConstants.showSnackBar(message: KDriveResourcesStrings.errorConnection)
+        UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.errorConnection)
     }
 }

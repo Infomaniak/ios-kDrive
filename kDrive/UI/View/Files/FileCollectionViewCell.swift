@@ -105,7 +105,7 @@ protocol FileCellDelegate: AnyObject {
 
     var subtitle: String {
         if isImporting {
-            return KDriveResourcesStrings.uploadInProgressTitle + "…"
+            return KDriveResourcesStrings.Localizable.uploadInProgressTitle + "…"
         } else if !file.isInvalidated, let fileSize = file.getFileSize() {
             return fileSize + " • " + formattedDate
         } else {
@@ -279,10 +279,10 @@ class FileCollectionViewCell: UICollectionViewCell {
         moreButton.setImage(KDriveResourcesAsset.menu.image, for: .normal)
         rowBackgroundView?.backgroundColor = KDriveResourcesAsset.backgroundCardViewColor.color
         favoriteImageView?.isAccessibilityElement = true
-        favoriteImageView?.accessibilityLabel = KDriveResourcesStrings.favoritesTitle
+        favoriteImageView?.accessibilityLabel = KDriveResourcesStrings.Localizable.favoritesTitle
         availableOfflineImageView?.isAccessibilityElement = true
-        availableOfflineImageView?.accessibilityLabel = KDriveResourcesStrings.buttonAvailableOffline
-        moreButton.accessibilityLabel = KDriveResourcesStrings.buttonMenu
+        availableOfflineImageView?.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonAvailableOffline
+        moreButton.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonMenu
         importProgressView?.setInfomaniakStyle()
         downloadProgressView?.setInfomaniakStyle()
         collectionView?.delegate = self
@@ -403,7 +403,7 @@ class FileCollectionViewCell: UICollectionViewCell {
     func configureCheckmarkImage() {
         checkmarkImage?.image = isSelected ? KDriveResourcesAsset.select.image : Self.emptyCheckmarkImage
         checkmarkImage?.isAccessibilityElement = true
-        checkmarkImage?.accessibilityLabel = isSelected ? KDriveResourcesStrings.contentDescriptionIsSelected : ""
+        checkmarkImage?.accessibilityLabel = isSelected ? KDriveResourcesStrings.Localizable.contentDescriptionIsSelected : ""
         checkmarkImage?.backgroundColor = nil
         checkmarkImage?.contentMode = .scaleAspectFit
         checkmarkImage?.layer.cornerRadius = 0

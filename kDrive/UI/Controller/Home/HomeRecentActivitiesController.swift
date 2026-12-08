@@ -31,8 +31,8 @@ class HomeRecentActivitiesController {
     private let driveFileManager: DriveFileManager
     private weak var homeViewController: HomeViewController?
 
-    let selectorTitle: String = KDriveResourcesStrings.fileDetailsActivitiesTitle
-    let title: String = KDriveResourcesStrings.lastEditsTitle
+    let selectorTitle: String = KDriveResourcesStrings.Localizable.fileDetailsActivitiesTitle
+    let title: String = KDriveResourcesStrings.Localizable.lastEditsTitle
     let emptyCellType: EmptyTableView.EmptyTableViewType = .noActivities
     let listCellType: UICollectionViewCell.Type = RecentActivityCollectionViewCell.self
 

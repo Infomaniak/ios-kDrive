@@ -37,7 +37,7 @@ extension SaveFileViewController: UITableViewDataSource {
         switch sections[indexPath.section] {
         case .alert:
             let cell = tableView.dequeueReusableCell(type: AlertTableViewCell.self, for: indexPath)
-            cell.configure(with: .warning, message: KDriveResourcesStrings.snackBarUploadError(errorCount))
+            cell.configure(with: .warning, message: KDriveResourcesStrings.Localizable.snackBarUploadError(errorCount))
             return cell
         case .fileName:
             let item = items[indexPath.row]
@@ -56,7 +56,7 @@ extension SaveFileViewController: UITableViewDataSource {
                 cell.textField.text = item.name
                 cell.textDidChange = { [weak self] text in
                     guard let self else { return }
-                    item.name = text ?? KDriveResourcesStrings.allUntitledFileName
+                    item.name = text ?? KDriveResourcesStrings.Localizable.allUntitledFileName
                     if let text, !text.isEmpty {
                         updateButton()
                     } else {
@@ -97,9 +97,9 @@ extension SaveFileViewController {
         case .driveSelection:
             title = "kDrive"
         case .directorySelection:
-            title = KDriveResourcesStrings.allPathTitle
+            title = KDriveResourcesStrings.Localizable.allPathTitle
         case .photoFormatOption:
-            title = KDriveResourcesStrings.photoFormatTitle
+            title = KDriveResourcesStrings.Localizable.photoFormatTitle
         default:
             return nil
         }
@@ -121,7 +121,7 @@ extension SaveFileViewController {
 
     func tableView(_ tableView: UITableView, viewForFooterInSection section: Int) -> UIView? {
         if section == tableView.numberOfSections - 1 && !importInProgress {
-            let view = FooterButtonView.instantiate(title: KDriveResourcesStrings.buttonSave)
+            let view = FooterButtonView.instantiate(title: KDriveResourcesStrings.Localizable.buttonSave)
             view.delegate = self
             view.footerButton.isEnabled = enableButton
             return view

@@ -38,7 +38,7 @@ class MessageTableViewCell: InsetTableViewCell {
 
 extension MessageTableViewCell: UITextViewDelegate {
     func textViewDidBeginEditing(_ textView: UITextView) {
-        if textView.text == KDriveResourcesStrings.fileShareAddMessage {
+        if textView.text == KDriveResourcesStrings.Localizable.fileShareAddMessage {
             textView.text = ""
         }
     }
@@ -49,7 +49,7 @@ extension MessageTableViewCell: UITextViewDelegate {
 
     func textViewDidEndEditing(_ textView: UITextView) {
         if textView.text.isEmpty {
-            textView.text = KDriveResourcesStrings.fileShareAddMessage
+            textView.text = KDriveResourcesStrings.Localizable.fileShareAddMessage
         }
     }
 }

@@ -40,7 +40,7 @@ final class RecentActivityFilesViewModel: InMemoryFileListViewModel {
                                           isMultipleSelectionEnabled: false,
                                           isRefreshControlEnabled: false,
                                           presentationOrigin: .activities,
-                                          rootTitle: KDriveResourcesStrings.fileDetailsActivitiesTitle,
+                                          rootTitle: KDriveResourcesStrings.Localizable.fileDetailsActivitiesTitle,
                                           emptyViewType: .emptyFolder)
         super.init(
             configuration: configuration,
@@ -73,20 +73,20 @@ class RecentActivityFilesViewController: FileListViewController {
             var text = user.displayName + " "
             switch activity.action {
             case .fileCreate:
-                text += isDirectory ? KDriveResourcesStrings.fileActivityFolderCreate(count) : KDriveResourcesStrings
-                    .fileActivityFileCreate(count)
+                text += isDirectory ? KDriveResourcesStrings.Localizable.fileActivityFolderCreate(count) : KDriveResourcesStrings
+                    .Localizable.fileActivityFileCreate(count)
             case .fileTrash:
-                text += isDirectory ? KDriveResourcesStrings.fileActivityFolderTrash(count) : KDriveResourcesStrings
-                    .fileActivityFileTrash(count)
+                text += isDirectory ? KDriveResourcesStrings.Localizable.fileActivityFolderTrash(count) : KDriveResourcesStrings
+                    .Localizable.fileActivityFileTrash(count)
             case .fileUpdate:
-                text += KDriveResourcesStrings.fileActivityFileUpdate(count)
+                text += KDriveResourcesStrings.Localizable.fileActivityFileUpdate(count)
             case .commentCreate:
-                text += KDriveResourcesStrings.fileActivityCommentCreate(count)
+                text += KDriveResourcesStrings.Localizable.fileActivityCommentCreate(count)
             case .fileRestore:
-                text += isDirectory ? KDriveResourcesStrings.fileActivityFolderRestore(count) : KDriveResourcesStrings
-                    .fileActivityFileRestore(count)
+                text += isDirectory ? KDriveResourcesStrings.Localizable.fileActivityFolderRestore(count) : KDriveResourcesStrings
+                    .Localizable.fileActivityFileRestore(count)
             default:
-                text += KDriveResourcesStrings.fileActivityUnknown(count)
+                text += KDriveResourcesStrings.Localizable.fileActivityUnknown(count)
             }
 
             headerView.activityLabel.text = text

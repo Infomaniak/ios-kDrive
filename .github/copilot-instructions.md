@@ -12,7 +12,7 @@ Before reading this file, please read AGENTS.md to learn more about the project 
 - Pay attention for consistency with existing code style and architecture.
     - Make sure new code is properly abstracted, split, and added to the correct layer (UI / Core …)
     - You can ask to add unit tests in core related code that can be easily tested.
-- Ensure strings are localized with KDriveResourcesStrings.
+- Ensure strings are localized with KDriveResourcesStrings.Localizable.
 - When reviewing Realm model changes, check whether the persisted schema changed: added, removed, renamed, or type-changed persisted properties, changed optionality, lists, embedded objects, or object types.
 - If the persisted Realm schema changed, ensure the matching `RealmSchemaVersion` (`drive` or `upload`) was incremented in `kDriveCore/Data/Cache/DriveFileManager/DriveFileManagerConstants.swift`, and that the relevant migration block is updated when existing data needs migration.
 - Ensure new UI wrote in UIKit is done in code. It should not rely on XIB, NIB, Storyboards for new features.

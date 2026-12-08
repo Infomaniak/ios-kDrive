@@ -43,8 +43,8 @@ ios-kDrive/
 │   │   │   ├── Photo/           #       Photo gallery
 │   │   │   └── SwiftUI/         #       SwiftUI integration views
 │   │   └── View/                #     Custom UIViews
-│   ├── Resources/               #   App-only resources, Info.plist, entitlements
-│   │   ├── *.lproj/             #     InfoPlist.strings (app permission and shortcut strings)
+│   ├── Resources/               #   Localized strings, app-only resources, Info.plist, entitlements
+│   │   ├── *.lproj/             #     Localizable.strings / .stringsdict (synced from Loco) and InfoPlist.strings
 │   │   ├── LaunchAssets.xcassets  # App-only launch-screen assets and the infomaniakColor global accent copy
 │   │   ├── package-list.json    #     Generated third-party licenses shown in Settings
 │   │   └── Info.plist           #     App configuration
@@ -95,7 +95,6 @@ ios-kDrive/
 │   │   ├── Alert/               #     Alert controllers
 │   │   └── Scan/                #     Document scanning
 │   ├── Utils/                   #   Core utilities
-│   │   ├── ResourceLocalization.swift  # Shared-bundle localization for Interface Builder controls
 │   │   ├── PHAsset/             #     Photo library utilities
 │   │   ├── FileProvider/        #     File provider utilities
 │   │   ├── Files/               #     File operations
@@ -108,8 +107,7 @@ ios-kDrive/
 │       └── CoreTargetAssembly.swift  # Core service factories
 │
 ├── kDriveResources/             # Shared resources framework (generated KDriveResources* accessors)
-│   └── Resources/               #   Single source of shared resources for app and extensions
-│       ├── *.lproj/             #     Localizable.strings / .stringsdict (synced from Loco)
+│   └── Resources/               #   Single source of shared assets for app and extensions
 │       ├── Assets.xcassets      #     Images, colors, icons
 │       └── illu_*.json          #     Shared Lottie illustrations
 ├── kDriveFileProvider/          # Files app integration (NSFileProviderExtension)

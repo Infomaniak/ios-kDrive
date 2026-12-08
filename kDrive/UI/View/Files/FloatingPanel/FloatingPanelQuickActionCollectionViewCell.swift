@@ -74,7 +74,7 @@ class FloatingPanelQuickActionCollectionViewCell: UICollectionViewCell {
         // Configuration
         if action == .shareLink {
             if file.isDropbox {
-                actionLabel.text = KDriveResourcesStrings.buttonShareDropboxLink
+                actionLabel.text = KDriveResourcesStrings.Localizable.buttonShareDropboxLink
             } else if file.hasSharelink {
                 actionLabel.text = action.reverseName
             }

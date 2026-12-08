@@ -53,7 +53,7 @@ class UploadCardView: UIView {
     }
 
     func setUploadCount(_ count: Int) {
-        detailsLabel.text = KDriveResourcesStrings.uploadInProgressNumberFile(count)
+        detailsLabel.text = KDriveResourcesStrings.Localizable.uploadInProgressNumberFile(count)
     }
 
     @objc private func retryButtonPressed() {

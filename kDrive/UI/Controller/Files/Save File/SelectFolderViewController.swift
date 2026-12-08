@@ -33,7 +33,7 @@ class SelectFolderViewModel: ConcreteFileListViewModel {
         let currentDirectory = currentDirectory ?? driveFileManager.getCachedRootFile()
         let configuration = Configuration(showUploadingFiles: false,
                                           isMultipleSelectionEnabled: false,
-                                          rootTitle: KDriveResourcesStrings.selectFolderTitle,
+                                          rootTitle: KDriveResourcesStrings.Localizable.selectFolderTitle,
                                           emptyViewType: .emptyFolderSelectFolder,
                                           leftBarButtons: nil,
                                           rightBarButtons: currentDirectory.capabilities.canCreateDirectory ? [.addFolder] : nil,
@@ -54,8 +54,8 @@ class SelectFolderViewModel: ConcreteFileListViewModel {
 final class SelectFolderViewController: FileListViewController {
     lazy var selectFolderButton: IKLargeButton = {
         let button = IKLargeButton(frame: .zero)
-        button.setTitle(KDriveResourcesStrings.buttonSelectTheFolder, for: .normal)
-        button.accessibilityIdentifier = KDriveResourcesStrings.buttonSelectTheFolder
+        button.setTitle(KDriveResourcesStrings.Localizable.buttonSelectTheFolder, for: .normal)
+        button.accessibilityIdentifier = KDriveResourcesStrings.Localizable.buttonSelectTheFolder
         button.translatesAutoresizingMaskIntoConstraints = false
         button.addTarget(self, action: #selector(selectButtonPressed), for: .touchUpInside)
         return button

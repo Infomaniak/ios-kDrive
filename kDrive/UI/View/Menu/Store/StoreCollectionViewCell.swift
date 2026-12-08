@@ -55,18 +55,18 @@ final class StoreCollectionViewCell: UICollectionViewCell {
         case .solo:
             imageView.image = KDriveResourcesAsset.circleSolo.image
             titleLabel.text = "Solo"
-            descriptionLabel.text = KDriveResourcesStrings.storeOfferSoloDescription
-            features = [KDriveResourcesStrings.storeOfferSoloFeature1,
-                        KDriveResourcesStrings.storeOfferSoloFeature2,
-                        KDriveResourcesStrings.storeOfferSoloFeature3]
+            descriptionLabel.text = KDriveResourcesStrings.Localizable.storeOfferSoloDescription
+            features = [KDriveResourcesStrings.Localizable.storeOfferSoloFeature1,
+                        KDriveResourcesStrings.Localizable.storeOfferSoloFeature2,
+                        KDriveResourcesStrings.Localizable.storeOfferSoloFeature3]
         case .team:
             imageView.image = KDriveResourcesAsset.circleTeam.image
             titleLabel.text = "Team"
-            descriptionLabel.text = KDriveResourcesStrings.storeOfferTeamDescription
-            features = [KDriveResourcesStrings.storeOfferTeamFeature1,
-                        KDriveResourcesStrings.storeOfferTeamFeature2,
-                        KDriveResourcesStrings.storeOfferTeamFeature3,
-                        KDriveResourcesStrings.storeOfferTeamFeature4]
+            descriptionLabel.text = KDriveResourcesStrings.Localizable.storeOfferTeamDescription
+            features = [KDriveResourcesStrings.Localizable.storeOfferTeamFeature1,
+                        KDriveResourcesStrings.Localizable.storeOfferTeamFeature2,
+                        KDriveResourcesStrings.Localizable.storeOfferTeamFeature3,
+                        KDriveResourcesStrings.Localizable.storeOfferTeamFeature4]
         case .pro:
             imageView.image = KDriveResourcesAsset.circlePro.image
             titleLabel.text = "Pro"
@@ -77,12 +77,12 @@ final class StoreCollectionViewCell: UICollectionViewCell {
         }
 
         if let formattedPrice = item.product?.regularPrice, let subscriptionPeriod = item.product?.subscriptionPeriod {
-            priceLabel.text = KDriveResourcesStrings.storePricing(
+            priceLabel.text = KDriveResourcesStrings.Localizable.storePricing(
                 formattedPrice,
                 "\(subscriptionPeriod.numberOfUnits) \(subscriptionPeriod.unit.localizedString)"
             )
         } else {
-            priceLabel.text = KDriveResourcesStrings.storeRetrieving
+            priceLabel.text = KDriveResourcesStrings.Localizable.storeRetrieving
         }
 
         selectButton.isSelected = currentPackId == item.packId
@@ -119,15 +119,15 @@ extension SKProduct.PeriodUnit {
     var localizedString: String {
         switch self {
         case .day:
-            return KDriveResourcesStrings.storePeriodDay
+            return KDriveResourcesStrings.Localizable.storePeriodDay
         case .week:
-            return KDriveResourcesStrings.storePeriodWeek
+            return KDriveResourcesStrings.Localizable.storePeriodWeek
         case .month:
-            return KDriveResourcesStrings.storePeriodMonth
+            return KDriveResourcesStrings.Localizable.storePeriodMonth
         case .year:
-            return KDriveResourcesStrings.storePeriodYear
+            return KDriveResourcesStrings.Localizable.storePeriodYear
         @unknown default:
-            return KDriveResourcesStrings.storePeriodUnknown
+            return KDriveResourcesStrings.Localizable.storePeriodUnknown
         }
     }
 }

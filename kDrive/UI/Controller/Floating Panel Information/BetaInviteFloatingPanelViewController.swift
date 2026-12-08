@@ -27,12 +27,12 @@ class BetaInviteFloatingPanelViewController: InformationFloatingPanelViewControl
         imageView.image = KDriveResourcesAsset.logoKdriveBeta.image
         imageViewHeightConstraint.constant = 70
         animationView.isHidden = true
-        titleLabel.text = KDriveResourcesStrings.betaTestTitle
-        descriptionLabel.text = KDriveResourcesStrings.betaTestDescription
+        titleLabel.text = KDriveResourcesStrings.Localizable.betaTestTitle
+        descriptionLabel.text = KDriveResourcesStrings.Localizable.betaTestDescription
         additionalInformationLabel.isHidden = true
         copyStackView.isHidden = true
-        leftButton.setTitle(KDriveResourcesStrings.buttonLater, for: .normal)
-        rightButton.setTitle(KDriveResourcesStrings.buttonBetaTest, for: .normal)
+        leftButton.setTitle(KDriveResourcesStrings.Localizable.buttonLater, for: .normal)
+        rightButton.setTitle(KDriveResourcesStrings.Localizable.buttonBetaTest, for: .normal)
     }
 
     override class func instantiate() -> InformationFloatingPanelViewController {

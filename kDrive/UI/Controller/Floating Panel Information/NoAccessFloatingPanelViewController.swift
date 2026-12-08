@@ -27,12 +27,12 @@ class NoAccessFloatingPanelViewController: InformationFloatingPanelViewControlle
         imageView.image = KDriveResourcesAsset.stop.image
         imageViewHeightConstraint.constant = 70
         animationView.isHidden = true
-        titleLabel.text = KDriveResourcesStrings.accessDeniedTitle
-        descriptionLabel.text = KDriveResourcesStrings.accessDeniedDescriptionIsNotAdmin
+        titleLabel.text = KDriveResourcesStrings.Localizable.accessDeniedTitle
+        descriptionLabel.text = KDriveResourcesStrings.Localizable.accessDeniedDescriptionIsNotAdmin
         additionalInformationLabel.isHidden = true
         copyStackView.isHidden = true
         leftButton.isHidden = true
-        rightButton.setTitle(KDriveResourcesStrings.buttonClose, for: .normal)
+        rightButton.setTitle(KDriveResourcesStrings.Localizable.buttonClose, for: .normal)
     }
 
     override func rightButtonPressed(_ sender: UIButton) {

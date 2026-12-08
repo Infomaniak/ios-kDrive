@@ -75,7 +75,7 @@ class HomeLargeTitleHeaderView: UICollectionReusableView {
             let floatingPanelViewController = FloatingPanelSelectOptionViewController<Drive>.instantiateSheet(
                 options: drives,
                 selectedOption: selectedDrive,
-                headerTitle: KDriveResourcesStrings.buttonSwitchDrive,
+                headerTitle: KDriveResourcesStrings.Localizable.buttonSwitchDrive,
                 delegate: presenter
             )
             presenter.present(floatingPanelViewController, animated: true)

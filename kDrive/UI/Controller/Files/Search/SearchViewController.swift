@@ -30,8 +30,8 @@ class SearchViewController: FileListViewController {
     private let minSearchCount = 1
     private let searchHeaderIdentifier = "BasicTitleCollectionReusableView"
     private let sectionTitles = [
-        KDriveResourcesStrings.searchLastTitle,
-        KDriveResourcesStrings.searchFilterTitle
+        KDriveResourcesStrings.Localizable.searchLastTitle,
+        KDriveResourcesStrings.Localizable.searchFilterTitle
     ]
     private let searchController = UISearchController(searchResultsController: nil)
     private let recentSearchesViewModel = RecentSearchesViewModel()
@@ -73,7 +73,7 @@ class SearchViewController: FileListViewController {
         searchController.isActive = true
         searchController.searchBar.showsCancelButton = false
         searchController.searchResultsUpdater = self
-        searchController.searchBar.placeholder = KDriveResourcesStrings.searchViewHint
+        searchController.searchBar.placeholder = KDriveResourcesStrings.Localizable.searchViewHint
         searchController.searchBar.delegate = self
         searchController.searchBar.text = searchViewModel.currentSearchText
 

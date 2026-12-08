@@ -34,7 +34,7 @@ class InvitedUserCollectionViewCell: UICollectionViewCell {
         usernameLabel.textColor = KDriveResourcesAsset.titleColor.color
         contentInsetView.backgroundColor = KDriveResourcesAsset.backgroundColor.color
         avatarImage.image = KDriveResourcesAsset.placeholderAvatar.image
-        removeButton.accessibilityLabel = KDriveResourcesStrings.buttonDelete
+        removeButton.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonDelete
     }
 
     override func prepareForReuse() {

@@ -25,11 +25,11 @@ public enum PhotoSortMode: String, CaseIterable {
     public var title: String {
         switch self {
         case .day:
-            return KDriveResourcesStrings.sortDay
+            return KDriveResourcesStrings.Localizable.sortDay
         case .month:
-            return KDriveResourcesStrings.sortMonth
+            return KDriveResourcesStrings.Localizable.sortMonth
         case .year:
-            return KDriveResourcesStrings.sortYear
+            return KDriveResourcesStrings.Localizable.sortYear
         }
     }
 
@@ -52,7 +52,7 @@ public enum PhotoSortMode: String, CaseIterable {
             dateFormatter.dateStyle = .long
             dateFormatter.timeStyle = .none
         case .month:
-            dateFormatter.dateFormat = KDriveResourcesStrings.photosHeaderDateFormat
+            dateFormatter.dateFormat = KDriveResourcesStrings.Localizable.photosHeaderDateFormat
         case .year:
             dateFormatter.dateFormat = "yyyy"
         }

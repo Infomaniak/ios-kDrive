@@ -19,6 +19,7 @@
 import InfomaniakCoreUIKit
 import kDriveCore
 import kDriveResources
+import LocalizeKit
 import UIKit
 
 class FileDetailActivityTableViewCell: InsetTableViewCell {
@@ -55,7 +56,7 @@ class FileDetailActivityTableViewCell: InsetTableViewCell {
     // swiftlint:disable:next cyclomatic_complexity
     func configure(with activity: FileActivity, file: File) {
         let user = activity.user
-        titleLabel.text = user?.displayName ?? KDriveResourcesStrings.allUserAnonymous
+        titleLabel.text = user?.displayName ?? KDriveResourcesStrings.Localizable.allUserAnonymous
 
         if let user {
             user.getAvatar { image in
@@ -142,7 +143,7 @@ class FileDetailActivityTableViewCell: InsetTableViewCell {
         case .unknown:
             localizedKey = "fileActivityUnknown"
         }
-        detailLabel.text = KDriveResourcesResources.bundle.localizedString(forKey: localizedKey, value: nil, table: nil)
+        detailLabel.text = localizedKey.localized
 
         timeLabel.text = Constants.formatDate(activity.createdAt, style: .time, relative: true)
     }

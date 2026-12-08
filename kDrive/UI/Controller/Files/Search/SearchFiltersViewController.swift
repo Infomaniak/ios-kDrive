@@ -33,11 +33,11 @@ enum FilterType: CaseIterable {
     var title: String {
         switch self {
         case .date:
-            return KDriveResourcesStrings.modificationDateFilterTitle
+            return KDriveResourcesStrings.Localizable.modificationDateFilterTitle
         case .type:
-            return KDriveResourcesStrings.fileTypeFilterTitle
+            return KDriveResourcesStrings.Localizable.fileTypeFilterTitle
         case .categories:
-            return KDriveResourcesStrings.categoriesFilterTitle
+            return KDriveResourcesStrings.Localizable.categoriesFilterTitle
         }
     }
 }
@@ -213,12 +213,12 @@ class SearchFiltersViewController: UITableViewController {
 
         case .categoryBelongAll:
             let cell = tableView.dequeueReusableCell(type: SelectTableViewCell.self, for: indexPath)
-            cell.label.text = KDriveResourcesStrings.belongToAllCategoriesFilterDescription
+            cell.label.text = KDriveResourcesStrings.Localizable.belongToAllCategoriesFilterDescription
             return cell
 
         case .categoryBelongOne:
             let cell = tableView.dequeueReusableCell(type: SelectTableViewCell.self, for: indexPath)
-            cell.label.text = KDriveResourcesStrings.belongToOneCategoryFilterDescription
+            cell.label.text = KDriveResourcesStrings.Localizable.belongToOneCategoryFilterDescription
             return cell
         }
     }
