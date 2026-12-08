@@ -45,7 +45,7 @@ ios-kDrive/
 │   │   └── View/                #     Custom UIViews
 │   ├── Resources/               #   App-only resources, Info.plist, entitlements
 │   │   ├── *.lproj/             #     InfoPlist.strings (app permission and shortcut strings)
-│   │   ├── LaunchAssets.xcassets  # App-only launch-screen images and background
+│   │   ├── LaunchAssets.xcassets  # App-only launch-screen assets and the infomaniakColor global accent copy
 │   │   ├── package-list.json    #     Generated third-party licenses shown in Settings
 │   │   └── Info.plist           #     App configuration
 │   ├── Utils/                   #   Utility functions, helpers
