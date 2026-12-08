@@ -22,7 +22,7 @@ Chosen option: ship shared resources only in `kDriveResources` and configure Int
 
 ### Consequences
 
-* The app keeps only `LaunchAssets.xcassets`, because the launch screen is rendered by the system before any framework code runs and must find its images and background color in the app bundle. The Action extension keeps its own icon catalog.
+* The app keeps only `LaunchAssets.xcassets` for assets that iOS reads from the app bundle itself: the launch screen images and background color, the Home Screen shortcut icons referenced by `UIApplicationShortcutItemIconFile`, and the `infomaniakColor` global accent color. The Action extension keeps its own icon catalog.
 * Storyboards and XIBs no longer reference shared images or colors. Views set them in `awakeFromNib()` and controllers in `viewDidLoad()`, so Interface Builder no longer previews them, and some outlets exist only for this configuration.
 * Translations are out of scope here: LocalizeKit resolves Interface Builder translation keys in `Bundle.main`, so the app and extensions keep their own `Localizable.strings` copies until a dedicated change addresses them.
 * Global accent colors cannot be read from a framework catalog. Extensions set their tint color explicitly, and any target using `ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME` must contain that color in its own catalog.

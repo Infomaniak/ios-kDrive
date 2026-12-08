@@ -45,7 +45,7 @@ ios-kDrive/
 │   │   └── View/                #     Custom UIViews
 │   ├── Resources/               #   Localized strings, app-only resources, Info.plist, entitlements
 │   │   ├── *.lproj/             #     Localizable.strings / .stringsdict (synced from Loco) and InfoPlist.strings
-│   │   ├── LaunchAssets.xcassets  # App-only launch-screen assets and the infomaniakColor global accent copy
+│   │   ├── LaunchAssets.xcassets  # App-only assets read by iOS from the app bundle: launch screen, Home Screen shortcut icons, infomaniakColor accent copy
 │   │   ├── package-list.json    #     Generated third-party licenses shown in Settings
 │   │   └── Info.plist           #     App configuration
 │   ├── Utils/                   #   Utility functions, helpers
