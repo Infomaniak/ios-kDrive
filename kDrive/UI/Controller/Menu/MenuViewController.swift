@@ -18,6 +18,7 @@
 
 import InfomaniakCore
 import InfomaniakCoreCommonUI
+import InfomaniakCoreSwiftUI
 import InfomaniakDI
 import kDriveCore
 import kDriveResources
@@ -291,12 +292,8 @@ extension MenuViewController {
         let action = section.actions[indexPath.row]
         switch action {
         case .disconnect:
-            let alert = AlertTextViewController(title: KDriveResourcesStrings.Localizable.alertRemoveUserTitle,
-                                                message: KDriveResourcesStrings.Localizable
-                                                    .alertRemoveUserDescription(currentUser?.displayName ?? ""),
-                                                action: KDriveResourcesStrings.Localizable.buttonConfirm,
-                                                destructive: true) {
-                self.accountManager.logoutCurrentAccountAndSwitchToNextIfPossible()
+            let alert = UIAlertController.logoutAlert(email: currentUser?.email ?? "") { [accountManager] in
+                accountManager.logoutCurrentAccountAndSwitchToNextIfPossible()
             }
             present(alert, animated: true)
         case .help:
