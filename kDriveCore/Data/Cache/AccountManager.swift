@@ -287,7 +287,7 @@ public class AccountManager: RefreshTokenDelegate, AccountManageable {
         }
 
         if driveFileManager == nil, !accounts.isEmpty {
-            UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.noRightsToOfficeLink)
+            UIConstants.showSnackBar(message: KDriveResourcesStrings.noRightsToOfficeLink)
         }
 
         guard let driveFileManager else {

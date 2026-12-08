@@ -28,6 +28,6 @@ extension DriveUser: Shareable {}
 
 extension Team: Shareable {
     public var displayName: String {
-        return isAllUsers ? KDriveResourcesStrings.Localizable.allAllDriveUsers : name
+        return isAllUsers ? KDriveResourcesStrings.allAllDriveUsers : name
     }
 }

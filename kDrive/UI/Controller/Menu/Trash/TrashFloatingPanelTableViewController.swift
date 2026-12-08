@@ -31,11 +31,11 @@ enum TrashOption: CaseIterable {
     var title: String {
         switch self {
         case .restoreIn:
-            return KDriveResourcesStrings.Localizable.trashActionRestoreFileIn
+            return KDriveResourcesStrings.trashActionRestoreFileIn
         case .restore:
-            return KDriveResourcesStrings.Localizable.trashActionRestoreFileOriginalPlace
+            return KDriveResourcesStrings.trashActionRestoreFileOriginalPlace
         case .delete:
-            return KDriveResourcesStrings.Localizable.trashActionDelete
+            return KDriveResourcesStrings.trashActionDelete
         }
     }
 

@@ -96,7 +96,7 @@ class AppUITest: XCTestCase {
 
         let privateTeamSpace = collectionViewsQuery.cells.containing(
             .staticText,
-            identifier: KDriveResourcesStrings.Localizable.localizedFilenamePrivateTeamSpace
+            identifier: KDriveResourcesStrings.localizedFilenamePrivateTeamSpace
         ).element
         XCTAssertTrue(privateTeamSpace.waitForExistence(timeout: defaultTimeOut), "Private Team Space should exist")
         privateTeamSpace.tap()
@@ -107,7 +107,7 @@ class AppUITest: XCTestCase {
         openTab(.files)
         collectionViewsQuery.cells.containing(
             .staticText,
-            identifier: KDriveResourcesStrings.Localizable.favoritesTitle
+            identifier: KDriveResourcesStrings.favoritesTitle
         ).element.tap()
     }
 
@@ -135,23 +135,23 @@ class AppUITest: XCTestCase {
         guard cell.waitForExistence(timeout: 3) else { return }
 
         longPressToSelect(cellNamed: name)
-        let deleteButton = collectionViewsQuery.buttons[KDriveResourcesStrings.Localizable.buttonDelete]
+        let deleteButton = collectionViewsQuery.buttons[KDriveResourcesStrings.buttonDelete]
         guard deleteButton.waitForExistence(timeout: 3) else { return }
         deleteButton.tap()
 
-        app.buttons.containing(.staticText, identifier: KDriveResourcesStrings.Localizable.buttonMove).element.tap()
+        app.buttons.containing(.staticText, identifier: KDriveResourcesStrings.buttonMove).element.tap()
     }
 
     // MARK: - Helping methods
 
     func createDirectory(name: String) -> String {
         openTab(.add)
-        let folderCell = tablesQuery.cells.containing(.staticText, identifier: KDriveResourcesStrings.Localizable.allFolder)
+        let folderCell = tablesQuery.cells.containing(.staticText, identifier: KDriveResourcesStrings.allFolder)
             .element
         folderCell.tap()
         folderCell.tap()
 
-        let folderTextField = tablesQuery.textFields[KDriveResourcesStrings.Localizable.hintInputDirName]
+        let folderTextField = tablesQuery.textFields[KDriveResourcesStrings.hintInputDirName]
         XCTAssertTrue(folderTextField.waitForExistence(timeout: 5), "Folder name text field should be displayed")
 
         folderTextField.tap()
@@ -161,7 +161,7 @@ class AppUITest: XCTestCase {
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 2), "Keyboard should be visible before typing")
         folderTextField.typeText(name)
 
-        tablesQuery.buttons[KDriveResourcesStrings.Localizable.buttonCreateFolder].tap()
+        tablesQuery.buttons[KDriveResourcesStrings.buttonCreateFolder].tap()
         openTab(.files)
 
         XCTAssertTrue(tabBar.buttons[getStringForElement(.files)].waitForExistence(timeout: 5), "Waiting for folder creation")
@@ -175,16 +175,16 @@ class AppUITest: XCTestCase {
 
         // Import photo from photo library
         openTab(.add)
-        tablesQuery.staticTexts[KDriveResourcesStrings.Localizable.buttonUploadPhotoOrVideo].tap()
+        tablesQuery.staticTexts[KDriveResourcesStrings.buttonUploadPhotoOrVideo].tap()
         acceptPhotosPermissions()
         let photospickerApp = XCUIApplication(bundleIdentifier: "com.apple.mobileslideshow.photospicker")
         let photoElement = photospickerApp.images.element(boundBy: 1)
         XCTAssertTrue(photoElement.waitForExistence(timeout: 5), "No photos in photo library")
         photoElement.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
 
-        photospickerApp.buttons[KDriveResourcesStrings.Localizable.buttonAdd].firstMatch.tap()
+        photospickerApp.buttons[KDriveResourcesStrings.buttonAdd].firstMatch.tap()
 
-        let buttonSave = app.buttons[KDriveResourcesStrings.Localizable.buttonSave]
+        let buttonSave = app.buttons[KDriveResourcesStrings.buttonSave]
         XCTAssertTrue(buttonSave.waitForExistence(timeout: 4), "Save button should be displayed")
         buttonSave.tap()
         return directory
@@ -196,7 +196,7 @@ class AppUITest: XCTestCase {
     /// context menu whose "Select" action enables multiple-selection (and selects the pressed item).
     func longPressToSelect(cellNamed name: String) {
         collectionViewsQuery.cells.containing(.staticText, identifier: name).element.press(forDuration: 1)
-        let selectButton = app.buttons[KDriveResourcesStrings.Localizable.buttonSelect]
+        let selectButton = app.buttons[KDriveResourcesStrings.buttonSelect]
         XCTAssertTrue(selectButton.waitForExistence(timeout: 3), "Select action should be displayed")
         selectButton.tap()
     }
@@ -204,34 +204,34 @@ class AppUITest: XCTestCase {
     func removeDirectory(name: String) {
         goToMyFolders()
         longPressToSelect(cellNamed: name)
-        let deleteButton = collectionViewsQuery.buttons[KDriveResourcesStrings.Localizable.buttonDelete]
+        let deleteButton = collectionViewsQuery.buttons[KDriveResourcesStrings.buttonDelete]
         XCTAssertTrue(deleteButton.waitForExistence(timeout: 3), "Delete button should be displayed")
         deleteButton.tap()
-        app.buttons.containing(.staticText, identifier: KDriveResourcesStrings.Localizable.buttonMove).element.tap()
+        app.buttons.containing(.staticText, identifier: KDriveResourcesStrings.buttonMove).element.tap()
     }
 
     func openFileMenu(named name: String, fullSize: Bool = false) {
         goToMyFolders()
         let file = collectionViewsQuery.cells.containing(.staticText, identifier: name)
         XCTAssertTrue(file.element.waitForExistence(timeout: 5), "File should be displayed")
-        file.buttons[KDriveResourcesStrings.Localizable.buttonMenu].tap()
+        file.buttons[KDriveResourcesStrings.buttonMenu].tap()
         if fullSize {
             app.swipeUp()
         }
     }
 
     func sortByLatest() {
-        if app.staticTexts[KDriveResourcesStrings.Localizable.sortRecent].firstMatch.exists {
+        if app.staticTexts[KDriveResourcesStrings.sortRecent].firstMatch.exists {
             return
         }
 
-        if app.buttons[KDriveResourcesStrings.Localizable.sortNameAZ].firstMatch.waitForExistence(timeout: 5) {
-            app.buttons[KDriveResourcesStrings.Localizable.sortNameAZ].firstMatch.tap()
+        if app.buttons[KDriveResourcesStrings.sortNameAZ].firstMatch.waitForExistence(timeout: 5) {
+            app.buttons[KDriveResourcesStrings.sortNameAZ].firstMatch.tap()
             wait(delay: 1)
-            app.staticTexts[KDriveResourcesStrings.Localizable.sortRecent].firstMatch.tap()
+            app.staticTexts[KDriveResourcesStrings.sortRecent].firstMatch.tap()
         }
         XCTAssertTrue(
-            app.staticTexts[KDriveResourcesStrings.Localizable.sortRecent].firstMatch.waitForExistence(timeout: 5),
+            app.staticTexts[KDriveResourcesStrings.sortRecent].firstMatch.waitForExistence(timeout: 5),
             "Should be sorted by most recent"
         )
     }
@@ -247,16 +247,16 @@ class AppUITest: XCTestCase {
     }
 
     func shareWithMail(address mail: String) {
-        let emailTextField = tablesQuery.textFields[KDriveResourcesStrings.Localizable.shareFileInputUserAndEmail]
+        let emailTextField = tablesQuery.textFields[KDriveResourcesStrings.shareFileInputUserAndEmail]
         XCTAssertTrue(emailTextField.waitForExistence(timeout: 3), "Search field should be displayed")
         emailTextField.tap()
-        let searchField = app.searchFields[KDriveResourcesStrings.Localizable.shareFileInputUserAndEmail].firstMatch
+        let searchField = app.searchFields[KDriveResourcesStrings.shareFileInputUserAndEmail].firstMatch
         XCTAssertTrue(searchField.waitForExistence(timeout: defaultTimeOut), "tableView should be displayed")
         searchField.typeText(mail)
         let dropdownMail = app.staticTexts[mail]
         XCTAssertTrue(dropdownMail.waitForExistence(timeout: 3), "Mail should be displayed")
         dropdownMail.tap()
-        let shareButton = tablesQuery.buttons[KDriveResourcesStrings.Localizable.buttonShare]
+        let shareButton = tablesQuery.buttons[KDriveResourcesStrings.buttonShare]
         XCTAssertTrue(shareButton.waitForExistence(timeout: 3), "Share button should be displayed")
         shareButton.tap()
     }
@@ -284,7 +284,7 @@ class AppUITest: XCTestCase {
         let newTestName = "\(testName)_update"
         launchAppFromScratch()
 
-        let laterButton = app.buttons[KDriveResourcesStrings.Localizable.buttonLater]
+        let laterButton = app.buttons[KDriveResourcesStrings.buttonLater]
         if laterButton.waitForExistence(timeout: 5) {
             laterButton.tap()
         }
@@ -296,16 +296,16 @@ class AppUITest: XCTestCase {
         openFileMenu(named: root, fullSize: true)
 
         // Rename file
-        let rename = collectionViewsQuery.staticTexts[KDriveResourcesStrings.Localizable.buttonRename]
+        let rename = collectionViewsQuery.staticTexts[KDriveResourcesStrings.buttonRename]
         XCTAssertTrue(rename.waitForExistence(timeout: 4), "Rename text should be displayed")
         rename.tap()
-        let fileNameTextField = app.textFields[KDriveResourcesStrings.Localizable.hintInputDirName]
+        let fileNameTextField = app.textFields[KDriveResourcesStrings.hintInputDirName]
         XCTAssertTrue(fileNameTextField.waitForExistence(timeout: 3), "Filename textfield should be displayed")
         let deleteString = String(repeating: XCUIKeyboardKey.delete.rawValue, count: newTestName.count)
 
         fileNameTextField.typeText(deleteString)
         fileNameTextField.typeText(newTestName)
-        app.buttons[KDriveResourcesStrings.Localizable.buttonSave].tap()
+        app.buttons[KDriveResourcesStrings.buttonSave].tap()
         XCTAssertTrue(rename.waitForExistence(timeout: 4), "Rename should be visible after closing the dialog box")
 
         // Check new name
@@ -321,16 +321,16 @@ class AppUITest: XCTestCase {
 
         openFileMenu(named: root, fullSize: true)
 
-        let duplicateButton = collectionViewsQuery.staticTexts[KDriveResourcesStrings.Localizable.buttonDuplicate]
+        let duplicateButton = collectionViewsQuery.staticTexts[KDriveResourcesStrings.buttonDuplicate]
         XCTAssertTrue(duplicateButton.waitForExistence(timeout: 2), "Duplicate button should be displayed")
         duplicateButton.tap()
         let myFolder = collectionViewsQuery.cells.containing(
             .staticText,
-            identifier: KDriveResourcesStrings.Localizable.localizedFilenamePrivateTeamSpace
+            identifier: KDriveResourcesStrings.localizedFilenamePrivateTeamSpace
         ).element
         XCTAssertTrue(myFolder.waitForExistence(timeout: 2), "My Folder button should be displayed")
         myFolder.tap()
-        let selectButton = app.buttons[KDriveResourcesStrings.Localizable.buttonSelectTheFolder]
+        let selectButton = app.buttons[KDriveResourcesStrings.buttonSelectTheFolder]
         XCTAssertTrue(selectButton.waitForExistence(timeout: 2), "Select Folder button should be displayed")
         selectButton.tap()
         wait(delay: 1)
@@ -349,15 +349,15 @@ class AppUITest: XCTestCase {
         currentName = root
 
         openFileMenu(named: root)
-        let shareAndRights = collectionViewsQuery.cells.staticTexts[KDriveResourcesStrings.Localizable.buttonFileRights]
+        let shareAndRights = collectionViewsQuery.cells.staticTexts[KDriveResourcesStrings.buttonFileRights]
         shareAndRights.tap()
-        let directoryShareAndRights = app.navigationBars[KDriveResourcesStrings.Localizable.fileShareDetailsFolderTitle(root)]
+        let directoryShareAndRights = app.navigationBars[KDriveResourcesStrings.fileShareDetailsFolderTitle(root)]
         XCTAssertTrue(directoryShareAndRights.waitForExistence(timeout: 3), "Share view should be displayed")
 
         // Share file by email
         let userMail = "kdriveiostests+uitest@ik.me"
         shareWithMail(address: userMail)
-        let closeButton = app.buttons[KDriveResourcesStrings.Localizable.buttonClose]
+        let closeButton = app.buttons[KDriveResourcesStrings.buttonClose]
         XCTAssertTrue(closeButton.waitForExistence(timeout: 3), "Close button should be visible")
         closeButton.tap()
 
@@ -368,21 +368,21 @@ class AppUITest: XCTestCase {
         XCTAssertTrue(app.staticTexts[userMail].waitForExistence(timeout: 5), "Invited user should be displayed")
 
         // Remove user
-        let canAccessButton = tablesQuery.staticTexts[KDriveResourcesStrings.Localizable.userPermissionRead]
+        let canAccessButton = tablesQuery.staticTexts[KDriveResourcesStrings.userPermissionRead]
         XCTAssertTrue(canAccessButton.waitForExistence(timeout: 5), "Sharing choices should be displayed")
         canAccessButton.tap()
-        app.staticTexts[KDriveResourcesStrings.Localizable.buttonRemoveUserFromShare].tap()
-        app.buttons[KDriveResourcesStrings.Localizable.buttonDelete].tap()
+        app.staticTexts[KDriveResourcesStrings.buttonRemoveUserFromShare].tap()
+        app.buttons[KDriveResourcesStrings.buttonDelete].tap()
         XCTAssertTrue(closeButton.waitForExistence(timeout: 3), "Close button should be visible")
         closeButton.tap()
 
         collectionViewsQuery.cells.containing(.staticText, identifier: root).element.swipeLeft()
-        collectionViewsQuery.buttons[KDriveResourcesStrings.Localizable.buttonFileRights].firstMatch.tap()
+        collectionViewsQuery.buttons[KDriveResourcesStrings.buttonFileRights].firstMatch.tap()
 
         // Check number of cells
         XCTAssertTrue(tablesQuery.cells.firstMatch.waitForExistence(timeout: 3), "Cells should be displayed")
         XCTAssertFalse(app.staticTexts[userMail].exists, "Invited user should not be displayed")
-        app.buttons[KDriveResourcesStrings.Localizable.buttonClose].tap()
+        app.buttons[KDriveResourcesStrings.buttonClose].tap()
     }
 
     func testComments() {
@@ -394,30 +394,30 @@ class AppUITest: XCTestCase {
         // Open Information sheet about imported photo
         let imageCell = collectionViewsQuery.cells.firstMatch
         XCTAssertTrue(imageCell.waitForExistence(timeout: 10), "Image should be imported")
-        imageCell.buttons[KDriveResourcesStrings.Localizable.buttonMenu].tap()
-        collectionViewsQuery.cells.staticTexts[KDriveResourcesStrings.Localizable.fileDetailsInfosTitle].tap()
+        imageCell.buttons[KDriveResourcesStrings.buttonMenu].tap()
+        collectionViewsQuery.cells.staticTexts[KDriveResourcesStrings.fileDetailsInfosTitle].tap()
 
         // Add new comment
-        tablesQuery.buttons[KDriveResourcesStrings.Localizable.fileDetailsCommentsTitle].tap()
-        app.buttons[KDriveResourcesStrings.Localizable.buttonAddComment].tap()
+        tablesQuery.buttons[KDriveResourcesStrings.fileDetailsCommentsTitle].tap()
+        app.buttons[KDriveResourcesStrings.buttonAddComment].tap()
         let comment = "UITest comment"
         app.typeText(comment)
-        app.buttons[KDriveResourcesStrings.Localizable.buttonSend].tap()
+        app.buttons[KDriveResourcesStrings.buttonSend].tap()
 
         XCTAssertTrue(tablesQuery.staticTexts[comment].waitForExistence(timeout: 5), "Comment should exist")
 
         // Update comment
         tablesQuery.cells.containing(.staticText, identifier: "John Appleseed").element.swipeLeft()
-        tablesQuery.buttons[KDriveResourcesStrings.Localizable.buttonEdit].tap()
+        tablesQuery.buttons[KDriveResourcesStrings.buttonEdit].tap()
         app.typeText("-Update")
-        app.buttons[KDriveResourcesStrings.Localizable.buttonSave].tap()
+        app.buttons[KDriveResourcesStrings.buttonSave].tap()
 
         XCTAssertTrue(tablesQuery.staticTexts["\(comment)-Update"].waitForExistence(timeout: 5), "New comment should exist")
 
         // Back to drive's root
-        tablesQuery.buttons[KDriveResourcesStrings.Localizable.fileDetailsInfosTitle].tap()
+        tablesQuery.buttons[KDriveResourcesStrings.fileDetailsInfosTitle].tap()
         app.swipeUp()
-        tablesQuery.buttons[KDriveResourcesStrings.Localizable.allPathTitle].tap()
+        tablesQuery.buttons[KDriveResourcesStrings.allPathTitle].tap()
     }
 
     func testCreateSharedDirectory() {
@@ -429,23 +429,23 @@ class AppUITest: XCTestCase {
 
         openTab(.add)
 
-        let folderCell = tablesQuery.cells.containing(.staticText, identifier: KDriveResourcesStrings.Localizable.allFolder)
+        let folderCell = tablesQuery.cells.containing(.staticText, identifier: KDriveResourcesStrings.allFolder)
             .element
         folderCell.tap()
         folderCell.tap()
-        let folderTextField = tablesQuery.textFields[KDriveResourcesStrings.Localizable.hintInputDirName]
+        let folderTextField = tablesQuery.textFields[KDriveResourcesStrings.hintInputDirName]
         XCTAssertTrue(folderTextField.waitForExistence(timeout: 5), "Folder name field should be displayed")
         folderTextField.tap()
         folderTextField.typeText(root)
-        app.buttons[KDriveResourcesStrings.Localizable.buttonCreateFolder].tap()
+        app.buttons[KDriveResourcesStrings.buttonCreateFolder].tap()
         openFileMenu(named: root)
-        let shareButton = collectionViewsQuery.cells.staticTexts[KDriveResourcesStrings.Localizable.buttonFileRights]
+        let shareButton = collectionViewsQuery.cells.staticTexts[KDriveResourcesStrings.buttonFileRights]
         XCTAssertTrue(shareButton.waitForExistence(timeout: 3), "Share button should be displayed")
         shareButton.tap()
         // Invite user with mail
         let userMail = "kdriveiostests+uitest@ik.me"
         shareWithMail(address: userMail)
-        let closeButton = app.buttons[KDriveResourcesStrings.Localizable.buttonClose]
+        let closeButton = app.buttons[KDriveResourcesStrings.buttonClose]
         closeButton.tap()
 
         // Check share rights
@@ -460,7 +460,7 @@ class AppUITest: XCTestCase {
             tablesQuery.cells.containing(.staticText, identifier: userMail).element.waitForExistence(timeout: 5),
             "Invited user should have access to file"
         )
-        app.buttons[KDriveResourcesStrings.Localizable.buttonClose].tap()
+        app.buttons[KDriveResourcesStrings.buttonClose].tap()
     }
 
     func testCreateOfficeFile() {
@@ -473,9 +473,9 @@ class AppUITest: XCTestCase {
 
         // Create office file
         openTab(.add)
-        tablesQuery.staticTexts[KDriveResourcesStrings.Localizable.allOfficeDocs].tap()
+        tablesQuery.staticTexts[KDriveResourcesStrings.allOfficeDocs].tap()
         app.typeText("UITest - Office file")
-        app.buttons[KDriveResourcesStrings.Localizable.buttonCreate].tap()
+        app.buttons[KDriveResourcesStrings.buttonCreate].tap()
 
         // Leave office edition page
         let officeBackButton = app.images.element(boundBy: 5)
@@ -497,7 +497,7 @@ class AppUITest: XCTestCase {
         currentName = root
 
         // Open Information sheet about imported photo
-        collectionViewsQuery.cells.firstMatch.buttons[KDriveResourcesStrings.Localizable.buttonMenu].tap()
+        collectionViewsQuery.cells.firstMatch.buttons[KDriveResourcesStrings.buttonMenu].tap()
         app.swipeUp()
         let switchOffline = collectionViewsQuery.switches["0"]
         XCTAssertTrue(switchOffline.waitForExistence(timeout: 3), "Switch should be displayed")
@@ -509,7 +509,7 @@ class AppUITest: XCTestCase {
         openTab(.files)
         collectionViewsQuery.cells.containing(
             .staticText,
-            identifier: KDriveResourcesStrings.Localizable.offlineFileTitle
+            identifier: KDriveResourcesStrings.offlineFileTitle
         ).element.tap()
 
         XCTAssertTrue(
@@ -528,15 +528,15 @@ class AppUITest: XCTestCase {
 
         let file = collectionViewsQuery.cells.containing(.staticText, identifier: AppUITest.imageFileName).firstMatch
         XCTAssertTrue(file.waitForExistence(timeout: 3), "Image should display")
-        file.buttons[KDriveResourcesStrings.Localizable.buttonMenu].tap()
+        file.buttons[KDriveResourcesStrings.buttonMenu].tap()
 
         app.swipeUp()
 
-        let delete = app.staticTexts[KDriveResourcesStrings.Localizable.modalMoveTrashTitle].firstMatch
+        let delete = app.staticTexts[KDriveResourcesStrings.modalMoveTrashTitle].firstMatch
         XCTAssertTrue(delete.waitForExistence(timeout: 4), "Move to trash action should be displayed")
         delete.tap()
-        app.buttons[KDriveResourcesStrings.Localizable.buttonMove].firstMatch.tap()
-        let cancelButton = app.buttons[KDriveResourcesStrings.Localizable.buttonCancel].firstMatch
+        app.buttons[KDriveResourcesStrings.buttonMove].firstMatch.tap()
+        let cancelButton = app.buttons[KDriveResourcesStrings.buttonCancel].firstMatch
         XCTAssertTrue(cancelButton.waitForExistence(timeout: 5), "cancel button should be displayed")
         cancelButton.tap()
 
@@ -557,8 +557,8 @@ class AppUITest: XCTestCase {
 
         // Add directory to favorites
         longPressToSelect(cellNamed: root)
-        collectionViewsQuery.buttons[KDriveResourcesStrings.Localizable.buttonMenu].firstMatch.tap()
-        let favoriteButton = collectionViewsQuery.staticTexts[KDriveResourcesStrings.Localizable.buttonAddFavorites]
+        collectionViewsQuery.buttons[KDriveResourcesStrings.buttonMenu].firstMatch.tap()
+        let favoriteButton = collectionViewsQuery.staticTexts[KDriveResourcesStrings.buttonAddFavorites]
         XCTAssertTrue(favoriteButton.waitForExistence(timeout: 3), "Favorite button should be displayed")
         favoriteButton.tap()
 
@@ -575,7 +575,7 @@ class AppUITest: XCTestCase {
         openTab(.home)
         searchFileOrFolder(name: "UITest - Search file", realName: testName)
 
-        navigationBars[KDriveResourcesStrings.Localizable.searchTitle].buttons[KDriveResourcesStrings.Localizable.buttonClose]
+        navigationBars[KDriveResourcesStrings.searchTitle].buttons[KDriveResourcesStrings.buttonClose]
             .tap()
     }
 
@@ -587,27 +587,27 @@ class AppUITest: XCTestCase {
 
         // Add category
         openFileMenu(named: root, fullSize: true)
-        let categoriesButton = collectionViewsQuery.staticTexts[KDriveResourcesStrings.Localizable.manageCategoriesTitle]
+        let categoriesButton = collectionViewsQuery.staticTexts[KDriveResourcesStrings.manageCategoriesTitle]
         XCTAssertTrue(categoriesButton.waitForExistence(timeout: 3), "Categories button should be displayed")
         categoriesButton.tap()
         tablesQuery.cells.firstMatch.tap()
-        navigationBars.buttons[KDriveResourcesStrings.Localizable.buttonClose].tap()
+        navigationBars.buttons[KDriveResourcesStrings.buttonClose].tap()
         closeFileMenu()
 
         // Search file with filter category
-        navigationBars.buttons[KDriveResourcesStrings.Localizable.searchTitle].tap()
+        navigationBars.buttons[KDriveResourcesStrings.searchTitle].tap()
         navigationBars.buttons.element(boundBy: 1).tap()
-        tablesQuery.staticTexts[KDriveResourcesStrings.Localizable.addCategoriesTitle].tap()
+        tablesQuery.staticTexts[KDriveResourcesStrings.addCategoriesTitle].tap()
         tablesQuery.cells.firstMatch.tap()
-        let value = KDriveResourcesStrings.Localizable.buttonBack != "Back" ? KDriveResourcesStrings.Localizable.buttonBack : "BackButton"
+        let value = KDriveResourcesStrings.buttonBack != "Back" ? KDriveResourcesStrings.buttonBack : "BackButton"
         app.buttons[value].firstMatch.tap()
         wait(delay: 0.5)
-        app.staticTexts[KDriveResourcesStrings.Localizable.buttonApplyFilters].firstMatch.tap()
+        app.staticTexts[KDriveResourcesStrings.buttonApplyFilters].firstMatch.tap()
         XCTAssertTrue(
             app.staticTexts[root].waitForExistence(timeout: defaultTimeOut),
             "Directory with category should be in result"
         )
-        navigationBars.buttons[KDriveResourcesStrings.Localizable.buttonClose].tap()
+        navigationBars.buttons[KDriveResourcesStrings.buttonClose].tap()
     }
 
     func testPreviewImage() {
@@ -661,11 +661,11 @@ class AppUITest: XCTestCase {
         let fileCell = file.firstMatch
         XCTAssertTrue(fileCell.waitForExistence(timeout: 3), "Image should display")
 
-        fileCell.buttons[KDriveResourcesStrings.Localizable.buttonMenu].tap()
+        fileCell.buttons[KDriveResourcesStrings.buttonMenu].tap()
 
         app.swipeUp()
 
-        let copyButton = app.cells[KDriveResourcesStrings.Localizable.buttonSendCopy].firstMatch
+        let copyButton = app.cells[KDriveResourcesStrings.buttonSendCopy].firstMatch
         XCTAssertTrue(copyButton.waitForExistence(timeout: 3), "Copy button should display")
         copyButton.tap()
 
@@ -681,36 +681,36 @@ class AppUITest: XCTestCase {
         cellsQuery.containing(.image, identifier: "folder-select")
             .firstMatch
             .tap()
-        let createButton = app.buttons[KDriveResourcesStrings.Localizable.buttonCreateFolder].firstMatch
+        let createButton = app.buttons[KDriveResourcesStrings.buttonCreateFolder].firstMatch
         XCTAssertTrue(createButton.waitForExistence(timeout: 3), "Create folder button should be displayed")
         createButton.tap()
 
-        cellsQuery.containing(.staticText, identifier: KDriveResourcesStrings.Localizable.folderDescription)
+        cellsQuery.containing(.staticText, identifier: KDriveResourcesStrings.folderDescription)
             .firstMatch
             .tap()
         app
-            .staticTexts[KDriveResourcesStrings.Localizable.createFolderMeOnly]
+            .staticTexts[KDriveResourcesStrings.createFolderMeOnly]
             .firstMatch.tap()
         app
-            .textFields[KDriveResourcesStrings.Localizable.hintInputDirName]
+            .textFields[KDriveResourcesStrings.hintInputDirName]
             .firstMatch.tap()
 
         app
-            .textFields[KDriveResourcesStrings.Localizable.hintInputDirName]
+            .textFields[KDriveResourcesStrings.hintInputDirName]
             .firstMatch.typeText("Test")
 
         app.windows
             .firstMatch
             .tap()
 
-        let createFolderButton = app.buttons.matching(identifier: KDriveResourcesStrings.Localizable.buttonCreateFolder)
+        let createFolderButton = app.buttons.matching(identifier: KDriveResourcesStrings.buttonCreateFolder)
             .element(boundBy: 1)
         XCTAssertTrue(createFolderButton.waitForExistence(timeout: 3), "Create folder button should be displayed")
         createFolderButton.tap()
 
         app.staticTexts["Test"].firstMatch.tap()
 
-        let selectFolderButton = app.buttons.matching(identifier: KDriveResourcesStrings.Localizable.buttonSelectTheFolder)
+        let selectFolderButton = app.buttons.matching(identifier: KDriveResourcesStrings.buttonSelectTheFolder)
             .firstMatch
         XCTAssertTrue(selectFolderButton.waitForExistence(timeout: 8), "Select folder button should be displayed")
 
@@ -725,7 +725,7 @@ class AppUITest: XCTestCase {
 
         selectFolderButton.tap()
 
-        let rename = cellsQuery.staticTexts[KDriveResourcesStrings.Localizable.buttonRename]
+        let rename = cellsQuery.staticTexts[KDriveResourcesStrings.buttonRename]
         XCTAssertTrue(rename.waitForExistence(timeout: 4), "Rename text should be displayed")
 
         let hittablePredicateRename = NSPredicate(format: "isHittable == true")
@@ -739,15 +739,15 @@ class AppUITest: XCTestCase {
 
         rename.tap()
 
-        app.textFields[KDriveResourcesStrings.Localizable.hintInputFileName].firstMatch.tap()
-        app.textFields[KDriveResourcesStrings.Localizable.hintInputFileName].firstMatch.typeText("Test")
+        app.textFields[KDriveResourcesStrings.hintInputFileName].firstMatch.tap()
+        app.textFields[KDriveResourcesStrings.hintInputFileName].firstMatch.typeText("Test")
 
-        app.staticTexts[KDriveResourcesStrings.Localizable.buttonSave].firstMatch.tap()
+        app.staticTexts[KDriveResourcesStrings.buttonSave].firstMatch.tap()
 
         XCTAssertTrue(app.staticTexts["Test.jpeg"].firstMatch.waitForExistence(timeout: 3), "Renamed file should be displayed")
 
-        app.staticTexts[KDriveResourcesStrings.Localizable.modalMoveTrashTitle].firstMatch.tap()
-        app.staticTexts[KDriveResourcesStrings.Localizable.buttonMove].firstMatch.tap()
+        app.staticTexts[KDriveResourcesStrings.modalMoveTrashTitle].firstMatch.tap()
+        app.staticTexts[KDriveResourcesStrings.buttonMove].firstMatch.tap()
     }
 
     func testPhotoSync() {
@@ -756,39 +756,39 @@ class AppUITest: XCTestCase {
         let root = createDirectory(name: testName)
         currentName = root
 
-        app.buttons[KDriveResourcesStrings.Localizable.buttonMenu].firstMatch.tap()
-        app.staticTexts[KDriveResourcesStrings.Localizable.buttonSnackBarGoToSettings].firstMatch.tap()
+        app.buttons[KDriveResourcesStrings.buttonMenu].firstMatch.tap()
+        app.staticTexts[KDriveResourcesStrings.buttonSnackBarGoToSettings].firstMatch.tap()
 
         let cellsQuery = app.cells
-        cellsQuery.containing(.staticText, identifier: KDriveResourcesStrings.Localizable.syncSettingsTitle).firstMatch.tap()
-        app.switches[KDriveResourcesStrings.Localizable.syncSettingsButtonActiveSync].firstMatch.tap()
+        cellsQuery.containing(.staticText, identifier: KDriveResourcesStrings.syncSettingsTitle).firstMatch.tap()
+        app.switches[KDriveResourcesStrings.syncSettingsButtonActiveSync].firstMatch.tap()
 
         acceptPhotosPermissions()
         let firstSelectFolder = app.cells.containing(
             .staticText,
-            identifier: KDriveResourcesStrings.Localizable.buttonSelectTheFolder
+            identifier: KDriveResourcesStrings.buttonSelectTheFolder
         ).firstMatch
         XCTAssertTrue(firstSelectFolder.waitForExistence(timeout: 5), "First button select the folder should exist")
         firstSelectFolder.tap()
         app.staticTexts[root].firstMatch.tap()
 
-        let secondSelectFolder = app.staticTexts[KDriveResourcesStrings.Localizable.buttonSelectTheFolder].firstMatch
+        let secondSelectFolder = app.staticTexts[KDriveResourcesStrings.buttonSelectTheFolder].firstMatch
         XCTAssertTrue(secondSelectFolder.waitForExistence(timeout: 5), "Second button select the folder should exist")
         secondSelectFolder.tap()
 
         let element = app
             .switches[
-                "\(KDriveResourcesStrings.Localizable.createDatedSubFoldersTitle), \(KDriveResourcesStrings.Localizable.createDatedSubFoldersDescription)"
+                "\(KDriveResourcesStrings.createDatedSubFoldersTitle), \(KDriveResourcesStrings.createDatedSubFoldersDescription)"
             ]
             .firstMatch
         element.tap()
         app.swipeDown()
-        app.staticTexts[KDriveResourcesStrings.Localizable.syncSettingsSaveDateNowValue].firstMatch.tap()
-        app.staticTexts[KDriveResourcesStrings.Localizable.syncSettingsSaveDateAllPictureValue].firstMatch.tap()
-        app.staticTexts[KDriveResourcesStrings.Localizable.buttonValid].firstMatch.tap()
+        app.staticTexts[KDriveResourcesStrings.syncSettingsSaveDateNowValue].firstMatch.tap()
+        app.staticTexts[KDriveResourcesStrings.syncSettingsSaveDateAllPictureValue].firstMatch.tap()
+        app.staticTexts[KDriveResourcesStrings.buttonValid].firstMatch.tap()
 
         app.swipeUp()
-        app.buttons[KDriveResourcesStrings.Localizable.buttonSave].firstMatch.tap()
+        app.buttons[KDriveResourcesStrings.buttonSave].firstMatch.tap()
 
         goToMyFolders()
         app.staticTexts[root].tap()
@@ -814,10 +814,10 @@ class AppUITest: XCTestCase {
 
         dismissBottomSheet()
         XCTAssertTrue(app
-            .staticTexts[KDriveResourcesStrings.Localizable.lastEditsTitle]
+            .staticTexts[KDriveResourcesStrings.lastEditsTitle]
             .firstMatch.waitForExistence(timeout: 10), "App should be unlocked")
         app
-            .buttons[KDriveResourcesStrings.Localizable
+            .buttons[KDriveResourcesStrings
                 .buttonMenu]
             .firstMatch.tap()
     }
@@ -836,7 +836,7 @@ class AppUITest: XCTestCase {
         XCTAssertTrue(app.cells.firstMatch.waitForExistence(timeout: 10), "Folders for second drive should exists")
 
         openTab(.menu)
-        app.buttons[KDriveResourcesStrings.Localizable.buttonSwitchDrive].firstMatch.tap()
+        app.buttons[KDriveResourcesStrings.buttonSwitchDrive].firstMatch.tap()
         app.staticTexts[firstDrive].firstMatch.tap()
 
         goToMyFolders()
@@ -880,7 +880,7 @@ class AppUITest: XCTestCase {
         wait(delay: 1)
         back10seconds.tap()
 
-        var playPauseButton = app.buttons[KDriveResourcesStrings.Localizable.buttonPlayerPlayPause].firstMatch
+        var playPauseButton = app.buttons[KDriveResourcesStrings.buttonPlayerPlayPause].firstMatch
         if !playPauseButton.waitForExistence(timeout: 5) {
             playPauseButton = app.buttons["play"]
         }
@@ -899,7 +899,7 @@ class AppUITest: XCTestCase {
         closeButton.tap()
 
         if offline {
-            let backButtonTitle = KDriveResourcesStrings.Localizable.buttonBack != "Back" ? KDriveResourcesStrings.Localizable
+            let backButtonTitle = KDriveResourcesStrings.buttonBack != "Back" ? KDriveResourcesStrings
                 .buttonBack : "BackButton"
             app.buttons[backButtonTitle].firstMatch.tap()
             activateAvailableOffline(name: videoName)
@@ -923,7 +923,7 @@ class AppUITest: XCTestCase {
         }
         audio.tap()
         wait(delay: 1)
-        var playPauseButton = app.buttons[KDriveResourcesStrings.Localizable.buttonPlayerPlayPause]
+        var playPauseButton = app.buttons[KDriveResourcesStrings.buttonPlayerPlayPause]
         if !playPauseButton.waitForExistence(timeout: 5) {
             playPauseButton = app.buttons["play"]
         }
@@ -935,7 +935,7 @@ class AppUITest: XCTestCase {
         playPauseButton.tap()
         wait(delay: 1)
 
-        let backButtonTitle = KDriveResourcesStrings.Localizable.buttonBack != "Back" ? KDriveResourcesStrings.Localizable
+        let backButtonTitle = KDriveResourcesStrings.buttonBack != "Back" ? KDriveResourcesStrings
             .buttonBack : "BackButton"
         app.buttons[backButtonTitle].firstMatch.tap()
 
@@ -946,11 +946,11 @@ class AppUITest: XCTestCase {
 
     func activateAvailableOffline(name: String) {
         let file = collectionViewsQuery.cells.containing(.staticText, identifier: name)
-        file.buttons[KDriveResourcesStrings.Localizable.buttonMenu].tap()
+        file.buttons[KDriveResourcesStrings.buttonMenu].tap()
 
         app.swipeUp()
 
-        let offlineButton = app.staticTexts[KDriveResourcesStrings.Localizable.buttonAvailableOffline].firstMatch
+        let offlineButton = app.staticTexts[KDriveResourcesStrings.buttonAvailableOffline].firstMatch
         XCTAssertTrue(offlineButton.waitForExistence(timeout: 3), "Available offline switch should be displayed")
         offlineButton.tap()
         wait(delay: 1)
@@ -973,12 +973,12 @@ class AppUITest: XCTestCase {
 
         if filetype != "zip" {
             XCTAssertFalse(
-                app.staticTexts[KDriveResourcesStrings.Localizable.previewLoadError].waitForExistence(timeout: 5),
+                app.staticTexts[KDriveResourcesStrings.previewLoadError].waitForExistence(timeout: 5),
                 "Preview should be displayed"
             )
         } else {
             XCTAssertTrue(
-                app.staticTexts[KDriveResourcesStrings.Localizable.previewNoPreview].waitForExistence(timeout: 5),
+                app.staticTexts[KDriveResourcesStrings.previewNoPreview].waitForExistence(timeout: 5),
                 "Preview shouldn't be displayed"
             )
         }
@@ -987,11 +987,11 @@ class AppUITest: XCTestCase {
         let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.15))
         start.press(forDuration: 0.05, thenDragTo: end)
 
-        app.cells[KDriveResourcesStrings.Localizable.fileDetailsInfosTitle].firstMatch.tap()
+        app.cells[KDriveResourcesStrings.fileDetailsInfosTitle].firstMatch.tap()
 
         XCTAssertTrue(app.staticTexts[fileName].waitForExistence(timeout: 5), "File should be displayed")
 
-        let backButtonTitle = KDriveResourcesStrings.Localizable.buttonBack != "Back" ? KDriveResourcesStrings.Localizable
+        let backButtonTitle = KDriveResourcesStrings.buttonBack != "Back" ? KDriveResourcesStrings
             .buttonBack : "BackButton"
         app.buttons[backButtonTitle].firstMatch.tap()
 
@@ -999,11 +999,11 @@ class AppUITest: XCTestCase {
     }
 
     func login() {
-        let firstNextButton = app.buttons[KDriveResourcesStrings.Localizable.buttonPlayerNext].firstMatch
+        let firstNextButton = app.buttons[KDriveResourcesStrings.buttonPlayerNext].firstMatch
         XCTAssertTrue(firstNextButton.waitForExistence(timeout: defaultTimeOut), "First next button should be displayed")
         firstNextButton.tap()
 
-        let secondNextButton = app.buttons[KDriveResourcesStrings.Localizable.buttonPlayerNext].firstMatch
+        let secondNextButton = app.buttons[KDriveResourcesStrings.buttonPlayerNext].firstMatch
         XCTAssertTrue(secondNextButton.waitForExistence(timeout: defaultTimeOut), "Second next button should be displayed")
         secondNextButton.tap()
 
@@ -1024,7 +1024,7 @@ class AppUITest: XCTestCase {
         passwordField.typeText("\n")
 
         XCTAssertTrue(
-            app.buttons[KDriveResourcesStrings.Localizable.fileListTitle].waitForExistence(timeout: 10),
+            app.buttons[KDriveResourcesStrings.fileListTitle].waitForExistence(timeout: 10),
             "Last modification text should display"
         )
     }
@@ -1032,23 +1032,23 @@ class AppUITest: XCTestCase {
     func getStringForElement(_ element: TabBarElement) -> String {
         switch element {
         case .home:
-            return KDriveResourcesStrings.Localizable.homeTitle
+            return KDriveResourcesStrings.homeTitle
         case .files:
-            return KDriveResourcesStrings.Localizable.fileListTitle
+            return KDriveResourcesStrings.fileListTitle
         case .add:
-            return KDriveResourcesStrings.Localizable.buttonAdd
+            return KDriveResourcesStrings.buttonAdd
         case .gallery:
-            return KDriveResourcesStrings.Localizable.galleryTitle
+            return KDriveResourcesStrings.galleryTitle
         case .menu:
-            return KDriveResourcesStrings.Localizable.menuTitle
+            return KDriveResourcesStrings.menuTitle
         }
     }
 
     func searchFileOrFolder(name: String, realName: String? = nil) {
-        let searchButton = app.buttons[KDriveResourcesStrings.Localizable.searchTitle].firstMatch
+        let searchButton = app.buttons[KDriveResourcesStrings.searchTitle].firstMatch
         XCTAssertTrue(searchButton.waitForExistence(timeout: defaultTimeOut), "Search button should be displayed")
         searchButton.tap()
-        let searchField = app.searchFields[KDriveResourcesStrings.Localizable.searchViewHint].firstMatch
+        let searchField = app.searchFields[KDriveResourcesStrings.searchViewHint].firstMatch
         XCTAssertTrue(searchField.waitForExistence(timeout: defaultTimeOut), "Search field should be displayed")
         searchField.tap()
         app.typeText(name)
@@ -1081,14 +1081,14 @@ class AppUITest: XCTestCase {
     }
 
     func enableAppLock() {
-        app.buttons[KDriveResourcesStrings.Localizable.buttonMenu].firstMatch.tap()
-        app.staticTexts[KDriveResourcesStrings.Localizable.settingsTitle].firstMatch.tap()
+        app.buttons[KDriveResourcesStrings.buttonMenu].firstMatch.tap()
+        app.staticTexts[KDriveResourcesStrings.settingsTitle].firstMatch.tap()
 
         let cellsQuery = app.cells
-        cellsQuery.containing(.staticText, identifier: KDriveResourcesStrings.Localizable.securityTitle)
+        cellsQuery.containing(.staticText, identifier: KDriveResourcesStrings.securityTitle)
             .firstMatch
             .tap()
-        let disabled = cellsQuery.containing(.staticText, identifier: KDriveResourcesStrings.Localizable.allDisabled)
+        let disabled = cellsQuery.containing(.staticText, identifier: KDriveResourcesStrings.allDisabled)
             .firstMatch
 
         if disabled.waitForExistence(timeout: 10) {
@@ -1098,22 +1098,22 @@ class AppUITest: XCTestCase {
         }
 
         app.cells
-            .containing(.staticText, identifier: KDriveResourcesStrings.Localizable.buttonSettingsLockApp)
+            .containing(.staticText, identifier: KDriveResourcesStrings.buttonSettingsLockApp)
             .switches.firstMatch.tap()
 
         unlockApp()
     }
 
     func disableAppLock() {
-        app.buttons[KDriveResourcesStrings.Localizable.buttonMenu].firstMatch.tap()
-        app.staticTexts[KDriveResourcesStrings.Localizable.settingsTitle].firstMatch.tap()
+        app.buttons[KDriveResourcesStrings.buttonMenu].firstMatch.tap()
+        app.staticTexts[KDriveResourcesStrings.settingsTitle].firstMatch.tap()
 
         let cellsQuery = app.cells
-        cellsQuery.containing(.staticText, identifier: KDriveResourcesStrings.Localizable.securityTitle)
+        cellsQuery.containing(.staticText, identifier: KDriveResourcesStrings.securityTitle)
             .firstMatch
             .tap()
 
-        let enabled = cellsQuery.containing(.staticText, identifier: KDriveResourcesStrings.Localizable.allActivated).firstMatch
+        let enabled = cellsQuery.containing(.staticText, identifier: KDriveResourcesStrings.allActivated).firstMatch
 
         if enabled.waitForExistence(timeout: 10) {
             enabled.tap()
@@ -1122,7 +1122,7 @@ class AppUITest: XCTestCase {
         }
 
         app.cells
-            .containing(.staticText, identifier: KDriveResourcesStrings.Localizable.buttonSettingsLockApp)
+            .containing(.staticText, identifier: KDriveResourcesStrings.buttonSettingsLockApp)
             .switches.firstMatch.tap()
 
         unlockApp()
@@ -1140,7 +1140,7 @@ class AppUITest: XCTestCase {
     }
 
     func dismissBottomSheet() {
-        let laterButton = app.buttons[KDriveResourcesStrings.Localizable.buttonLater].firstMatch
+        let laterButton = app.buttons[KDriveResourcesStrings.buttonLater].firstMatch
         if laterButton.waitForExistence(timeout: 5) {
             laterButton.tap()
         }

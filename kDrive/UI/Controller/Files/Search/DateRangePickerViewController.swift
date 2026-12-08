@@ -73,7 +73,7 @@ class DateRangePickerViewController: UIViewController {
 
     private lazy var saveButton: IKLargeButton = {
         let button = IKLargeButton(frame: CGRect(x: 0, y: 0, width: 100, height: 50))
-        button.setTitle(KDriveResourcesStrings.Localizable.buttonValid, for: .normal)
+        button.setTitle(KDriveResourcesStrings.buttonValid, for: .normal)
         button.addTarget(self, action: #selector(saveButtonPressed), for: .touchUpInside)
         return button
     }()
@@ -81,7 +81,7 @@ class DateRangePickerViewController: UIViewController {
     private lazy var clearButton: IKLargeButton = {
         let button = IKLargeButton(frame: CGRect(x: 0, y: 0, width: 100, height: 50))
         button.style = .secondaryButton
-        button.setTitle(KDriveResourcesStrings.Localizable.buttonClear, for: .normal)
+        button.setTitle(KDriveResourcesStrings.buttonClear, for: .normal)
         button.addTarget(self, action: #selector(clearButtonPressed), for: .touchUpInside)
         return button
     }()
@@ -200,7 +200,7 @@ class DateRangePickerViewController: UIViewController {
                 headerLabel.text = dateIntervalFormatter.string(from: interval)
             }
         case .none:
-            headerLabel.text = KDriveResourcesStrings.Localizable.searchFiltersSelectDate
+            headerLabel.text = KDriveResourcesStrings.searchFiltersSelectDate
         }
     }
 

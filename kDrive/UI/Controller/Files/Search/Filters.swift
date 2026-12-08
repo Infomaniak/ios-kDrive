@@ -34,9 +34,9 @@ enum DateOption: Filterable, Selectable, Equatable {
     var localizedName: String {
         switch self {
         case .today:
-            return KDriveResourcesStrings.Localizable.allToday
+            return KDriveResourcesStrings.allToday
         case .yesterday:
-            return KDriveResourcesStrings.Localizable.allYesterday
+            return KDriveResourcesStrings.allYesterday
         case .last7days, .custom:
             let dateIntervalFormatter = DateIntervalFormatter()
             dateIntervalFormatter.dateStyle = .medium
@@ -52,13 +52,13 @@ enum DateOption: Filterable, Selectable, Equatable {
     var title: String {
         switch self {
         case .today:
-            return KDriveResourcesStrings.Localizable.allToday
+            return KDriveResourcesStrings.allToday
         case .yesterday:
-            return KDriveResourcesStrings.Localizable.allYesterday
+            return KDriveResourcesStrings.allYesterday
         case .last7days:
-            return KDriveResourcesStrings.Localizable.allLast7Days
+            return KDriveResourcesStrings.allLast7Days
         case .custom:
-            return KDriveResourcesStrings.Localizable.allDateCustom
+            return KDriveResourcesStrings.allDateCustom
         }
     }
 

@@ -94,8 +94,8 @@ class ShareAndRightsViewController: UIViewController {
 
     private func setTitle() {
         guard file != nil else { return }
-        title = file.isDirectory ? KDriveResourcesStrings.Localizable
-            .fileShareDetailsFolderTitle(file.name) : KDriveResourcesStrings.Localizable.fileShareDetailsFileTitle(file.name)
+        title = file.isDirectory ? KDriveResourcesStrings
+            .fileShareDetailsFolderTitle(file.name) : KDriveResourcesStrings.fileShareDetailsFileTitle(file.name)
     }
 
     private func updateShareList() {
@@ -257,7 +257,7 @@ extension ShareAndRightsViewController: UITableViewDelegate, UITableViewDataSour
             return nil
         case .access:
             return NewFolderSectionHeaderView
-                .instantiate(title: KDriveResourcesStrings.Localizable.fileShareDetailsUsersAccesTitle)
+                .instantiate(title: KDriveResourcesStrings.fileShareDetailsUsersAccesTitle)
         }
     }
 

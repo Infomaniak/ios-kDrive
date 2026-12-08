@@ -39,7 +39,7 @@ class UploadFolderTableViewCell: InsetTableViewCell {
         if folder.isRoot {
             iconImageView.image = KDriveResourcesAsset.drive.image
             iconImageView.tintColor = UIColor(hex: drive.preferences.color)
-            folderLabel.text = KDriveResourcesStrings.Localizable.allRootName(drive.name)
+            folderLabel.text = KDriveResourcesStrings.allRootName(drive.name)
             subtitleLabel.isHidden = true
         } else {
             iconImageView.image = KDriveResourcesAsset.folderFilled.image

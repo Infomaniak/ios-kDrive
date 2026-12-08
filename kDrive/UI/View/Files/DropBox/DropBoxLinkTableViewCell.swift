@@ -37,7 +37,7 @@ class DropBoxLinkTableViewCell: InsetTableViewCell {
         copyTextField.textColor = KDriveResourcesAsset.titleColor.color
         copyButton.tintColor = KDriveResourcesAsset.iconColor.color
         copyButton.setImage(KDriveResourcesAsset.exportIos.image, for: .normal)
-        copyButton.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonShare
+        copyButton.accessibilityLabel = KDriveResourcesStrings.buttonShare
     }
 
     @IBAction func copyButtonPressed(_ sender: UIButton) {

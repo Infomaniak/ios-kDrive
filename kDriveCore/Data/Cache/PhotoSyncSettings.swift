@@ -28,11 +28,11 @@ public enum PhotoSyncMode: Int, PersistableEnum {
     public var title: String {
         switch self {
         case .new:
-            return KDriveResourcesStrings.Localizable.syncSettingsSaveDateNowValue
+            return KDriveResourcesStrings.syncSettingsSaveDateNowValue
         case .all:
-            return KDriveResourcesStrings.Localizable.syncSettingsSaveDateAllPictureValue
+            return KDriveResourcesStrings.syncSettingsSaveDateAllPictureValue
         case .fromDate:
-            return KDriveResourcesStrings.Localizable.syncSettingsSaveDateFromDateValue
+            return KDriveResourcesStrings.syncSettingsSaveDateFromDateValue
         }
     }
 }

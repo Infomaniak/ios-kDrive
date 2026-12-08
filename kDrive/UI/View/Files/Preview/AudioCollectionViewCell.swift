@@ -190,7 +190,7 @@ final class AudioCollectionViewCell: PreviewCollectionViewCell {
             .onPlaybackError
             .receive(on: DispatchQueue.main)
             .sink { _ in
-                UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.previewLoadError)
+                UIConstants.showSnackBar(message: KDriveResourcesStrings.previewLoadError)
             }
             .store(in: &cancellables)
 

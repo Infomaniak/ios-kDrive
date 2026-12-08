@@ -27,13 +27,13 @@ class AccessFileFloatingPanelViewController: InformationFloatingPanelViewControl
         imageView.image = KDriveResourcesAsset.stop.image
         imageViewHeightConstraint.constant = 70
         animationView.isHidden = true
-        titleLabel.text = KDriveResourcesStrings.Localizable.accessDeniedTitle
-        descriptionLabel.text = KDriveResourcesStrings.Localizable.accessDeniedDescriptionIsAdmin
+        titleLabel.text = KDriveResourcesStrings.accessDeniedTitle
+        descriptionLabel.text = KDriveResourcesStrings.accessDeniedDescriptionIsAdmin
         additionalInformationLabel.isHidden = true
         copyStackView.isHidden = true
         leftButton.isHidden = false
-        leftButton.setTitle(KDriveResourcesStrings.Localizable.buttonBack, for: .normal)
-        rightButton.setTitle(KDriveResourcesStrings.Localizable.buttonConfirmNotify, for: .normal)
+        leftButton.setTitle(KDriveResourcesStrings.buttonBack, for: .normal)
+        rightButton.setTitle(KDriveResourcesStrings.buttonConfirmNotify, for: .normal)
         rightButton.backgroundColor = KDriveResourcesAsset.binColor.color
     }
 

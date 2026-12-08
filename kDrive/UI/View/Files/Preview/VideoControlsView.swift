@@ -107,10 +107,10 @@ final class VideoControlsView: UIView {
         }
         addSubview(backgroundView)
 
-        playPauseButton.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonPlayerPlayPause
+        playPauseButton.accessibilityLabel = KDriveResourcesStrings.buttonPlayerPlayPause
         playPauseButton.addTarget(self, action: #selector(playPausePressed), for: .touchUpInside)
 
-        subtitlesButton.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonPlayerSubtitles
+        subtitlesButton.accessibilityLabel = KDriveResourcesStrings.buttonPlayerSubtitles
 
         for label in [elapsedTimeLabel, remainingTimeLabel] {
             label.font = MediaPlaybackStyle.timeLabelFont

@@ -103,41 +103,41 @@ public enum ConvertedType: String, CaseIterable, Sendable {
     public var title: String {
         switch self {
         case .file:
-            return KDriveResourcesStrings.Localizable.filterFiles
+            return KDriveResourcesStrings.filterFiles
         case .archive:
-            return KDriveResourcesStrings.Localizable.filterArchives
+            return KDriveResourcesStrings.filterArchives
         case .audio:
-            return KDriveResourcesStrings.Localizable.filterSounds
+            return KDriveResourcesStrings.filterSounds
         case .code:
-            return KDriveResourcesStrings.Localizable.filterCode
+            return KDriveResourcesStrings.filterCode
         case .email:
-            return KDriveResourcesStrings.Localizable.filterEmails
+            return KDriveResourcesStrings.filterEmails
         case .folder:
-            return KDriveResourcesStrings.Localizable.filterFolders
+            return KDriveResourcesStrings.filterFolders
         case .font:
-            return KDriveResourcesStrings.Localizable.filterFont
+            return KDriveResourcesStrings.filterFont
         case .image:
-            return KDriveResourcesStrings.Localizable.filterImages
+            return KDriveResourcesStrings.filterImages
         case .model:
-            return KDriveResourcesStrings.Localizable.filter3DModels
+            return KDriveResourcesStrings.filter3DModels
         case .pdf:
-            return KDriveResourcesStrings.Localizable.filterPDF
+            return KDriveResourcesStrings.filterPDF
         case .presentation:
-            return KDriveResourcesStrings.Localizable.filterOfficePresentations
+            return KDriveResourcesStrings.filterOfficePresentations
         case .spreadsheet:
-            return KDriveResourcesStrings.Localizable.filterOfficeGrids
+            return KDriveResourcesStrings.filterOfficeGrids
         case .text:
-            return KDriveResourcesStrings.Localizable.filterOfficeTexts
+            return KDriveResourcesStrings.filterOfficeTexts
         case .unknown, .url:
             return ""
         case .form:
-            return KDriveResourcesStrings.Localizable.allOfficeForm
+            return KDriveResourcesStrings.allOfficeForm
         case .video:
-            return KDriveResourcesStrings.Localizable.filterVideos
+            return KDriveResourcesStrings.filterVideos
         case .diagram:
-            return KDriveResourcesStrings.Localizable.filterDiagram
+            return KDriveResourcesStrings.filterDiagram
         case .searchExtension:
-            return KDriveResourcesStrings.Localizable.searchForAnExtension
+            return KDriveResourcesStrings.searchForAnExtension
         }
     }
 
@@ -266,63 +266,63 @@ public enum SortType: String {
             return SortTypeValue(
                 apiValue: "name",
                 order: "asc",
-                translation: KDriveResourcesStrings.Localizable.sortNameAZ,
+                translation: KDriveResourcesStrings.sortNameAZ,
                 realmKeyPath: \.sortedName
             )
         case .nameZA:
             return SortTypeValue(
                 apiValue: "name",
                 order: "desc",
-                translation: KDriveResourcesStrings.Localizable.sortNameZA,
+                translation: KDriveResourcesStrings.sortNameZA,
                 realmKeyPath: \.sortedName
             )
         case .older:
             return SortTypeValue(
                 apiValue: "last_modified_at",
                 order: "asc",
-                translation: KDriveResourcesStrings.Localizable.sortOlder,
+                translation: KDriveResourcesStrings.sortOlder,
                 realmKeyPath: \.lastModifiedAt
             )
         case .newer:
             return SortTypeValue(
                 apiValue: "last_modified_at",
                 order: "desc",
-                translation: KDriveResourcesStrings.Localizable.sortRecent,
+                translation: KDriveResourcesStrings.sortRecent,
                 realmKeyPath: \.lastModifiedAt
             )
         case .biggest:
             return SortTypeValue(
                 apiValue: "size",
                 order: "desc",
-                translation: KDriveResourcesStrings.Localizable.sortBigger,
+                translation: KDriveResourcesStrings.sortBigger,
                 realmKeyPath: \.size
             )
         case .smallest:
             return SortTypeValue(
                 apiValue: "size",
                 order: "asc",
-                translation: KDriveResourcesStrings.Localizable.sortSmaller,
+                translation: KDriveResourcesStrings.sortSmaller,
                 realmKeyPath: \.size
             )
         case .ext:
             return SortTypeValue(
                 apiValue: "files",
                 order: "asc",
-                translation: KDriveResourcesStrings.Localizable.sortExtension,
+                translation: KDriveResourcesStrings.sortExtension,
                 realmKeyPath: \.name
             )
         case .olderDelete:
             return SortTypeValue(
                 apiValue: "deleted_at",
                 order: "asc",
-                translation: KDriveResourcesStrings.Localizable.sortOlder,
+                translation: KDriveResourcesStrings.sortOlder,
                 realmKeyPath: \.deletedAt
             )
         case .newerDelete:
             return SortTypeValue(
                 apiValue: "deleted_at",
                 order: "desc",
-                translation: KDriveResourcesStrings.Localizable.sortRecent,
+                translation: KDriveResourcesStrings.sortRecent,
                 realmKeyPath: \.deletedAt
             )
         case .type:
@@ -331,7 +331,7 @@ public enum SortType: String {
             return SortTypeValue(
                 apiValue: "relevance",
                 order: "asc",
-                translation: KDriveResourcesStrings.Localizable.sortMostRelevant,
+                translation: KDriveResourcesStrings.sortMostRelevant,
                 realmKeyPath: \.sortedName
             )
         }

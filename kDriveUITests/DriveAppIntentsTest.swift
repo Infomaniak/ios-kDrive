@@ -164,7 +164,7 @@ extension AppUITest {
             "SystemSearchInAppIntent should open in-app search"
         )
 
-        navigationBars[KDriveResourcesStrings.Localizable.searchTitle].buttons[KDriveResourcesStrings.Localizable.buttonClose]
+        navigationBars[KDriveResourcesStrings.searchTitle].buttons[KDriveResourcesStrings.buttonClose]
             .tap()
     }
 }

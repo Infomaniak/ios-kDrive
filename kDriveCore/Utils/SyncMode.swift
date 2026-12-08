@@ -27,9 +27,9 @@ public enum SyncMode: String, CaseIterable, PersistableEnum {
     public var title: String {
         switch self {
         case .onlyWifi:
-            return KDriveResourcesStrings.Localizable.syncOnlyWifiTitle
+            return KDriveResourcesStrings.syncOnlyWifiTitle
         case .wifiAndMobileData:
-            return KDriveResourcesStrings.Localizable.syncWifiAndMobileDataTitle
+            return KDriveResourcesStrings.syncWifiAndMobileDataTitle
         }
     }
 
@@ -37,11 +37,11 @@ public enum SyncMode: String, CaseIterable, PersistableEnum {
         switch self {
         case .onlyWifi:
             if offlineSync {
-                return KDriveResourcesStrings.Localizable.syncOnlyWifiDescription
+                return KDriveResourcesStrings.syncOnlyWifiDescription
             }
-            return KDriveResourcesStrings.Localizable.syncPhotosOnlyWifiDescription
+            return KDriveResourcesStrings.syncPhotosOnlyWifiDescription
         case .wifiAndMobileData:
-            return KDriveResourcesStrings.Localizable.syncWifiAndMobileDataDescription
+            return KDriveResourcesStrings.syncWifiAndMobileDataDescription
         }
     }
 }

@@ -69,8 +69,8 @@ final class UploadQueueViewController: UIViewController {
         tableView.register(cellView: UploadTableViewCell.self)
         tableView.register(cellView: ErrorUploadTableViewCell.self)
 
-        retryButton.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonRetry
-        cancelButton.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonCancel
+        retryButton.accessibilityLabel = KDriveResourcesStrings.buttonRetry
+        cancelButton.accessibilityLabel = KDriveResourcesStrings.buttonCancel
 
         setUpFileObserver()
         setupSyncSettingsObservation()

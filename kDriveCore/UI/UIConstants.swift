@@ -132,7 +132,7 @@ public extension UIConstants {
         return UIConstants.showSnackBar(
             message: message,
             duration: duration,
-            action: .init(title: KDriveResourcesStrings.Localizable.buttonCancel) {
+            action: .init(title: KDriveResourcesStrings.buttonCancel) {
                 Task {
                     do {
                         try await driveFileManager.undoAction(cancelId: cancelableResponse.id)
@@ -226,11 +226,11 @@ public extension UIConstants {
 
         let title: String
         if file.isDropbox {
-            title = KDriveResourcesStrings.Localizable.buttonShareDropboxLink
+            title = KDriveResourcesStrings.buttonShareDropboxLink
         } else if file.sharelink == nil {
-            title = KDriveResourcesStrings.Localizable.buttonSharePrivateLink
+            title = KDriveResourcesStrings.buttonSharePrivateLink
         } else {
-            title = KDriveResourcesStrings.Localizable.buttonSharePublicLink
+            title = KDriveResourcesStrings.buttonSharePublicLink
         }
 
         metadata.title = title

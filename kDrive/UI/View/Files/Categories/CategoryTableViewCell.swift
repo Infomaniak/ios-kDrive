@@ -42,7 +42,7 @@ class CategoryTableViewCell: InsetTableViewCell {
         moreButton.setImage(KDriveResourcesAsset.menu.image, for: .normal)
         borderView.backgroundColor = KDriveResourcesAsset.backgroundColor.color
 
-        moreButton.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonMenu
+        moreButton.accessibilityLabel = KDriveResourcesStrings.buttonMenu
         borderView.isHidden = true
         circleImageView.layer.cornerRadius = circleImageView.frame.height / 2
         circleImageView.clipsToBounds = true
@@ -81,7 +81,7 @@ class CategoryTableViewCell: InsetTableViewCell {
         circleImageView.image = KDriveResourcesAsset.add.image
         label.style = .body1
         label.attributedText = NSMutableAttributedString(
-            string: KDriveResourcesStrings.Localizable.manageCategoriesCreateTitle(name),
+            string: KDriveResourcesStrings.manageCategoriesCreateTitle(name),
             boldText: name
         )
         moreButton.isHidden = true

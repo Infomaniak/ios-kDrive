@@ -38,8 +38,8 @@ class FileInformationLocationTableViewCell: UITableViewCell {
         locationLabel.textColor = KDriveResourcesAsset.primaryTextColor.color
         locationButton.tintColor = KDriveResourcesAsset.iconColor.color
         locationButton.setImage(KDriveResourcesAsset.view.image, for: .normal)
-        locationButton.accessibilityLabel = KDriveResourcesStrings.Localizable.allPathTitle
-        locationButton.accessibilityIdentifier = KDriveResourcesStrings.Localizable.allPathTitle
+        locationButton.accessibilityLabel = KDriveResourcesStrings.allPathTitle
+        locationButton.accessibilityIdentifier = KDriveResourcesStrings.allPathTitle
     }
 
     @IBAction func locationButtonTapped(_ sender: Any) {

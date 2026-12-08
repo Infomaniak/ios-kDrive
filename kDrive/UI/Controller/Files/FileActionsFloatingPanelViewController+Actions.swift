@@ -284,14 +284,14 @@ extension FileActionsFloatingPanelViewController {
                 let isFavored = try await FileActionsHelper.favorite(files: [frozenFile], driveFileManager: driveFileManager)
                 if isFavored {
                     UIConstants
-                        .showSnackBar(message: KDriveResourcesStrings.Localizable.fileListAddFavoritesConfirmationSnackbar(1))
+                        .showSnackBar(message: KDriveResourcesStrings.fileListAddFavoritesConfirmationSnackbar(1))
                 } else {
                     UIConstants
-                        .showSnackBar(message: KDriveResourcesStrings.Localizable
+                        .showSnackBar(message: KDriveResourcesStrings
                             .fileListRemoveFavoritesConfirmationSnackbar(1))
                 }
             } catch {
-                UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.errorAddFavorite)
+                UIConstants.showSnackBar(message: KDriveResourcesStrings.errorAddFavorite)
             }
         }
     }
@@ -300,7 +300,7 @@ extension FileActionsFloatingPanelViewController {
         let isEnterprise = driveFileManager.drive.pack.drivePackId == .kSuiteEntreprise
         let quotaExceeded = driveFileManager.drive.dropboxQuotaExceeded
         guard !(isEnterprise && quotaExceeded) else {
-            UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.errorDropboxLimitExceeded)
+            UIConstants.showSnackBar(message: KDriveResourcesStrings.errorDropboxLimitExceeded)
             return
         }
 
@@ -361,7 +361,7 @@ extension FileActionsFloatingPanelViewController {
         ) { isSuccess in
             if isSuccess {
                 UIConstants
-                    .showSnackBar(message: KDriveResourcesStrings.Localizable.fileListColorFolderConfirmationSnackbar(1))
+                    .showSnackBar(message: KDriveResourcesStrings.fileListColorFolderConfirmationSnackbar(1))
             }
         }
     }
@@ -392,10 +392,10 @@ extension FileActionsFloatingPanelViewController {
         } else if let operation = downloadQueue.operation(for: frozenFile.id) {
             // Download is already scheduled, ask to cancel
             let alert = AlertTextViewController(
-                title: KDriveResourcesStrings.Localizable.cancelDownloadTitle,
-                message: KDriveResourcesStrings.Localizable.cancelDownloadDescription,
-                action: KDriveResourcesStrings.Localizable.buttonYes,
-                cancelString: KDriveResourcesStrings.Localizable.buttonNo
+                title: KDriveResourcesStrings.cancelDownloadTitle,
+                message: KDriveResourcesStrings.cancelDownloadDescription,
+                action: KDriveResourcesStrings.buttonYes,
+                cancelString: KDriveResourcesStrings.buttonNo
             ) {
                 operation.cancel()
             }
@@ -453,7 +453,7 @@ extension FileActionsFloatingPanelViewController {
                         self.dismiss(animated: true)
                     }
                     UIConstants
-                        .showSnackBar(message: KDriveResourcesStrings.Localizable.fileListDuplicationConfirmationSnackbar(1))
+                        .showSnackBar(message: KDriveResourcesStrings.fileListDuplicationConfirmationSnackbar(1))
                 } catch {
                     UIConstants.showSnackBarIfNeeded(error: error)
                 }
@@ -467,11 +467,11 @@ extension FileActionsFloatingPanelViewController {
             UIConstants.showSnackBarIfNeeded(error: DriveError.unknownError)
             return
         }
-        let placeholder = frozenFile.isDirectory ? KDriveResourcesStrings.Localizable.hintInputDirName : KDriveResourcesStrings
-            .Localizable.hintInputFileName
-        let alert = AlertFieldViewController(title: KDriveResourcesStrings.Localizable.buttonRename,
+        let placeholder = frozenFile.isDirectory ? KDriveResourcesStrings.hintInputDirName : KDriveResourcesStrings
+            .hintInputFileName
+        let alert = AlertFieldViewController(title: KDriveResourcesStrings.buttonRename,
                                              placeholder: placeholder, text: frozenFile.name,
-                                             action: KDriveResourcesStrings.Localizable.buttonSave,
+                                             action: KDriveResourcesStrings.buttonSave,
                                              loading: true) { [
             proxyFile = frozenFile.proxify(),
             filename = frozenFile.name
@@ -497,12 +497,12 @@ extension FileActionsFloatingPanelViewController {
             return
         }
         let attrString = NSMutableAttributedString(
-            string: KDriveResourcesStrings.Localizable.modalMoveTrashDescription(frozenFile.name),
+            string: KDriveResourcesStrings.modalMoveTrashDescription(frozenFile.name),
             boldText: frozenFile.name
         )
-        let alert = AlertTextViewController(title: KDriveResourcesStrings.Localizable.modalMoveTrashTitle,
+        let alert = AlertTextViewController(title: KDriveResourcesStrings.modalMoveTrashTitle,
                                             message: attrString,
-                                            action: KDriveResourcesStrings.Localizable.buttonMove,
+                                            action: KDriveResourcesStrings.buttonMove,
                                             destructive: true,
                                             loading: true) { [
             proxyFile = frozenFile.proxify(),
@@ -524,8 +524,8 @@ extension FileActionsFloatingPanelViewController {
                 }
                 // Show snackbar
                 UIConstants.showCancelableSnackBar(
-                    message: KDriveResourcesStrings.Localizable.snackbarMoveTrashConfirmation(filename),
-                    cancelSuccessMessage: KDriveResourcesStrings.Localizable.allTrashActionCancelled,
+                    message: KDriveResourcesStrings.snackbarMoveTrashConfirmation(filename),
+                    cancelSuccessMessage: KDriveResourcesStrings.allTrashActionCancelled,
                     cancelableResponse: response,
                     parentFile: proxyParent,
                     driveFileManager: self.driveFileManager
@@ -543,16 +543,16 @@ extension FileActionsFloatingPanelViewController {
             return
         }
         let attrString = NSMutableAttributedString(
-            string: KDriveResourcesStrings.Localizable.modalLeaveShareDescription(frozenFile.name),
+            string: KDriveResourcesStrings.modalLeaveShareDescription(frozenFile.name),
             boldText: frozenFile.name
         )
-        let alert = AlertTextViewController(title: KDriveResourcesStrings.Localizable.modalLeaveShareTitle,
+        let alert = AlertTextViewController(title: KDriveResourcesStrings.modalLeaveShareTitle,
                                             message: attrString,
-                                            action: KDriveResourcesStrings.Localizable.buttonLeaveShare,
+                                            action: KDriveResourcesStrings.buttonLeaveShare,
                                             loading: true) { [proxyFile = frozenFile.proxify()] in
             do {
                 _ = try await self.driveFileManager.delete(file: proxyFile)
-                UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.snackbarLeaveShareConfirmation)
+                UIConstants.showSnackBar(message: KDriveResourcesStrings.snackbarLeaveShareConfirmation)
                 self.presentingParent?.navigationController?.popViewController(animated: true)
                 self.dismiss(animated: true)
             } catch {

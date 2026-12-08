@@ -708,9 +708,9 @@ public struct AppRouter: AppNavigable {
         }
 
         Task { @MainActor in
-            let alert = AlertTextViewController(title: KDriveResourcesStrings.Localizable.modalDeletePhotosTitle,
-                                                message: KDriveResourcesStrings.Localizable.modalDeletePhotosDescription,
-                                                action: KDriveResourcesStrings.Localizable.buttonDelete,
+            let alert = AlertTextViewController(title: KDriveResourcesStrings.modalDeletePhotosTitle,
+                                                message: KDriveResourcesStrings.modalDeletePhotosDescription,
+                                                action: KDriveResourcesStrings.buttonDelete,
                                                 destructive: true,
                                                 loading: false) {
                 Task {
@@ -793,7 +793,7 @@ public struct AppRouter: AppNavigable {
 
     @MainActor private func openUserReport() {
         matomo.track(eventWithCategory: .appReview, name: "dislike")
-        guard let url = URL(string: KDriveResourcesStrings.Localizable.urlUserReportiOS),
+        guard let url = URL(string: KDriveResourcesStrings.urlUserReportiOS),
               let presentingViewController = window?.rootViewController else {
             return
         }
@@ -1163,7 +1163,7 @@ public struct AppRouter: AppNavigable {
         viewController: UIViewController
     ) {
         guard ReachabilityListener.instance.currentStatus != .offline else {
-            UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.allNoNetwork)
+            UIConstants.showSnackBar(message: KDriveResourcesStrings.allNoNetwork)
             return
         }
         OnlyOfficeViewController.open(driveFileManager: driveFileManager,
