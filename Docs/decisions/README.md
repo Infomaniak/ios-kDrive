@@ -25,3 +25,4 @@ Run `python3 scripts/validate_adrs.py` from the repository root before opening a
 * [ADR-0008: Prefer actor isolation for shared mutable state](0008-prefer-actor-isolation-for-shared-mutable-state.md)
 * [ADR-0009: Route background Realm writes through RealmAccessor](0009-route-background-realm-writes-through-realm-accessor.md)
 * [ADR-0010: Centralize Drive API operations in kDriveCore](0010-centralize-drive-api-operations-in-kdrive-core.md)
+* [ADR-0011: Ship shared resources only in kDriveResources](0011-ship-shared-resources-only-in-kdrive-resources.md)
