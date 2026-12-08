@@ -10,6 +10,8 @@ Report only concrete, reachable security issues. Trace attacker-controlled data 
 
 ## Trust Model
 
+See [ADR-0006: Preserve the trust level of shared content](../../Docs/decisions/0006-preserve-the-trust-level-of-shared-content.md) for the rationale behind these rules.
+
 - The application's private sandbox is trusted.
 - Infomaniak APIs and authenticated transport are trusted infrastructure.
 - Content keeps the trust level of its origin even when an Infomaniak API delivers it.
