@@ -199,7 +199,7 @@ final class SelectFolderViewController: FileListViewController {
         if sender.type == .cancel {
             dismiss(animated: true)
         } else if sender.type == .addFolder {
-            matomo.track(eventWithCategory: .newElement, name: "newFolderOnTheFly")
+            matomo.track(eventWithCategory: .newElement, name: "createFolderOnTheFly")
             let newFolderViewController = NewFolderTypeTableViewController.instantiateInNavigationController(
                 parentDirectory: viewModel.currentDirectory,
                 driveFileManager: viewModel.driveFileManager

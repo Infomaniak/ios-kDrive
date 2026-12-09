@@ -31,6 +31,7 @@ final class MultipleSelectionFloatingPanelViewController: UICollectionViewContro
     let driveFileManager: DriveFileManager
     var files: [File]
     let allItemsSelected: Bool
+    let selectedItemsCount: Int
     let forceMoveDistinctFiles: Bool
     let exceptFileIds: [Int]?
     let currentDirectory: File
@@ -51,6 +52,15 @@ final class MultipleSelectionFloatingPanelViewController: UICollectionViewContro
 
     weak var presentingParent: UIViewController?
     private var selfSizingSheetHelper: SelfSizingSheetHelper?
+
+    var matomoCategory: MatomoUtils.EventCategory {
+        if presentingParent is PhotoListViewController {
+            return .picturesFileAction
+        } else if driveFileManager.isPublicShare {
+            return .publicShareAction
+        }
+        return .fileListFileAction
+    }
 
     var sharedWithMe: Bool {
         return currentDirectory.visibility == .isInSharedSpace || currentDirectory.visibility == .isSharedSpace
@@ -81,6 +91,7 @@ final class MultipleSelectionFloatingPanelViewController: UICollectionViewContro
         currentDirectory: File,
         files: [File],
         allItemsSelected: Bool,
+        selectedItemsCount: Int? = nil,
         forceMoveDistinctFiles: Bool,
         exceptFileIds: [Int]?,
         reloadAction: (() -> Void)?,
@@ -90,6 +101,7 @@ final class MultipleSelectionFloatingPanelViewController: UICollectionViewContro
         self.currentDirectory = currentDirectory
         self.files = files
         self.allItemsSelected = allItemsSelected
+        self.selectedItemsCount = selectedItemsCount ?? files.count
         self.forceMoveDistinctFiles = forceMoveDistinctFiles
         self.exceptFileIds = exceptFileIds
         self.reloadAction = reloadAction
@@ -322,15 +334,8 @@ final class MultipleSelectionFloatingPanelViewController: UICollectionViewContro
         let action = actions[indexPath.item]
         handleAction(action, at: indexPath)
 
-        let eventCategory: MatomoUtils.EventCategory
-        if presentingParent is PhotoListViewController {
-            eventCategory = .picturesFileAction
-        } else if driveFileManager.isPublicShare {
-            eventCategory = .publicShareAction
-        } else {
-            eventCategory = .fileListFileAction
-        }
-
-        trackBuklAction(action: action, files: files, category: eventCategory)
+        // The folder color is tracked once a color is picked, like on Android
+        guard action != .folderColor else { return }
+        trackBulkAction(action: action, files: files, category: matomoCategory)
     }
 }

@@ -22,23 +22,21 @@ import kDriveCore
 
 extension MultipleSelectionFloatingPanelViewController {
     #if !ISEXTENSION
-    func trackBuklAction(action: FloatingPanelAction, files: [File], category: MatomoUtils.EventCategory) {
+    func trackBulkAction(action: FloatingPanelAction, files: [File], category: MatomoUtils.EventCategory) {
         @InjectService var matomo: MatomoUtils
-        let numberOfFiles = files.count
+        let numberOfFiles = allItemsSelected ? selectedItemsCount : files.count
         switch action {
         // Quick Actions
         case .duplicate:
-            matomo.trackBulkEvent(eventWithCategory: category, name: "Copy", numberOfItems: numberOfFiles)
+            matomo.trackBulk(.copy, category: category, numberOfItems: numberOfFiles)
         case .download:
-            matomo.trackBulkEvent(eventWithCategory: category, name: "Download", numberOfItems: numberOfFiles)
+            matomo.trackBulk(.download, category: category, numberOfItems: numberOfFiles)
         case .favorite:
-            matomo.trackBulkEvent(eventWithCategory: category, name: "Add_favorite", numberOfItems: numberOfFiles)
+            matomo.trackBulk(.addFavorite, category: category, numberOfItems: numberOfFiles)
         case .offline:
-            matomo.trackBulkEvent(eventWithCategory: category, name: "Set_offline", numberOfItems: numberOfFiles)
-        case .delete:
-            matomo.trackBulkEvent(eventWithCategory: category, name: "Trash", numberOfItems: numberOfFiles)
+            matomo.trackBulk(.setOffline, category: category, numberOfItems: numberOfFiles)
         case .folderColor:
-            matomo.trackBulkEvent(eventWithCategory: category, name: "Color_folder", numberOfItems: numberOfFiles)
+            matomo.trackBulk(.colorFolder, category: category, numberOfItems: numberOfFiles)
         default:
             break
         }
