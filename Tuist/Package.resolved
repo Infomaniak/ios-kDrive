@@ -1,5 +1,5 @@
 {
-  "originHash" : "363c45b76bdd01bfe55ba65f458f281491b68075e37679eacae0c0828f9fc6f2",
+  "originHash" : "51ad072ca80a20126d9aae23d5b7c54096fa7fe50575ceadf6ce73e8c4b179ee",
   "pins" : [
     {
       "identity" : "alamofire",
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ProxymanApp/atlantis",
       "state" : {
-        "revision" : "cc059013de8778072b4fea6453b45e964e4202fe",
-        "version" : "2.0.0"
+        "revision" : "f026ca52208a1ec25b7c7932223d68b91af7a5cc",
+        "version" : "2.0.1"
       }
     },
     {
@@ -87,8 +87,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Infomaniak/ios-core-ui",
       "state" : {
-        "branch" : "copilot/shared-logout-alert",
-        "revision" : "d6513878d629e99de5271070ab12fb0aa5e2348d"
+        "revision" : "e10a67825722156f6453e67859f572dfe7bac445",
+        "version" : "30.2.0"
       }
     },
     {
