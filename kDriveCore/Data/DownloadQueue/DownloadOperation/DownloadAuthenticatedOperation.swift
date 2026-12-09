@@ -59,7 +59,7 @@ public class DownloadAuthenticatedOperation: DownloadOperation, DownloadFileOper
         urlSession: FileDownloadSession,
         itemIdentifier: NSFileProviderItemIdentifier? = nil
     ) {
-        self.file = File(value: file)
+        self.file = file.freezeIfNeeded()
         self.driveFileManager = driveFileManager
         self.urlSession = urlSession
         self.itemIdentifier = itemIdentifier

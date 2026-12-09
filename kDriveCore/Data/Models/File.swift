@@ -236,108 +236,6 @@ public struct PublicShareProxy: Equatable {
     }
 }
 
-public enum SortType: String {
-    case nameAZ
-    case nameZA
-    case older
-    case newer
-    case biggest
-    case smallest
-    case ext
-    case olderDelete
-    case newerDelete
-    case type
-    case relevance
-
-    public struct SortTypeValue {
-        public let apiValue: String
-        public let order: String
-        public let translation: String
-        public let realmKeyPath: PartialKeyPath<File>
-
-        public var sortDescriptor: RealmSwift.SortDescriptor {
-            return SortDescriptor(keyPath: realmKeyPath, ascending: order == "asc")
-        }
-    }
-
-    public var value: SortTypeValue {
-        switch self {
-        case .nameAZ:
-            return SortTypeValue(
-                apiValue: "name",
-                order: "asc",
-                translation: KDriveResourcesStrings.Localizable.sortNameAZ,
-                realmKeyPath: \.sortedName
-            )
-        case .nameZA:
-            return SortTypeValue(
-                apiValue: "name",
-                order: "desc",
-                translation: KDriveResourcesStrings.Localizable.sortNameZA,
-                realmKeyPath: \.sortedName
-            )
-        case .older:
-            return SortTypeValue(
-                apiValue: "last_modified_at",
-                order: "asc",
-                translation: KDriveResourcesStrings.Localizable.sortOlder,
-                realmKeyPath: \.lastModifiedAt
-            )
-        case .newer:
-            return SortTypeValue(
-                apiValue: "last_modified_at",
-                order: "desc",
-                translation: KDriveResourcesStrings.Localizable.sortRecent,
-                realmKeyPath: \.lastModifiedAt
-            )
-        case .biggest:
-            return SortTypeValue(
-                apiValue: "size",
-                order: "desc",
-                translation: KDriveResourcesStrings.Localizable.sortBigger,
-                realmKeyPath: \.size
-            )
-        case .smallest:
-            return SortTypeValue(
-                apiValue: "size",
-                order: "asc",
-                translation: KDriveResourcesStrings.Localizable.sortSmaller,
-                realmKeyPath: \.size
-            )
-        case .ext:
-            return SortTypeValue(
-                apiValue: "files",
-                order: "asc",
-                translation: KDriveResourcesStrings.Localizable.sortExtension,
-                realmKeyPath: \.name
-            )
-        case .olderDelete:
-            return SortTypeValue(
-                apiValue: "deleted_at",
-                order: "asc",
-                translation: KDriveResourcesStrings.Localizable.sortOlder,
-                realmKeyPath: \.deletedAt
-            )
-        case .newerDelete:
-            return SortTypeValue(
-                apiValue: "deleted_at",
-                order: "desc",
-                translation: KDriveResourcesStrings.Localizable.sortRecent,
-                realmKeyPath: \.deletedAt
-            )
-        case .type:
-            return SortTypeValue(apiValue: "type", order: "asc", translation: "", realmKeyPath: \.type)
-        case .relevance:
-            return SortTypeValue(
-                apiValue: "relevance",
-                order: "asc",
-                translation: KDriveResourcesStrings.Localizable.sortMostRelevant,
-                realmKeyPath: \.sortedName
-            )
-        }
-    }
-}
-
 public enum FileVisibility: String {
     case root = "is_root"
     case isSharedSpace = "is_shared_space"
@@ -613,8 +511,19 @@ public final class File: Object, Codable {
     }
 
     private func containerBuilder(from directory: URL) -> URL {
-        return directory.appendingPathComponent("\(driveId)", isDirectory: true)
+        let driveDirectory = directory.appendingPathComponent("\(driveId)", isDirectory: true)
+        guard isSharedWithMeCopy else {
+            return driveDirectory.appendingPathComponent("\(id)", isDirectory: true)
+        }
+
+        return driveDirectory
+            .appendingPathComponent("shared-with-me", isDirectory: true)
             .appendingPathComponent("\(id)", isDirectory: true)
+    }
+
+    private var isSharedWithMeCopy: Bool {
+        guard let fileURL = realm?.configuration.fileURL else { return false }
+        return fileURL == DriveFileManagerContext.sharedWithMe.realmURL(driveId: 0, driveUserId: accountManager.currentUserId)
     }
 
     public var imagePreviewUrl: URL {
