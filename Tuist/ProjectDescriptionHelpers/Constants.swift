@@ -41,12 +41,12 @@ public enum Constants {
     public static let debugFileProviderSettings = fileProviderSettings
         .compilationConditions("ISEXTENSION DEBUG")
 
-    public static let shareExtensionSettings = appSettings
+    public static let shareExtensionSettings = baseSettings
         .compilationConditions("ISEXTENSION")
     public static let debugShareExtensionSettings = shareExtensionSettings
         .compilationConditions("ISEXTENSION DEBUG")
 
-    public static let actionExtensionSettings = appSettings
+    public static let actionExtensionSettings = baseSettings
         .compilationConditions("ISEXTENSION")
         .appIcon(name: "ExtensionIcon")
         .merging(["ASSETCATALOG_COMPILER_SKIP_APP_STORE_DEPLOYMENT": "YES"])

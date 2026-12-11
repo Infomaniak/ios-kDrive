@@ -43,9 +43,9 @@ ios-kDrive/
 │   │   │   ├── Photo/           #       Photo gallery
 │   │   │   └── SwiftUI/         #       SwiftUI integration views
 │   │   └── View/                #     Custom UIViews
-│   ├── Resources/               #   Assets, localized strings, entitlements
-│   │   ├── *.lproj/             #     Localizations (en, de, es, fr, it)
-│   │   ├── Assets.xcassets      #     Images, colors, icons
+│   ├── Resources/               #   Localized strings, app-only resources, Info.plist, entitlements
+│   │   ├── *.lproj/             #     Localizable.strings / .stringsdict (synced from Loco) and InfoPlist.strings
+│   │   ├── LaunchAssets.xcassets  # App-only assets read by iOS from the app bundle: launch screen, Home Screen shortcut icons, infomaniakColor accent copy
 │   │   ├── package-list.json    #     Generated third-party licenses shown in Settings
 │   │   └── Info.plist           #     App configuration
 │   ├── Utils/                   #   Utility functions, helpers
@@ -106,7 +106,10 @@ ios-kDrive/
 │   └── DI/                      #   Dependency Injection
 │       └── CoreTargetAssembly.swift  # Core service factories
 │
-├── kDriveResources (target)     # Generated resources framework; sources assets/localizations from kDrive/Resources
+├── kDriveResources/             # Shared resources framework (generated KDriveResources* accessors)
+│   └── Resources/               #   Single source of shared assets for app and extensions
+│       ├── Assets.xcassets      #     Images, colors, icons
+│       └── illu_*.json          #     Shared Lottie illustrations
 ├── kDriveFileProvider/          # Files app integration (NSFileProviderExtension)
 │   ├── FileProviderExtension.swift      # Main provider implementation
 │   ├── Enumerators/             #   Directory/file enumeration
@@ -193,7 +196,8 @@ Commit the generated `kDrive/Resources/package-list.json` with dependency update
 - **Documentation:** Prefer `///` documentation above protocol declarations to explain their contract and delegate roles. Document stable responsibilities and guarantees, not "current behavior" or temporary implementation details that may quickly change. Keep comments inside implementations sparse; avoid repeating those explanations on stored properties or obvious code.
 - **SwiftUI (when used):** Property wrappers must be private (`@State`, `@StateObject`, etc.).
 - **Localized strings:** Use localized string keys from `kDriveResources` — never raw string literals.
-- **Icons:** Reuse icons from `kDrive/Resources/Assets.xcassets` via the generated `KDriveResourcesAsset` accessors (e.g. `KDriveResourcesAsset.close.image`) before falling back to SF Symbols. Use SF Symbols only when no suitable existing icon is available in that catalog.
+- **Icons:** Reuse icons from `kDriveResources/Resources/Assets.xcassets` via the generated `KDriveResourcesAsset` accessors (e.g. `KDriveResourcesAsset.close.image`) before falling back to SF Symbols. Use SF Symbols only when no suitable existing icon is available in that catalog.
+- **Interface Builder assets:** Configure shared images and colors with typed `KDriveResourcesAsset` accessors in the owning view's `awakeFromNib()` or controller's `viewDidLoad()`. Keep assets in `kDriveResources`; avoid string-based runtime asset attributes and alias lookups. See [ADR-0011](Docs/decisions/0011-ship-shared-resources-only-in-kdrive-resources.md).
 - **DI:** Use `@InjectService` from InfomaniakDI for dependency injection. Register core services in [`CoreTargetAssembly.swift`](kDriveCore/DI/CoreTargetAssembly.swift).
 - **Early-start DI:** Prefer `@LazyInjectService` during early app startup. See [ADR-0007](Docs/decisions/0007-use-lazy-dependency-resolution-during-app-startup.md).
 - **Drive API:** Add authenticated API calls to `DriveApiFetcher` and URL definitions to `Endpoint`, using focused extensions. See [ADR-0010](Docs/decisions/0010-centralize-drive-api-operations-in-kdrive-core.md) for public shares and dedicated transfers.

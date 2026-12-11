@@ -178,7 +178,7 @@ let project = Project(name: "kDrive",
                                   deploymentTargets: Constants.deploymentTarget,
                                   infoPlist: .default,
                                   resources: [
-                                      "kDrive/**/*.xcassets",
+                                      "kDriveResources/Resources/**",
                                       "kDrive/**/*.strings",
                                       "kDrive/**/*.stringsdict"
                                   ],
