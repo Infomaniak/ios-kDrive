@@ -5,3 +5,5 @@
 - Les lecteurs audio et vidéo partagent désormais les mêmes commandes, y compris AirPlay pour l’audio
 - La position de lecture est mieux conservée
 - Les dossiers supprimés ne restent plus affichés dans la liste des fichiers
+- La confirmation de déconnexion est harmonisée avec les autres apps Infomaniak
+- Taille de téléchargement de l’app réduite

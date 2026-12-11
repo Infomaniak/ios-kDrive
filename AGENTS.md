@@ -162,7 +162,7 @@ tuist install
 tuist generate --no-open
 
 # Build
-xcodebuild -scheme "kDrive"
+xcodebuild -workspace kDrive.xcworkspace -scheme "kDrive"
 
 # Lint (run before every PR)
 scripts/lint.sh

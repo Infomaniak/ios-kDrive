@@ -5,3 +5,5 @@
 - Audio and video players now share the same controls, including AirPlay for audio
 - Playback position is preserved more reliably
 - Removed folders no longer linger in the file list
+- Updated the logout confirmation to match other Infomaniak apps
+- Reduced app download size
