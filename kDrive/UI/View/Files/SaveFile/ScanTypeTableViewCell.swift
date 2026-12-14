@@ -44,8 +44,8 @@ class ScanTypeTableViewCell: UITableViewCell {
         }
     }
 
-    func configureWith(scan: VNDocumentCameraScan) {
-        segmentedControl.selectedSegmentIndex = 0
+    func configureWith(scan: VNDocumentCameraScan, selectedType: ScanFileFormat) {
+        segmentedControl.selectedSegmentIndex = selectedType.rawValue
         segmentedControl.isEnabled = scan.pageCount == 1
         for fileFormat in ScanFileFormat.allCases {
             segmentedControl.setTitle(fileFormat.title, forSegmentAt: fileFormat.rawValue)

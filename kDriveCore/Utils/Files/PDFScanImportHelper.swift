@@ -20,27 +20,19 @@ import Foundation
 import VisionKit
 
 struct PDFScanImportHelper {
-    // Size is expressed in PostScript points for metric and imperial
-    static let metricPageSize = CGSize(width: 595.28, height: 841.89)
-    static let freedomPageSize = CGSize(width: 612.00, height: 792.00)
-
-    /// Get a standard printable page size
-    private var pageRect: CGRect {
-        let locale = NSLocale.current
-        let pageSize: CGSize
-        switch locale.measurementSystem {
-        case .metric, .uk:
-            pageSize = Self.metricPageSize
-        case .us:
-            pageSize = Self.freedomPageSize
-        default:
-            pageSize = Self.metricPageSize
-        }
-
-        return CGRect(origin: .zero, size: pageSize)
+    func convertScanToPDF(scan: VNDocumentCameraScan, pageFormat: ScanPageFormat) -> Data? {
+        return convertToPDF(pageCount: scan.pageCount, pageFormat: pageFormat) { scan.imageOfPage(at: $0) }
     }
 
-    func convertScanToPDF(scan: VNDocumentCameraScan) -> Data? {
+    /// Builds a PDF with every page sharing the standard page width.
+    /// Standard pages keep the standard size (landscape for landscape images) with the image centered;
+    /// freeform pages are as tall as needed to match the image aspect ratio.
+    func convertToPDF(
+        pageCount: Int,
+        pageFormat: ScanPageFormat,
+        standardSize: CGSize = ScanPageFormat.standardPageSize,
+        imageProvider: (Int) -> UIImage
+    ) -> Data? {
         let pdfData = NSMutableData()
 
         guard let consumer = CGDataConsumer(data: pdfData),
@@ -48,8 +40,8 @@ struct PDFScanImportHelper {
             return nil
         }
 
-        for pageIndex in 0 ..< scan.pageCount {
-            let pageImage = scan.imageOfPage(at: pageIndex)
+        for pageIndex in 0 ..< pageCount {
+            let pageImage = imageProvider(pageIndex)
             guard let pageData = pageImage.jpegData(compressionQuality: FileImportHelper.pdfCompression),
                   let compressedPageImage = UIImage(data: pageData) else {
                 return nil
@@ -58,25 +50,26 @@ struct PDFScanImportHelper {
             guard let cgImage = compressedPageImage.cgImage else { continue }
             autoreleasepool {
                 let imageSize = compressedPageImage.size
-                let aspectRatio = imageSize.width / imageSize.height
-                let pageAspectRatio = pageRect.width / pageRect.height
-
-                let aspectRatioTolerance: CGFloat = 0.1
-                let aspectRatioDifference = abs(aspectRatio - pageAspectRatio) / pageAspectRatio
-
+                let size: CGSize
                 let drawRect: CGRect
-                if aspectRatioDifference <= aspectRatioTolerance {
-                    var mediaBox = pageRect
-                    pdfContext.beginPage(mediaBox: &mediaBox)
-                    drawRect = pageRect
-                } else {
-                    var mediaBox = CGRect(origin: .zero, size: compressedPageImage.size)
-                    pdfContext.beginPage(mediaBox: &mediaBox)
-                    let xOffset = (mediaBox.width - imageSize.width) / 2
-                    let yOffset = (mediaBox.height - imageSize.height) / 2
-                    drawRect = CGRect(x: xOffset, y: yOffset, width: imageSize.width, height: imageSize.height)
+                switch pageFormat {
+                case .standard:
+                    let isLandscape = imageSize.width > imageSize.height
+                    size = isLandscape ? CGSize(width: standardSize.height, height: standardSize.width) : standardSize
+                    let scale = min(size.width / imageSize.width, size.height / imageSize.height)
+                    let drawSize = CGSize(width: imageSize.width * scale, height: imageSize.height * scale)
+                    drawRect = CGRect(
+                        x: (size.width - drawSize.width) / 2,
+                        y: (size.height - drawSize.height) / 2,
+                        width: drawSize.width,
+                        height: drawSize.height
+                    )
+                case .freeform:
+                    size = CGSize(width: standardSize.width, height: standardSize.width * imageSize.height / imageSize.width)
+                    drawRect = CGRect(origin: .zero, size: size)
                 }
-
+                var mediaBox = CGRect(origin: .zero, size: size)
+                pdfContext.beginPage(mediaBox: &mediaBox)
                 pdfContext.draw(cgImage, in: drawRect)
 
                 pdfContext.endPage()

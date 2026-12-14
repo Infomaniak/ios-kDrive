@@ -27,12 +27,17 @@ final class SaveScanViewController: SaveFileViewController {
 
     var scan: VNDocumentCameraScan!
     var scanType = ScanFileFormat.pdf
+    var pageFormat = ScanPageFormat.standard
     var worker: SaveScanWorker?
 
     override func viewDidLoad() {
         tableView.register(cellView: ScanTypeTableViewCell.self)
+        tableView.register(
+            ScanPageFormatTableViewCell.self,
+            forCellReuseIdentifier: String(describing: ScanPageFormatTableViewCell.self)
+        )
         super.viewDidLoad()
-        sections = [.fileName, .fileType, .directorySelection]
+        sections = [.fileName, .fileType, .pageFormat, .directorySelection]
         worker = SaveScanWorker(scan: scan, resultDelegate: self)
 
         Task {
@@ -55,8 +60,14 @@ final class SaveScanViewController: SaveFileViewController {
                     return
                 }
                 self.scanType = scanType
+                self.updatePageFormatSection()
             }
-            cell.configureWith(scan: scan)
+            cell.configureWith(scan: scan, selectedType: scanType)
+            return cell
+        case .pageFormat:
+            let cell = tableView.dequeueReusableCell(type: ScanPageFormatTableViewCell.self, for: indexPath)
+            cell.didSelectPageFormat = { [weak self] in self?.pageFormat = $0 }
+            cell.configure(selectedFormat: pageFormat)
             return cell
         default:
             return super.tableView(tableView, cellForRowAt: indexPath)
@@ -67,8 +78,22 @@ final class SaveScanViewController: SaveFileViewController {
         switch sections[section] {
         case .fileType:
             return HomeTitleView.instantiate(title: KDriveResourcesStrings.Localizable.searchFilterTitle)
+        case .pageFormat:
+            return HomeTitleView.instantiate(title: KDriveResourcesStrings.Localizable.saveScanPageFormatTitle)
         default:
             return super.tableView(tableView, viewForHeaderInSection: section)
+        }
+    }
+
+    /// The page format only applies to PDF files.
+    private func updatePageFormatSection() {
+        let existingIndex = sections.firstIndex(of: .pageFormat)
+        if scanType == .pdf, existingIndex == nil, let fileTypeIndex = sections.firstIndex(of: .fileType) {
+            sections.insert(.pageFormat, at: fileTypeIndex + 1)
+            tableView.insertSections(IndexSet(integer: fileTypeIndex + 1), with: .automatic)
+        } else if scanType != .pdf, let existingIndex {
+            sections.remove(at: existingIndex)
+            tableView.deleteSections(IndexSet(integer: existingIndex), with: .automatic)
         }
     }
 
@@ -90,6 +115,7 @@ final class SaveScanViewController: SaveFileViewController {
                     scan: scan,
                     name: filename,
                     scanType: scanType,
+                    pageFormat: pageFormat,
                     in: selectedDirectory,
                     drive: selectedDriveFileManager.drive
                 )

@@ -47,6 +47,7 @@ class SaveFileViewController: UIViewController {
         case alert
         case fileName
         case fileType
+        case pageFormat
         case driveSelection
         case directorySelection
         case photoFormatOption

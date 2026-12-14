@@ -62,6 +62,7 @@ public extension FileImportHelper {
         scan: VNDocumentCameraScan,
         name: String,
         scanType: ScanFileFormat,
+        pageFormat: ScanPageFormat,
         in directory: File,
         drive: Drive
     ) async throws {
@@ -73,7 +74,7 @@ public extension FileImportHelper {
         let name = name.addingExtension(scanType.extension)
         switch scanType {
         case .pdf:
-            data = PDFScanImportHelper().convertScanToPDF(scan: scan)
+            data = PDFScanImportHelper().convertScanToPDF(scan: scan, pageFormat: pageFormat)
         case .image:
             let image = scan.imageOfPage(at: 0)
             data = image.jpegData(compressionQuality: Self.imageCompression)
