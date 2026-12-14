@@ -143,9 +143,13 @@ class SaveFileViewController: UIViewController {
             selectedDirectory = getBestDirectory()
         }
 
-        closeBarButtonItem.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonClose
+        if #available(iOS 26.0, *) {
+            closeBarButtonItem = UIBarButtonItem(barButtonSystemItem: .cancel, target: self, action: #selector(close(_:)))
+            navigationItem.leftBarButtonItem = closeBarButtonItem
+        } else {
+            closeBarButtonItem.accessibilityLabel = KDriveResourcesStrings.Localizable.buttonClose
+        }
         navigationItem.backButtonTitle = KDriveResourcesStrings.Localizable.saveExternalFileTitle
-        closeBarButtonItem.image = UIImage(systemName: "xmark")
         navigationItem.hideBackButtonText()
 
         tableView.separatorColor = .clear
