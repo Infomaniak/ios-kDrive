@@ -85,7 +85,7 @@ class RootEnumerator: NSObject, NSFileProviderEnumerator {
     func updateAnchor(for parent: File, from response: ValidApiResponse<[File]>, writableRealm: Realm) throws {
         parent.responseAt = response.responseAt ?? Int(Date().timeIntervalSince1970)
         parent.lastCursor = response.cursor
-        parent.fullyDownloaded = response.hasMore
+        parent.fullyDownloaded = !response.hasMore
     }
 
     func enumerateItems(for observer: NSFileProviderEnumerationObserver, startingAt page: NSFileProviderPage) {
