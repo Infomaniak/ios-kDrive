@@ -130,7 +130,7 @@
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Enregistrer sur le kDrive" id="iJx-Zg-O5e">
-                        <barButtonItem key="leftBarButtonItem" style="done" id="vpq-hw-OF9">
+                        <barButtonItem key="leftBarButtonItem" image="xmark" catalog="system" style="done" id="vpq-hw-OF9">
                             <connections>
                                 <action selector="close:" destination="IIc-LF-U4I" id="Yci-gy-i0j"/>
                             </connections>
@@ -150,6 +150,7 @@
         </scene>
     </scenes>
     <resources>
+        <image name="xmark" catalog="system" width="128" height="118"/>
         <namedColor name="backgroundColor">
             <color red="0.95686274509803926" green="0.96470588235294119" blue="0.99215686274509807" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
