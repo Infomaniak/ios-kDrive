@@ -58,6 +58,14 @@ class RootEnumerator: NSObject, NSFileProviderEnumerator {
             )
             liveParent = liveParentDirectory
 
+            for child in files {
+                driveFileManager.keepCacheAttributesForFile(
+                    newFile: child,
+                    keepProperties: [.standard],
+                    writableRealm: writableRealm
+                )
+            }
+
             try driveFileManager.writeChildrenToParent(
                 files,
                 liveParent: liveParentDirectory,
