@@ -1712,6 +1712,14 @@
 /* loco:62864b7da70e2c3f9332b992 */
 "savePhotoJpegDetail" = "(consigliato)";
 
+/* loco:6b20e4540f622779690e11e4
+ * Segmented control option next to "A4"/"US Letter": each PDF page keeps the shape of the scanned document (e.g. a receipt) */
+"saveScanPageFormatFreeform" = "Formato libero";
+
+/* loco:6b20e45023c59c940a0c1d23
+ * Section title on the scan save screen, above the page format picker (PDF only) */
+"saveScanPageFormatTitle" = "Formato pagina";
+
 /* loco:6049df4d5c2c3a04bc397a2f */
 "searchFilterTitle" = "Tipi di file";
 
