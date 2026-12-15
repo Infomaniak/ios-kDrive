@@ -159,6 +159,8 @@ final class DirectoryEnumerator: NSObject, NSFileProviderEnumerator {
                 observer.finishEnumeratingWithError(error)
             } catch {
                 Log.fileProvider("DirectoryEnumerator - Error in enumerateItems \(error)", level: .error)
+                SentryDebug.capture(error: error, context: ["fileId": containerItemIdentifier.rawValue],
+                                    contextKey: "DirectoryEnumerator enumerateItems")
                 observer.finishEnumeratingWithError(NSFileProviderError(.serverUnreachable))
             }
         }
@@ -251,7 +253,8 @@ final class DirectoryEnumerator: NSObject, NSFileProviderEnumerator {
 
                 guard let newLastCursor = response.cursor,
                       let nextAnchor = NSFileProviderSyncAnchor(newLastCursor) else {
-                    observer.finishEnumeratingWithError(NSFileProviderError(.serverUnreachable))
+                    try? resetCursor()
+                    observer.finishEnumeratingWithError(NSFileProviderError(.syncAnchorExpired))
                     return
                 }
 
@@ -260,12 +263,14 @@ final class DirectoryEnumerator: NSObject, NSFileProviderEnumerator {
                     moreComing: response.hasMore
                 )
             } catch let error as DriveError where error == DriveError.invalidCursorError {
-                try resetCursor()
+                try? resetCursor()
                 observer.finishEnumeratingWithError(NSFileProviderError(.syncAnchorExpired))
             } catch let error as NSFileProviderError {
                 observer.finishEnumeratingWithError(error)
             } catch {
                 Log.fileProvider("DirectoryEnumerator - Error in enumerateChanges \(error)", level: .error)
+                SentryDebug.capture(error: error, context: ["fileId": containerItemIdentifier.rawValue],
+                                    contextKey: "DirectoryEnumerator enumerateChanges")
                 observer.finishEnumeratingWithError(NSFileProviderError(.serverUnreachable))
             }
         }

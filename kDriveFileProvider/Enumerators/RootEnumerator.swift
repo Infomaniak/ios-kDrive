@@ -58,6 +58,14 @@ class RootEnumerator: NSObject, NSFileProviderEnumerator {
             )
             liveParent = liveParentDirectory
 
+            for child in files {
+                driveFileManager.keepCacheAttributesForFile(
+                    newFile: child,
+                    keepProperties: [.standard],
+                    writableRealm: writableRealm
+                )
+            }
+
             try driveFileManager.writeChildrenToParent(
                 files,
                 liveParent: liveParentDirectory,
@@ -85,7 +93,7 @@ class RootEnumerator: NSObject, NSFileProviderEnumerator {
     func updateAnchor(for parent: File, from response: ValidApiResponse<[File]>, writableRealm: Realm) throws {
         parent.responseAt = response.responseAt ?? Int(Date().timeIntervalSince1970)
         parent.lastCursor = response.cursor
-        parent.fullyDownloaded = response.hasMore
+        parent.fullyDownloaded = !response.hasMore
     }
 
     func enumerateItems(for observer: NSFileProviderEnumerationObserver, startingAt page: NSFileProviderPage) {
