@@ -595,6 +595,7 @@ class FileListViewController: UICollectionViewController, SceneStateRestorable {
                 currentDirectory: viewModel.currentDirectory,
                 files: selectedFiles,
                 allItemsSelected: allItemsSelected,
+                selectedItemsCount: viewModel.multipleSelectionViewModel?.selectedCount,
                 forceMoveDistinctFiles: forceMoveDistinctFiles,
                 exceptFileIds: exceptFileIds,
                 reloadAction: { [weak self] in

@@ -315,7 +315,7 @@ class FileListViewModel: SelectDelegate {
     func listStyleButtonPressed() {
         FileListOptions.instance.currentStyle = listStyle == .grid ? .list : .grid
         matomo.track(
-            eventWithCategory: .displayList,
+            eventWithCategory: .displayStyle,
             name: FileListOptions.instance.currentStyle == .grid ? "viewGrid" : "viewList"
         )
     }
@@ -507,7 +507,9 @@ class FileListViewModel: SelectDelegate {
 
     func didSelect(option: Selectable) {
         guard let type = option as? SortType else { return }
-        matomo.track(eventWithCategory: .fileList, name: "sort-\(type.rawValue)")
+        if let name = type.matomoName {
+            matomo.track(eventWithCategory: .fileList, name: name)
+        }
         FileListOptions.instance.currentSortType = type
     }
 }
