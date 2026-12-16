@@ -116,7 +116,7 @@ final class SelectFolderViewController: FileListViewController {
             return
         }
 
-        let withinSameDrive = currentDirectory.driveId == fileToMove.driveId
+        let withinSameDrive = currentDirectory.isInSameDrive(as: fileToMove)
         selectFolderButton.isEnabled = withinSameDrive && isNotExcluded && canMoveOrCreate
     }
 

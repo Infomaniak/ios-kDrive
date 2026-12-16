@@ -61,6 +61,7 @@ extension MultipleSelectionFloatingPanelViewController {
     }
 
     private func offlineAction(group: DispatchGroup, at indexPath: IndexPath) {
+        @LazyInjectService var driveFileManagerResolvable: DriveFileManagerResolvable
         addAction = FileActionsHelper.offline(files: files, driveFileManager: driveFileManager, group: group) {
             self.downloadInProgress = true
             self.collectionView.reloadItems(at: [indexPath])
@@ -68,7 +69,8 @@ extension MultipleSelectionFloatingPanelViewController {
             if error != nil {
                 self.success = false
             }
-            if let file = self.driveFileManager.getCachedFile(id: file.id) {
+            if let file = driveFileManagerResolvable.manager(for: file, in: self.driveFileManager)
+                .getCachedFile(uid: file.uid) {
                 self.changedFiles?.append(file)
             }
         }
