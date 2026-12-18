@@ -7,3 +7,6 @@
 - Removed folders no longer linger in the file list
 - Updated the logout confirmation to match other Infomaniak apps
 - Reduced app download size
+- Choose the page size when saving a scanned document as a PDF
+- Restored the × close button on the scan and save screens
+- Improved recovery when folder sync gets out of date in the Files app

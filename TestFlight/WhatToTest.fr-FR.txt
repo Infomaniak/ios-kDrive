@@ -7,3 +7,6 @@
 - Les dossiers supprimés ne restent plus affichés dans la liste des fichiers
 - La confirmation de déconnexion est harmonisée avec les autres apps Infomaniak
 - Taille de téléchargement de l’app réduite
+- Choix du format de page lors de l’enregistrement d’un document numérisé en PDF
+- Retour du bouton de fermeture × sur les écrans de numérisation et d’enregistrement
+- Meilleure reprise de la synchronisation des dossiers dans l’app Fichiers
