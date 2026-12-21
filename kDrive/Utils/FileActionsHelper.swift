@@ -493,6 +493,7 @@ public final class FileActionsHelper {
                                group: DispatchGroup? = nil,
                                filesNotAvailable: (() -> Void)?,
                                completion: @escaping (File, Error?) -> Void) -> Bool {
+        @LazyInjectService var driveFileManagerResolvable: DriveFileManagerResolvable
         let onlyFiles = files.filter { !$0.isDirectory }
 
         let areAvailableOffline = onlyFiles.allSatisfy(\.isAvailableOffline)
@@ -506,10 +507,11 @@ public final class FileActionsHelper {
 
         for file in onlyFiles where file.isAvailableOffline == areAvailableOffline {
             group?.enter()
-            driveFileManager.setFileAvailableOffline(file: file, available: makeFilesAvailableOffline) { error in
-                completion(file, error)
-                group?.leave()
-            }
+            driveFileManagerResolvable.manager(for: file, in: driveFileManager)
+                .setFileAvailableOffline(file: file, available: makeFilesAvailableOffline) { error in
+                    completion(file, error)
+                    group?.leave()
+                }
         }
 
         return makeFilesAvailableOffline
