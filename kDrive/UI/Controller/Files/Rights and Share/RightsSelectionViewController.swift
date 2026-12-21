@@ -322,6 +322,7 @@ extension RightsSelectionViewController: UITableViewDelegate, UITableViewDataSou
                 action: KDriveResourcesStrings.Localizable.buttonDelete,
                 destructive: true
             ) {
+                self.matomo.track(eventWithCategory: .shareAndRights, name: "deleteUser")
                 self.delegate?.didDeleteUserRight()
                 self.presentingViewController?.dismiss(animated: true)
             }

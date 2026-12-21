@@ -42,8 +42,10 @@ final class FileActionsFloatingPanelViewController: UICollectionViewController {
     var presentationOrigin = PresentationOrigin.fileList
     weak var presentingParent: UIViewController?
     var matomoCategory: MatomoUtils.EventCategory {
-        if presentingParent is PhotoListViewController {
+        if presentingParent is PhotoListViewController || presentationOrigin == .photoList {
             return .picturesFileAction
+        } else if driveFileManager.isPublicShare {
+            return .publicShareAction
         }
         return .fileListFileAction
     }
@@ -345,16 +347,7 @@ final class FileActionsFloatingPanelViewController: UICollectionViewController {
             action = actions[indexPath.item]
         }
 
-        let eventCategory: MatomoUtils.EventCategory
-        if presentingParent is PhotoListViewController {
-            eventCategory = .picturesFileAction
-        } else if driveFileManager.isPublicShare {
-            eventCategory = .publicShareAction
-        } else {
-            eventCategory = .fileListFileAction
-        }
-
-        trackFileAction(action: action, file: frozenFile, category: eventCategory)
+        trackFileAction(action: action, file: frozenFile, category: matomoCategory)
         handleAction(action, at: indexPath)
     }
 

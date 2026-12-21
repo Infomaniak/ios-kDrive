@@ -45,7 +45,7 @@ public extension MatomoUtils.EventCategory {
     static let drive = MatomoUtils.EventCategory(displayName: "drive")
     static let settings = MatomoUtils.EventCategory(displayName: "settings")
     static let photoSync = MatomoUtils.EventCategory(displayName: "photoSync")
-    static let displayList = MatomoUtils.EventCategory(displayName: "displayList")
+    static let displayStyle = MatomoUtils.EventCategory(displayName: "displayStyle")
     static let inApp = MatomoUtils.EventCategory(displayName: "inApp")
     static let trash = MatomoUtils.EventCategory(displayName: "trash")
     static let dropbox = MatomoUtils.EventCategory(displayName: "dropbox")
@@ -57,6 +57,45 @@ public extension MatomoUtils.EventCategory {
     static let myKSuite = MatomoUtils.EventCategory(displayName: "myKSuite")
     static let myKSuiteUpgradeBottomSheet = MatomoUtils.EventCategory(displayName: "myKSuiteUpgradeBottomSheet")
     static let kSuiteProUpgradeBottomSheet = MatomoUtils.EventCategory(displayName: "kSuiteProUpgradeBottomSheet")
+}
+
+/// Multi-selection actions tracked as `bulk<Action>` / `bulkSingle<Action>`, with suffixes shared with Android.
+public enum MatomoBulkAction: String {
+    case addFavorite = "AddFavorite"
+    case colorFolder = "ColorFolder"
+    case copy = "Copy"
+    case download = "Download"
+    case setOffline = "SetOffline"
+
+    /// `bulkSingle` is used when exactly one item is targeted, `bulk` otherwise.
+    public func eventName(numberOfItems: Int) -> String {
+        "bulk\(numberOfItems <= 1 ? "Single" : "")\(rawValue)"
+    }
+}
+
+public extension MatomoUtils {
+    func trackBulk(_ action: MatomoBulkAction, category: MatomoUtils.EventCategory, numberOfItems: Int) {
+        track(eventWithCategory: category, name: action.eventName(numberOfItems: numberOfItems), value: Float(numberOfItems))
+    }
+}
+
+public extension SortType {
+    /// Shared cross-platform Matomo name for the sort options offered in the file list.
+    /// Types that are not available there have no name and are not tracked.
+    var matomoName: String? {
+        switch self {
+        case .nameAZ: return "sortNameAsc"
+        case .nameZA: return "sortNameDesc"
+        case .newer: return "sortRecent"
+        case .older: return "sortOlder"
+        case .biggest: return "sortBigger"
+        case .smallest: return "sortSmaller"
+        case .relevance: return "sortMostRelevant"
+        case .olderDelete: return "sortOlder"
+        case .newerDelete: return "sortRecent"
+        case .ext, .type: return nil
+        }
+    }
 }
 
 public extension MatomoUtils {

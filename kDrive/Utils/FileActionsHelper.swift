@@ -519,6 +519,7 @@ public final class FileActionsHelper {
     public static func folderColor(files: [File], driveFileManager: DriveFileManager,
                                    from viewController: UIViewController,
                                    presentingParent: UIViewController?, group: DispatchGroup? = nil,
+                                   onColorSelected: (() -> Void)? = nil,
                                    completion: @escaping (Bool) -> Void) {
         group?.enter()
         guard !(driveFileManager.drive.isFreePack && !driveFileManager.drive.pack.isAnyKSuiteProOffer) else {
@@ -530,6 +531,7 @@ public final class FileActionsHelper {
             files: files,
             driveFileManager: driveFileManager
         )
+        colorSelectionViewController.onColorSelected = onColorSelected
         colorSelectionViewController.completionHandler = { isSuccess in
             completion(isSuccess)
             group?.leave()
