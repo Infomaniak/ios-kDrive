@@ -115,7 +115,7 @@ protocol FileCellDelegate: AnyObject {
 
     var isAvailableOffline: Bool {
         guard !file.isInvalidated else { return false }
-        return file.isAvailableOffline && FileManager.default.fileExists(atPath: file.localUrl.path)
+        return AvailableOfflineStatus(file: file, downloadQueue: downloadQueue) == .available
     }
 
     var isImporting: Bool {

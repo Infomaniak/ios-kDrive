@@ -34,7 +34,8 @@ extension MultipleSelectionFloatingPanelViewController {
 
         switch action {
         case .offline:
-            offlineAction(group: group, at: indexPath)
+            offlineAction()
+            return
         case .favorite:
             favoriteAction(group: group)
         case .manageCategories:
@@ -57,20 +58,27 @@ extension MultipleSelectionFloatingPanelViewController {
         }
 
         // Callback on main queue
-        actionCompletion(action, group: group, at: indexPath)
+        actionCompletion(action, group: group)
     }
 
-    private func offlineAction(group: DispatchGroup, at indexPath: IndexPath) {
-        addAction = FileActionsHelper.offline(files: files, driveFileManager: driveFileManager, group: group) {
-            self.downloadInProgress = true
-            self.collectionView.reloadItems(at: [indexPath])
-        } completion: { file, error in
-            if error != nil {
-                self.success = false
+    private func offlineAction() {
+        let toggle = AvailableOfflineToggle(setter: driveFileManager)
+        let networkStatus = ReachabilityListener.instance.currentStatus
+        Task { @MainActor [self, selectedFiles = files] in
+            let outcome = await toggle.toggle(files: selectedFiles, networkStatus: networkStatus) {
+                downloadInProgress = true
+                reloadItem(for: .offline)
             }
-            if let file = self.driveFileManager.getCachedFile(id: file.id) {
-                self.changedFiles?.append(file)
+            addAction = outcome.makeAvailable
+            for fileOutcome in outcome.fileOutcomes {
+                if fileOutcome.error != nil {
+                    success = false
+                }
+                if let file = driveFileManager.getCachedFile(id: fileOutcome.fileId) {
+                    changedFiles?.append(file)
+                }
             }
+            finishAction(.offline)
         }
     }
 
@@ -257,80 +265,89 @@ extension MultipleSelectionFloatingPanelViewController {
         collectionView.reloadItems(at: [indexPath])
     }
 
-    private func actionCompletion(_ action: FloatingPanelAction, group: DispatchGroup, at indexPath: IndexPath) {
+    private func actionCompletion(_ action: FloatingPanelAction, group: DispatchGroup) {
         group.notify(queue: .main) {
-            if self.success {
-                switch action {
-                case .offline:
-                    let filesUpdatedNumber = self.files.filter { !$0.isDirectory }.count
-                    if self.addAction {
-                        UIConstants
-                            .showSnackBar(message: KDriveResourcesStrings.Localizable
-                                .fileListAddOfflineConfirmationSnackbar(filesUpdatedNumber))
-                    } else {
-                        UIConstants
-                            .showSnackBar(message: KDriveResourcesStrings.Localizable
-                                .fileListRemoveOfflineConfirmationSnackbar(filesUpdatedNumber))
-                    }
-                case .favorite:
-                    if self.addAction {
-                        UIConstants
-                            .showSnackBar(message: KDriveResourcesStrings.Localizable
-                                .fileListAddFavoritesConfirmationSnackbar(self.files.count))
-                    } else {
-                        UIConstants
-                            .showSnackBar(message: KDriveResourcesStrings.Localizable
-                                .fileListRemoveFavoritesConfirmationSnackbar(self.files.count))
-                    }
-                case .folderColor:
-                    UIConstants
-                        .showSnackBar(message: KDriveResourcesStrings.Localizable
-                            .fileListColorFolderConfirmationSnackbar(self.files.filter(\.canBeColored).count))
-                case .duplicate:
-                    guard self.addAction else { break }
-                    UIConstants
-                        .showSnackBar(message: KDriveResourcesStrings.Localizable
-                            .fileListDuplicationConfirmationSnackbar(self.files.count))
-                case .download:
-                    guard !self.files.isEmpty && self.files
-                        .allSatisfy({ $0.convertedType == .image || $0.convertedType == .video }) else { break }
-                    if self.files.count <= 1, let file = self.files.first {
-                        let message = file.convertedType == .image
-                            ? KDriveResourcesStrings.Localizable.snackbarImageSavedConfirmation
-                            : KDriveResourcesStrings.Localizable.snackbarVideoSavedConfirmation
-                        UIConstants.showSnackBar(message: message)
-                    } else {
-                        UIConstants
-                            .showSnackBar(message: KDriveResourcesStrings.Localizable.snackBarImageVideoSaved(self.files.count))
-                    }
-                default:
-                    break
-                }
-            } else {
-                UIConstants.showSnackBarIfNeeded(error: self.downloadError ?? DriveError.unknownError)
-            }
-            self.files = self.changedFiles ?? []
-            self.downloadInProgress = false
-            self.collectionView.reloadItems(at: [indexPath])
-            if action == .download {
-                if let downloadedArchiveUrl = self.downloadedArchiveUrl {
-                    // Present from root view controller if the panel is no longer presented
-                    let viewController = self.view.window != nil
-                        ? self
-                        : self.appNavigable.topMostViewController
-                    guard viewController as? UIDocumentPickerViewController == nil else { return }
-                    let documentExportViewController = UIDocumentPickerViewController(
-                        forExporting: [downloadedArchiveUrl],
-                        asCopy: true
-                    )
-                    viewController?.present(documentExportViewController, animated: true)
-                }
-            } else {
-                self.dismiss(animated: true)
-            }
-            self.reloadAction?()
-            self.changedFiles = []
+            self.finishAction(action)
         }
+    }
+
+    private func finishAction(_ action: FloatingPanelAction) {
+        if success {
+            switch action {
+            case .offline:
+                let filesUpdatedNumber = files.filter { !$0.isDirectory }.count
+                if addAction {
+                    UIConstants
+                        .showSnackBar(message: KDriveResourcesStrings.Localizable
+                            .fileListAddOfflineConfirmationSnackbar(filesUpdatedNumber))
+                } else {
+                    UIConstants
+                        .showSnackBar(message: KDriveResourcesStrings.Localizable
+                            .fileListRemoveOfflineConfirmationSnackbar(filesUpdatedNumber))
+                }
+            case .favorite:
+                if addAction {
+                    UIConstants
+                        .showSnackBar(message: KDriveResourcesStrings.Localizable
+                            .fileListAddFavoritesConfirmationSnackbar(files.count))
+                } else {
+                    UIConstants
+                        .showSnackBar(message: KDriveResourcesStrings.Localizable
+                            .fileListRemoveFavoritesConfirmationSnackbar(files.count))
+                }
+            case .folderColor:
+                UIConstants
+                    .showSnackBar(message: KDriveResourcesStrings.Localizable
+                        .fileListColorFolderConfirmationSnackbar(files.filter(\.canBeColored).count))
+            case .duplicate:
+                guard addAction else { break }
+                UIConstants
+                    .showSnackBar(message: KDriveResourcesStrings.Localizable
+                        .fileListDuplicationConfirmationSnackbar(files.count))
+            case .download:
+                guard !files.isEmpty && files
+                    .allSatisfy({ $0.convertedType == .image || $0.convertedType == .video }) else { break }
+                if files.count <= 1, let file = files.first {
+                    let message = file.convertedType == .image
+                        ? KDriveResourcesStrings.Localizable.snackbarImageSavedConfirmation
+                        : KDriveResourcesStrings.Localizable.snackbarVideoSavedConfirmation
+                    UIConstants.showSnackBar(message: message)
+                } else {
+                    UIConstants
+                        .showSnackBar(message: KDriveResourcesStrings.Localizable.snackBarImageVideoSaved(files.count))
+                }
+            default:
+                break
+            }
+        } else {
+            UIConstants.showSnackBarIfNeeded(error: downloadError ?? DriveError.unknownError)
+        }
+        files = changedFiles ?? []
+        downloadInProgress = false
+        reloadItem(for: action)
+        if action == .download {
+            if let downloadedArchiveUrl {
+                // Present from root view controller if the panel is no longer presented
+                let viewController = view.window != nil
+                    ? self
+                    : appNavigable.topMostViewController
+                guard viewController as? UIDocumentPickerViewController == nil else { return }
+                let documentExportViewController = UIDocumentPickerViewController(
+                    forExporting: [downloadedArchiveUrl],
+                    asCopy: true
+                )
+                viewController?.present(documentExportViewController, animated: true)
+            }
+        } else {
+            dismiss(animated: true)
+        }
+        reloadAction?()
+        changedFiles = []
+    }
+
+    private func reloadItem(for action: FloatingPanelAction) {
+        guard let item = actions.firstIndex(of: action) else { return }
+        collectionView.reloadItems(at: [IndexPath(item: item, section: 0)])
     }
 
     private func sendCopyAction(group: DispatchGroup, at indexPath: IndexPath) {
