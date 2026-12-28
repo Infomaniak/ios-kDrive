@@ -212,7 +212,7 @@ Commit the generated `kDrive/Resources/package-list.json` with dependency update
 - **Unit tests:** `kDriveTests/` — XCTest-based, fast tests.
 - **API tests:** `kDriveAPITests/` — API integration tests requiring network.
 - **UI tests:** `kDriveUITests/` — XCTest UI automation.
-- **Setup:** Duplicate `kDriveTests/Env.sample.swift` → `kDriveTests/Env.swift` and fill credentials.
+- **Setup:** Duplicate `kDriveTestShared/Env.sample.swift` → `kDriveTestShared/Env.swift` (gitignored; rename `Env_Sample` to `Env`) and fill credentials.
 - **Run:** `tuist test` or Xcode Test Navigator.
 - **CI:** GitHub Actions run tests on PRs.
 
