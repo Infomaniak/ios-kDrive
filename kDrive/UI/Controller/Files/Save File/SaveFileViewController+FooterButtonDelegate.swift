@@ -46,17 +46,19 @@ extension SaveFileViewController: FooterButtonDelegate {
         }
 
         Task {
-            defer {
+            do {
+                try await savePublicShareToDrive(publicShareProxy: publicShareProxy,
+                                                 destinationDriveId: drive.id,
+                                                 destinationFolderId: directory.id,
+                                                 fileIds: publicShareFileIds,
+                                                 exceptIds: publicShareExceptIds,
+                                                 driveFileManager: selectedDriveFileManager)
                 onSave?()
                 dismissViewController()
+            } catch {
+                sender.setLoading(false)
+                UIConstants.showSnackBarIfNeeded(error: error)
             }
-
-            try await savePublicShareToDrive(publicShareProxy: publicShareProxy,
-                                             destinationDriveId: drive.id,
-                                             destinationFolderId: directory.id,
-                                             fileIds: publicShareFileIds,
-                                             exceptIds: publicShareExceptIds,
-                                             driveFileManager: selectedDriveFileManager)
         }
     }
 
