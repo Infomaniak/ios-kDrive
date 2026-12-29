@@ -49,6 +49,7 @@ class LocationFolderViewController: SidebarViewController {
     private let originDirectory: File?
     private let disabledDirectoriesSelection: [Int]
     private let fileToMove: ProxyFile?
+    private let restrictedDriveId: Int?
     private weak var locationDelegate: SelectFolderDelegate?
     private let viewModel: FileListViewModel
 
@@ -112,6 +113,7 @@ class LocationFolderViewController: SidebarViewController {
         originDirectory: File?,
         disabledDirectoriesSelection: [Int],
         fileToMove: ProxyFile?,
+        restrictedDriveId: Int? = nil,
         locationDelegate: SelectFolderDelegate? = nil,
         selectHandler: ((File, DriveFileManager) -> Void)? = nil
     ) {
@@ -120,6 +122,7 @@ class LocationFolderViewController: SidebarViewController {
         self.originDirectory = originDirectory
         self.disabledDirectoriesSelection = disabledDirectoriesSelection
         self.fileToMove = fileToMove
+        self.restrictedDriveId = restrictedDriveId
         self.selectHandler = selectHandler
         super.init(driveFileManager: driveFileManager, selectMode: selectMode, isCompactView: isCompactView)
     }
@@ -181,6 +184,7 @@ class LocationFolderViewController: SidebarViewController {
             originDirectory: originDirectory,
             disabledDirectoriesSelection: disabledDirectoriesSelection,
             fileToMove: fileToMove,
+            restrictedDriveId: restrictedDriveId,
             delegate: locationDelegate,
             selectHandler: selectHandler
         )

@@ -51,6 +51,7 @@ extension SaveFileViewController: UITableViewDelegate {
             guard let driveFileManager = selectedDriveFileManager else { return }
             let selectFolderNavigationController = SelectFolderViewController.instantiateInNavigationController(
                 driveFileManager: driveFileManager,
+                restrictedDriveId: isPublicShareFiles ? driveFileManager.driveId : nil,
                 delegate: self
             )
             present(selectFolderNavigationController, animated: true)

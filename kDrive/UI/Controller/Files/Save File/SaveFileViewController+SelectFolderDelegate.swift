@@ -18,9 +18,15 @@
 
 import Foundation
 import kDriveCore
+import kDriveResources
 
 extension SaveFileViewController: SelectFolderDelegate {
     func didSelectFolder(_ folder: File) {
+        if isPublicShareFiles, folder.driveId != selectedDriveFileManager?.driveId {
+            UIConstants.showSnackBar(message: KDriveResourcesStrings.Localizable.errorPublicShareImportOtherDrive)
+            return
+        }
+
         if folder.id == DriveFileManager.constants.rootID {
             selectedDirectory = selectedDriveFileManager?.getCachedRootFile()
         } else {
