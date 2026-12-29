@@ -64,6 +64,7 @@ final class SelectFolderViewController: FileListViewController {
     private let originDirectory: File?
     let disabledDirectoriesSelection: [Int]
     let fileToMove: ProxyFile?
+    let restrictedDriveId: Int?
     weak var delegate: SelectFolderDelegate?
     let selectHandler: ((File, DriveFileManager) -> Void)?
 
@@ -72,12 +73,14 @@ final class SelectFolderViewController: FileListViewController {
         originDirectory: File?,
         disabledDirectoriesSelection: [Int] = [],
         fileToMove: ProxyFile? = nil,
+        restrictedDriveId: Int? = nil,
         delegate: SelectFolderDelegate? = nil,
         selectHandler: ((File, DriveFileManager) -> Void)? = nil
     ) {
         self.originDirectory = originDirectory
         self.disabledDirectoriesSelection = disabledDirectoriesSelection
         self.fileToMove = fileToMove
+        self.restrictedDriveId = restrictedDriveId
         self.delegate = delegate
         self.selectHandler = selectHandler
         super.init(viewModel: viewModel)
@@ -111,12 +114,12 @@ final class SelectFolderViewController: FileListViewController {
         let currentDirectory = viewModel.currentDirectory
         let canMoveOrCreate = currentDirectory.capabilities.canMoveInto || currentDirectory.capabilities.canCreateFile
 
-        guard let fileToMove else {
+        guard let requiredDriveId = fileToMove?.driveId ?? restrictedDriveId else {
             selectFolderButton.isEnabled = isNotExcluded && canMoveOrCreate
             return
         }
 
-        let withinSameDrive = currentDirectory.driveId == fileToMove.driveId
+        let withinSameDrive = currentDirectory.driveId == requiredDriveId
         selectFolderButton.isEnabled = withinSameDrive && isNotExcluded && canMoveOrCreate
     }
 
@@ -124,6 +127,7 @@ final class SelectFolderViewController: FileListViewController {
                                                   startDirectory: File? = nil,
                                                   fileToMove: ProxyFile? = nil,
                                                   disabledDirectoriesIdsSelection: [Int],
+                                                  restrictedDriveId: Int? = nil,
                                                   delegate: SelectFolderDelegate? = nil,
                                                   selectHandler: ((File, DriveFileManager) -> Void)? = nil)
         -> TitleSizeAdjustingNavigationController {
@@ -142,6 +146,7 @@ final class SelectFolderViewController: FileListViewController {
             originDirectory: startDirectory,
             disabledDirectoriesSelection: disabledDirectoriesIdsSelection,
             fileToMove: fileToMove,
+            restrictedDriveId: restrictedDriveId,
             locationDelegate: delegate,
             selectHandler: selectHandler
         )
@@ -158,6 +163,7 @@ final class SelectFolderViewController: FileListViewController {
                     originDirectory: startDirectory,
                     disabledDirectoriesSelection: disabledDirectoriesIdsSelection,
                     fileToMove: fileToMove,
+                    restrictedDriveId: restrictedDriveId,
                     delegate: delegate,
                     selectHandler: selectHandler
                 )
@@ -178,6 +184,7 @@ final class SelectFolderViewController: FileListViewController {
                                                   startDirectory: File? = nil,
                                                   fileToMove: ProxyFile? = nil,
                                                   disabledDirectoriesSelection: [File] = [],
+                                                  restrictedDriveId: Int? = nil,
                                                   delegate: SelectFolderDelegate? = nil,
                                                   selectHandler: ((File, DriveFileManager) -> Void)? = nil)
         -> TitleSizeAdjustingNavigationController {
@@ -187,6 +194,7 @@ final class SelectFolderViewController: FileListViewController {
             startDirectory: startDirectory,
             fileToMove: fileToMove,
             disabledDirectoriesIdsSelection: disabledDirectoriesIdsSelection,
+            restrictedDriveId: restrictedDriveId,
             delegate: delegate,
             selectHandler: selectHandler
         )
@@ -255,6 +263,7 @@ final class SelectFolderViewController: FileListViewController {
             originDirectory: originDirectory,
             disabledDirectoriesSelection: disabledDirectoriesSelection,
             fileToMove: fileToMove,
+            restrictedDriveId: restrictedDriveId,
             delegate: delegate,
             selectHandler: selectHandler
         )
