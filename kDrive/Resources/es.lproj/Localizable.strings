@@ -866,6 +866,10 @@
 /* loco:6049df4d5c2c3a04bc3979a1 */
 "errorPreviewTrash" = "La vista previa de un archivo en la papelera no está disponible";
 
+/* loco:6b33aeb13eb93dde3e030c42
+ * Android only. Snackbar shown when the user picks a destination folder from another kDrive while adding public share files to their kDrive. */
+"errorPublicShareImportOtherDrive" = "Estos archivos solo se pueden añadir al kDrive seleccionado.";
+
 /* loco:6708e538df700f157c09c833 */
 "errorQuotaExceeded" = "Espacio insuficiente en tu kDrive";
 

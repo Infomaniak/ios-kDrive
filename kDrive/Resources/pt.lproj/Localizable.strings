@@ -857,6 +857,10 @@
 /* loco:6049df4d5c2c3a04bc3979a1 */
 "errorPreviewTrash" = "Não é possível pré-visualizar um ficheiro na reciclagem";
 
+/* loco:6b33aeb13eb93dde3e030c42
+ * Android only. Snackbar shown when the user picks a destination folder from another kDrive while adding public share files to their kDrive. */
+"errorPublicShareImportOtherDrive" = "Estes ficheiros só podem ser adicionados ao kDrive selecionado.";
+
 /* loco:6708e538df700f157c09c833 */
 "errorQuotaExceeded" = "Espaço insuficiente no seu kDrive";
 
