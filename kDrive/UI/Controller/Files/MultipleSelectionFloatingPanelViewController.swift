@@ -307,15 +307,32 @@ final class MultipleSelectionFloatingPanelViewController: UICollectionViewContro
     override func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(type: FloatingPanelActionCollectionViewCell.self, for: indexPath)
         let action = actions[indexPath.item]
-        cell.configure(
-            with: action,
-            files: files,
-            driveFileManager: driveFileManager,
-            showProgress: downloadInProgress,
-            archiveId: currentArchiveId,
-            currentPackId: packId
-        )
+        if let item = actionItem(for: action) {
+            cell.configure(with: item)
+        } else {
+            cell.configure(
+                with: action,
+                files: files,
+                driveFileManager: driveFileManager,
+                showProgress: downloadInProgress,
+                archiveId: currentArchiveId,
+                currentPackId: packId
+            )
+        }
         return cell
+    }
+
+    /// Returns the rendering of actions migrated to `FileActionItem`, or `nil` to keep the legacy cell configuration.
+    private func actionItem(for action: FloatingPanelAction) -> FileActionItem? {
+        switch action {
+        case .offline:
+            return .availableOffline(
+                selectionIsAvailableOffline: !AvailableOfflineChange(files: files).makeAvailable,
+                isRunning: downloadInProgress
+            )
+        default:
+            return nil
+        }
     }
 
     override func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {

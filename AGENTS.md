@@ -75,6 +75,7 @@ ios-kDrive/
 │   │   │   ├── AccountManager.swift     # User account management
 │   │   │   ├── DriveFileManager/        # File/folder operations
 │   │   │   ├── DriveInfosManager/       # Drive metadata
+│   │   │   ├── AvailableOffline{Status,Change,Toggle}.swift  # Offline state, toggle direction, async toggle
 │   │   │   └── AvailableOfflineManager.swift     # Offline sync
 │   │   ├── Database/            #   Realm configuration
 │   │   │   └── RealmAccessor.swift
@@ -198,6 +199,7 @@ Commit the generated `kDrive/Resources/package-list.json` with dependency update
 - **Early-start DI:** Prefer `@LazyInjectService` during early app startup. See [ADR-0007](Docs/decisions/0007-use-lazy-dependency-resolution-during-app-startup.md).
 - **Drive API:** Add authenticated API calls to `DriveApiFetcher` and URL definitions to `Endpoint`, using focused extensions. See [ADR-0010](Docs/decisions/0010-centralize-drive-api-operations-in-kdrive-core.md) for public shares and dedicated transfers.
 - **Deep links:** Share matching scheme and host constants between URL construction and parsing; reuse existing constants where available.
+- **File actions:** Panels resolve migrated actions into `FileActionItem` values through `actionItem(for:)`; cells render items without querying services. Keep derived file state in `kDriveCore` and migrate actions one at a time. See [ADR-0011](Docs/decisions/0011-resolve-file-action-state-from-surface-owned-inputs.md).
 - **Concurrency:** Prefer `async/await`, structured concurrency, and actor isolation over locks and queues for shared state. Preserve callback ordering and lifecycle guarantees explicitly. See [ADR-0008](Docs/decisions/0008-prefer-actor-isolation-for-shared-mutable-state.md).
 - **Off-actor work:** Prefer `@concurrent` async functions called from `Task { ... }` over `Task.detached` when the goal is to run work off the caller's actor.
 - **Data persistence:** Use `RealmAccessor`-backed transactions for background writes and keep live Realm objects on their owning thread. See [ADR-0009](Docs/decisions/0009-route-background-realm-writes-through-realm-accessor.md).
@@ -212,7 +214,7 @@ Commit the generated `kDrive/Resources/package-list.json` with dependency update
 - **Unit tests:** `kDriveTests/` — XCTest-based, fast tests.
 - **API tests:** `kDriveAPITests/` — API integration tests requiring network.
 - **UI tests:** `kDriveUITests/` — XCTest UI automation.
-- **Setup:** Duplicate `kDriveTests/Env.sample.swift` → `kDriveTests/Env.swift` and fill credentials.
+- **Setup:** Duplicate `kDriveTestShared/Env.sample.swift` → `kDriveTestShared/Env.swift` (gitignored; rename `Env_Sample` to `Env`) and fill credentials.
 - **Run:** `tuist test` or Xcode Test Navigator.
 - **CI:** GitHub Actions run tests on PRs.
 

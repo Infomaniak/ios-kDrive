@@ -310,14 +310,29 @@ final class FileActionsFloatingPanelViewController: UICollectionViewController {
         case .actions:
             let cell = collectionView.dequeueReusableCell(type: FloatingPanelActionCollectionViewCell.self, for: indexPath)
             let action = actions[indexPath.item]
-            cell.configure(
-                with: action,
-                file: frozenFile,
-                showProgress: downloadAction == action,
-                driveFileManager: driveFileManager,
-                currentPackId: packId
-            )
+            if let item = actionItem(for: action) {
+                cell.configure(with: item)
+            } else {
+                cell.configure(
+                    with: action,
+                    file: frozenFile,
+                    showProgress: downloadAction == action,
+                    driveFileManager: driveFileManager,
+                    currentPackId: packId
+                )
+            }
             return cell
+        }
+    }
+
+    /// Returns the rendering of actions migrated to `FileActionItem`, or `nil` to keep the legacy cell configuration.
+    private func actionItem(for action: FloatingPanelAction) -> FileActionItem? {
+        switch action {
+        case .offline:
+            let status = AvailableOfflineStatus(file: frozenFile, downloadQueue: downloadQueue)
+            return .availableOffline(status: status, fileId: frozenFile.id)
+        default:
+            return nil
         }
     }
 

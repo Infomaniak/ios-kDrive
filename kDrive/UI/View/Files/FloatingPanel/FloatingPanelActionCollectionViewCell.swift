@@ -53,12 +53,37 @@ class FloatingPanelActionCollectionViewCell: UICollectionViewCell {
 
     override func prepareForReuse() {
         super.prepareForReuse()
-        observationToken?.cancel()
-        observationToken = nil
+        stopObservingProgress()
         setProgress(nil)
         switchView.setOn(false, animated: false)
         switchView.isHidden = true
         chipContainerView.subviews.forEach { $0.removeFromSuperview() }
+    }
+
+    func configure(with item: FileActionItem) {
+        titleLabel.text = item.title
+        iconImageView.image = item.image
+        iconImageView.tintColor = item.tintColor
+        iconImageView.isAccessibilityElement = false
+        setEnabled(item.isEnabled)
+
+        if let toggle = item.toggle {
+            switchView.isHidden = false
+            switchView.setOn(toggle.isOn, animated: toggle.animated)
+        } else {
+            switchView.isHidden = true
+        }
+
+        switch item.progress {
+        case .file(let id):
+            observeProgress(true, fileId: id)
+        case .indeterminate:
+            stopObservingProgress()
+            setProgress(-1)
+        case nil:
+            stopObservingProgress()
+            setProgress(nil)
+        }
     }
 
     func configure(with action: FloatingPanelAction,
@@ -72,9 +97,6 @@ class FloatingPanelActionCollectionViewCell: UICollectionViewCell {
         iconImageView.isAccessibilityElement = false
 
         switch action {
-        case .offline:
-            guard let file else { return }
-            configureAvailableOffline(with: file)
         case .favorite:
             guard let file, file.isFavorite else { return }
             titleLabel.text = action.reverseName
@@ -91,7 +113,7 @@ class FloatingPanelActionCollectionViewCell: UICollectionViewCell {
             }
         case .download:
             guard let file else { return }
-            observeProgress(showProgress, file: file)
+            observeProgress(showProgress, fileId: file.id)
         default:
             break
         }
@@ -111,14 +133,6 @@ class FloatingPanelActionCollectionViewCell: UICollectionViewCell {
                 titleLabel.text = action.reverseName
                 iconImageView.tintColor = KDriveResourcesAsset.favoriteColor.color
             }
-        case .offline:
-            let onlyFiles = files.filter { !$0.isDirectory }
-            let filesAvailableOffline = onlyFiles.allSatisfy(\.isAvailableOffline)
-            switchView.isHidden = false
-            iconImageView.image = filesAvailableOffline ? KDriveResourcesAsset.check.image : action.image
-            iconImageView.tintColor = filesAvailableOffline ? KDriveResourcesAsset.greenColor.color : action.tintColor
-            switchView.isOn = filesAvailableOffline
-            setProgress(showProgress ? -1 : nil)
         case .download:
             if let archiveId {
                 observeProgress(showProgress, archiveId: archiveId)
@@ -169,37 +183,11 @@ class FloatingPanelActionCollectionViewCell: UICollectionViewCell {
         ])
     }
 
-    func configureAvailableOffline(with file: File) {
-        switchView.isHidden = false
-        let fileExists = FileManager.default.fileExists(atPath: file.localUrl.path)
-
-        if let downloadOperation = downloadQueue.operation(for: file.id),
-           !downloadOperation.isCancelled,
-           !fileExists {
-            switchView.setOn(true, animated: true)
-            observeProgress(true, file: file)
-        } else if file.isAvailableOffline, fileExists {
-            switchView.setOn(true, animated: false)
-        } else {
-            switchView.setOn(false, animated: true)
-            observeProgress(false, file: file)
-        }
-
-        if file.isAvailableOffline, fileExists {
-            iconImageView.image = KDriveResourcesAsset.check.image
-            iconImageView.tintColor = KDriveResourcesAsset.greenColor.color
-        } else {
-            iconImageView.image = KDriveResourcesAsset.availableOffline.image
-            iconImageView.tintColor = KDriveResourcesAsset.iconColor.color
-        }
-    }
-
-    func observeProgress(_ showProgress: Bool, file: File) {
-        observationToken?.cancel()
-        observationToken = nil
+    func observeProgress(_ showProgress: Bool, fileId: Int) {
+        stopObservingProgress()
         setProgress(showProgress ? -1 : nil)
         if showProgress {
-            observationToken = downloadQueue.observeFileDownloadProgress(self, fileId: file.id) { _, progress in
+            observationToken = downloadQueue.observeFileDownloadProgress(self, fileId: fileId) { _, progress in
                 Task { @MainActor [weak self] in
                     self?.setProgress(progress)
                 }
@@ -217,6 +205,11 @@ class FloatingPanelActionCollectionViewCell: UICollectionViewCell {
                 }
             }
         }
+    }
+
+    private func stopObservingProgress() {
+        observationToken?.cancel()
+        observationToken = nil
     }
 
     func setProgress(_ progress: CGFloat? = -1) {

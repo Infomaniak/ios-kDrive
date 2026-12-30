@@ -164,7 +164,7 @@ extension FileActionsFloatingPanelViewController {
         case .seeFolder:
             seeFolderAction()
         case .offline:
-            offlineAction(at: indexPath)
+            offlineAction()
         case .download:
             downloadAction(action, at: indexPath)
         case .move:
@@ -371,17 +371,33 @@ extension FileActionsFloatingPanelViewController {
         dismiss(animated: true)
     }
 
-    private func offlineAction(at indexPath: IndexPath) {
-        FileActionsHelper
-            .offline(files: [frozenFile], driveFileManager: driveFileManager, filesNotAvailable: nil) { _, error in
-                guard let error else {
-                    self.refreshFile()
-                    self.collectionView.reloadItems(at: [IndexPath(item: 0, section: 0), indexPath])
-                    return
-                }
-
+    private func offlineAction() {
+        let toggle = AvailableOfflineToggle(setter: driveFileManager)
+        let networkStatus = ReachabilityListener.instance.currentStatus
+        Task { @MainActor [weak self, frozenFile] in
+            let outcome = await toggle.toggle(files: [frozenFile], networkStatus: networkStatus)
+            guard let fileOutcome = outcome.fileOutcomes.first else { return }
+            if let error = fileOutcome.error {
                 UIConstants.showSnackBarIfNeeded(error: error)
+                return
             }
+
+            guard let self else { return }
+            refreshFile()
+            var indexPaths = [IndexPath(item: 0, section: 0)]
+            if let offlineIndexPath = actionIndexPath(of: .offline) {
+                indexPaths.append(offlineIndexPath)
+            }
+            collectionView.reloadItems(at: indexPaths)
+        }
+    }
+
+    private func actionIndexPath(of action: FloatingPanelAction) -> IndexPath? {
+        guard let section = Self.sections.firstIndex(of: .actions),
+              let item = actions.firstIndex(of: action) else {
+            return nil
+        }
+        return IndexPath(item: item, section: section)
     }
 
     private func downloadAction(_ action: FloatingPanelAction, at indexPath: IndexPath) {
